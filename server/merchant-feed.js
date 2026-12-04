@@ -29,6 +29,7 @@ function productUrl(product) {
 }
 
 function price(product) {
+  if(product.requiresQuote || product.metadata?.requiresQuote) return null;
   const cents = Number(product.priceCents);
   if (Number.isFinite(cents) && cents > 0) return `${(cents / 100).toFixed(2)} USD`;
   const amount = Number(product.price);

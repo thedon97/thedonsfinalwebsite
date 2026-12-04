@@ -1,4 +1,5 @@
 const crypto = require("crypto");
+const { sanitize: sanitizeAttribution } = require("../public/traffic-attribution");
 const { databaseConfigured, query } = require("./_db");
 
 let leadSchemaPromise;
@@ -61,6 +62,7 @@ function leadType(payload = {}) {
 function normalizePayload(payload = {}) {
   return {
     ...payload,
+    attribution: sanitizeAttribution(payload.attribution),
     customer: payload.customer && typeof payload.customer === "object" ? payload.customer : {},
     jewelry: payload.jewelry && typeof payload.jewelry === "object" ? payload.jewelry : {},
     checkout: payload.checkout && typeof payload.checkout === "object" ? payload.checkout : {},

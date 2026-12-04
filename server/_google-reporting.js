@@ -79,8 +79,8 @@ async function analyticsReport(token) {
     run(isoDate(56), isoDate(29)),
     run(isoDate(28), isoDate(1), true),
   ]);
-  const current = currentPayload.totals?.[0];
-  const previous = previousPayload.totals?.[0];
+  const current = currentPayload.rows?.[0] || currentPayload.totals?.[0];
+  const previous = previousPayload.rows?.[0] || previousPayload.totals?.[0];
   return {
     current: { sessions: metric(current, 0), keyEvents: metric(current, 1), revenue: metric(current, 2) },
     previous: { sessions: metric(previous, 0), keyEvents: metric(previous, 1), revenue: metric(previous, 2) },

@@ -1,19 +1,20 @@
 const { sendJson } = require("./_http");
-const { databaseConfigured, getProduct, listProducts, seedManualProducts, seedSnapshotProducts } = require("./_product-store");
+const { databaseConfigured, getProduct, getProductBySlug, listProducts, seedManualProducts } = require("./_product-store");
 
 module.exports = async function handler(req, res) {
   try {
     if (databaseConfigured()) {
       try {
-        await Promise.all([seedManualProducts(), seedSnapshotProducts()]);
+        await seedManualProducts();
       } catch (error) {
         console.warn("Product database seed skipped; serving the local catalog.", error.message);
       }
     }
     const params = new URL(req.url, "http://localhost").searchParams;
     const id = params.get("id") || "";
-    if (id) {
-      const product = await getProduct(id);
+    const slug = params.get('slug') || '';
+    if (id || slug) {
+      const product = slug ? await getProductBySlug(slug) : await getProduct(id);
       if (!product || product.hidden) {
         sendJson(res, 404, { ok: false, message: "Product not found." });
         return;
@@ -25,9 +26,12 @@ module.exports = async function handler(req, res) {
       category: params.get("category") || "",
       page: params.get("page") || 1,
       limit: params.get("limit") || 24,
-      sort: params.get("sort") || "price-asc",
+      sort: params.get("sort") || "recommended",
+      type: params.get("type") || "",
+      audience: params.get("audience") || "",
       source: params.get("source") || "",
       search: params.get("search") || params.get("q") || "",
+      section: params.get("section") || "",
     });
     sendJson(res, 200, {
       ok: true,

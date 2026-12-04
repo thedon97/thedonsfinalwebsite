@@ -1,16 +1,15 @@
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 16 * 60 * 1000;
 const FALLBACK_MESSAGE = "Live diamond inventory is being updated. Contact us for real-time diamond options.";
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
 
-const feedCache = {
-  certified: { diamonds: [], fetchedAt: 0, error: "" },
-  "certified-color": { diamonds: [], fetchedAt: 0, error: "" },
-};
+const feedCache = {};
+const feedRequests = new Map();
+const feedBackoff = new Map();
 
 function sendJson(res, status, payload) {
   res.statusCode = status;
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=900");
+  res.setHeader("Cache-Control", payload.ok === false ? "no-store" : "s-maxage=900, stale-while-revalidate=900");
   res.end(JSON.stringify(payload));
 }
 
@@ -198,7 +197,7 @@ function normalizeDiamond(raw, index, feed) {
 
 async function fetchFeed(feed, page = 1) {
   const url = buildLgdUrl(feed, page);
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
+  const response = await fetch(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(25000) });
   const text = await response.text();
   let payload;
   try {
@@ -221,149 +220,51 @@ async function fetchFeed(feed, page = 1) {
 }
 
 async function loadFeed(feed, page = 1) {
-  const cacheKey = `${feed}:${page}`;
-  const memory = feedCache[feed];
-  const persistent = await getInventoryCache(cacheKey);
-  if (persistent?.payload?.diamonds?.length) {
-    return { diamonds: persistent.payload.diamonds, cached: true, persistent: true, stale: false };
-  }
-  if (memory?.diamonds?.length && Date.now() - memory.fetchedAt < CACHE_TTL_MS) {
-    return { diamonds: memory.diamonds, cached: true, persistent: false, stale: false };
-  }
-
-  try {
-    const result = await fetchFeed(feed, page);
-    if (!result.diamonds.length) throw new Error("The LGD feed returned no diamonds for this page.");
-    feedCache[feed] = { diamonds: result.diamonds, fetchedAt: Date.now(), error: "" };
-    await setInventoryCache(cacheKey, { diamonds: result.diamonds }, CACHE_TTL_MS / 1000);
-    return { diamonds: result.diamonds, cached: false, persistent: false, stale: false };
-  } catch (error) {
-    const stalePersistent = await getInventoryCache(cacheKey, { allowStale: true });
-    if (stalePersistent?.payload?.diamonds?.length) {
-      return { diamonds: stalePersistent.payload.diamonds, cached: true, persistent: true, stale: true, error: error.message };
+  const cacheKey = feed + ':' + page;
+  if (feedRequests.has(cacheKey)) return feedRequests.get(cacheKey);
+  const request = (async () => {
+    const memory = feedCache[cacheKey];
+    if (memory?.diamonds?.length && Date.now() - memory.fetchedAt < CACHE_TTL_MS) return {...memory,cached:true,stale:false};
+    const persistent = await getInventoryCache(cacheKey);
+    if (persistent?.payload?.diamonds?.length) return {diamonds:persistent.payload.diamonds,fetchedAt:persistent.fetchedAt,cached:true,persistent:true,stale:false};
+    const persistedBackoff = await getInventoryCache(cacheKey + ':backoff');
+    const cooldown = feedBackoff.get(cacheKey) || persistedBackoff?.payload;
+    const stale = await getInventoryCache(cacheKey, {allowStale:true});
+    const fallback = error => {
+      if (stale?.payload?.diamonds?.length) return {diamonds:stale.payload.diamonds,fetchedAt:stale.fetchedAt,cached:true,persistent:true,stale:true,error};
+      if (memory?.diamonds?.length) return {...memory,cached:true,stale:true,error};
+      throw new Error(error);
+    };
+    if (cooldown?.retryAfter > Date.now()) return fallback(cooldown.error || FALLBACK_MESSAGE);
+    try {
+      const result = await fetchFeed(feed,page);
+      if (!result.diamonds.length) throw new Error('The LGD feed returned no diamonds for this page.');
+      const current={diamonds:result.diamonds,fetchedAt:Date.now()};
+      feedCache[cacheKey]=current;
+      await setInventoryCache(cacheKey,{diamonds:current.diamonds},CACHE_TTL_MS/1000);
+      feedBackoff.delete(cacheKey);
+      return {...current,cached:false,stale:false};
+    } catch(error) {
+      if (/15 minute|limit|throttle|too many/i.test(error.message)) {
+        const backoff={retryAfter:Date.now()+CACHE_TTL_MS,error:error.message};
+        feedBackoff.set(cacheKey,backoff);
+        await setInventoryCache(cacheKey+':backoff',backoff,CACHE_TTL_MS/1000);
+      }
+      return fallback(error.message);
     }
-    if (memory?.diamonds?.length) {
-      return { diamonds: memory.diamonds, cached: true, persistent: false, stale: true, error: error.message };
-    }
-    throw error;
-  }
+  })();
+  feedRequests.set(cacheKey,request);
+  try {return await request;} finally {feedRequests.delete(cacheKey);}
 }
 
 function routeFeed(feed) {
-  return async function handler(req, res) {
-    const page = Math.max(1, Number(new URL(req.url, "http://localhost").searchParams.get("page") || 1) || 1);
-    const missing = missingEnv(feed);
-    if (missing.length) {
-      sendJson(res, 500, {
-        ok: false,
-        diamonds: [],
-        count: 0,
-        missingEnv: missing,
-        message: FALLBACK_MESSAGE,
-        error: `Missing server environment variable${missing.length > 1 ? "s" : ""}: ${missing.join(", ")}`,
-      });
-      return;
-    }
-
-    const cache = feedCache[feed];
-    const now = Date.now();
-    const persistent = await getInventoryCache(`${feed}:${page}`);
-    if (persistent?.payload?.diamonds?.length) {
-      sendJson(res, 200, {
-        ok: true,
-        cached: true,
-        persistent: true,
-        feed,
-        page,
-        count: persistent.payload.diamonds.length,
-        diamonds: persistent.payload.diamonds,
-        fetchedAt: persistent.fetchedAt,
-        message: "",
-      });
-      return;
-    }
-    if (cache.diamonds.length && now - cache.fetchedAt < CACHE_TTL_MS) {
-      sendJson(res, 200, {
-        ok: true,
-        cached: true,
-        feed,
-        page,
-        count: cache.diamonds.length,
-        diamonds: cache.diamonds,
-        fetchedAt: new Date(cache.fetchedAt).toISOString(),
-        message: "",
-      });
-      return;
-    }
-
+  return async function handler(req,res) {
+    const page=Math.max(1,Number(new URL(req.url,'http://localhost').searchParams.get('page')||1)||1);
     try {
-      const result = await fetchFeed(feed, page);
-      if (!result.diamonds.length) {
-        if (cache.diamonds.length) {
-          sendJson(res, 200, {
-            ok: true,
-            cached: true,
-            stale: true,
-            feed,
-            page,
-            count: cache.diamonds.length,
-            diamonds: cache.diamonds,
-            fetchedAt: new Date(cache.fetchedAt).toISOString(),
-            message: FALLBACK_MESSAGE,
-            error: "The LGD feed returned no diamonds for this page.",
-          });
-          return;
-        }
-        sendJson(res, 200, { ok: false, cached: false, feed, page, count: 0, diamonds: [], message: FALLBACK_MESSAGE, error: "The LGD feed returned no diamonds for this page." });
-        return;
-      }
-
-      feedCache[feed] = { diamonds: result.diamonds, fetchedAt: Date.now(), error: "" };
-      await setInventoryCache(`${feed}:${page}`, { diamonds: result.diamonds }, CACHE_TTL_MS / 1000);
-      sendJson(res, 200, {
-        ok: true,
-        cached: false,
-        feed,
-        page,
-        count: result.diamonds.length,
-        diamonds: result.diamonds,
-        fetchedAt: new Date(feedCache[feed].fetchedAt).toISOString(),
-        message: "",
-      });
-    } catch (error) {
-      const stalePersistent = await getInventoryCache(`${feed}:${page}`, { allowStale: true });
-      if (stalePersistent?.payload?.diamonds?.length) {
-        sendJson(res, 200, {
-          ok: true,
-          cached: true,
-          persistent: true,
-          stale: true,
-          feed,
-          page,
-          count: stalePersistent.payload.diamonds.length,
-          diamonds: stalePersistent.payload.diamonds,
-          fetchedAt: stalePersistent.fetchedAt,
-          message: FALLBACK_MESSAGE,
-          error: error?.message || FALLBACK_MESSAGE,
-        });
-        return;
-      }
-      if (cache.diamonds.length) {
-        sendJson(res, 200, {
-          ok: true,
-          cached: true,
-          stale: true,
-          feed,
-          page,
-          count: cache.diamonds.length,
-          diamonds: cache.diamonds,
-          fetchedAt: new Date(cache.fetchedAt).toISOString(),
-          message: FALLBACK_MESSAGE,
-          error: error?.message || FALLBACK_MESSAGE,
-        });
-        return;
-      }
-      sendJson(res, 200, { ok: false, cached: false, feed, page, count: 0, diamonds: [], message: FALLBACK_MESSAGE, error: error?.message || FALLBACK_MESSAGE });
+      const result=await loadFeed(feed,page);
+      sendJson(res,200,{ok:true,feed,page,...result,count:result.diamonds.length,message:result.stale?'Showing recently fetched inventory. Please confirm availability with your private jeweler.':''});
+    } catch(error) {
+      sendJson(res,200,{ok:false,feed,page,diamonds:[],count:0,message:FALLBACK_MESSAGE,error:error.message});
     }
   };
 }
@@ -382,8 +283,8 @@ async function testDiamondApi(req, res) {
 
   for (const [feed, key] of [["certified", "certified"], ["certified-color", "certifiedColor"]]) {
     try {
-      const result = await fetchFeed(feed, 1);
-      payload[key].statusCode = result.statusCode;
+      const result = await loadFeed(feed, 1);
+      payload[key].statusCode = result.statusCode || 200;
       payload[key].sampleItemCount = result.diamonds.length;
     } catch (error) {
       payload[key].error = error?.message || "Diamond API test failed.";

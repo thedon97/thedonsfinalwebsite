@@ -1,8 +1,11 @@
+const {isTennisPiece,tennisProduct}=require('./_tennis-pricing');
 const manualCatalog = require("./data/manual-products.json");
 const customerCatalog = require("./data/customer-products-20260819.json");
 const customCollectionCatalog = require("./data/custom-collection-products.json");
 const jewelrySnapshot = require("./data/jewelry.json");
+const wholesaleCatalog = require("./data/wholesale-products.json");
 const { databaseConfigured, query } = require("./_db");
+const {storefrontVisible, displayRank, matchesCollection, matchesCatalogSearch} = require('./_merchandising');
 
 const HIDDEN_MANUAL_IDS = new Set([
   "marquise-surround-engagement-ring",
@@ -19,7 +22,12 @@ let manualSeedPromise;
 let snapshotSeedPromise;
 const LGD_RETAIL_MULTIPLIER = 1.6;
 
+function wholesaleProducts() {
+  return wholesaleCatalog.items.map(item => applyRetailPricing({...item, source:'wholesale-catalog', available:true, hidden:false, madeToOrder:true, availability:'Made to order — specifications confirmed by quote', priceCents:item.price ? Math.round(item.price*100) : null}));
+}
+
 function applyRetailPricing(product) {
+  if(isTennisPiece(product))return tennisProduct(product);
   if (!product || product.source !== "lgd-jewelry" || !Number(product.priceCents)) return product;
   const basePriceCents = Number(product.priceCents);
   const priceCents = Math.round(basePriceCents * LGD_RETAIL_MULTIPLIER);
@@ -42,6 +50,7 @@ function manualProducts() {
     .filter((item) => !HIDDEN_MANUAL_IDS.has(item.id) && !/marquise surround/i.test(item.name))
     .map((item) => ({
       ...item,
+      requiresQuote: Boolean(item.requiresQuote || item.tennisChain || ((item.fields||[]).some(([label])=>label==='Chain Length') && (item.fields||[]).some(([label])=>label==='Diamond Size'))),
       category: normalizeCategory(item.category),
       priceCents: Math.round(Number(item.price ?? item.estimate ?? 0) * 100) || null,
       imageUrl: item.imageUrl || (item.image ? `/${item.image}` : ""),
@@ -201,104 +210,24 @@ function productSearchText(product) {
   }).join(" ").toLowerCase();
 }
 
-async function listProducts({ category = "", page = 1, limit = 24, sort = "price-asc", source = "", search = "" } = {}) {
+async function listProducts({ category = "", page = 1, limit = 24, sort = "recommended", source = "", search = "", type = "", audience = "", section = "" } = {}) {
   const safePage = Math.max(1, Number(page) || 1);
   const safeLimit = Math.min(48, Math.max(1, Number(limit) || 24));
   const cleanSearch = String(search || "").trim().toLowerCase();
-  const localResult = () => {
-    let items = [...manualProducts(), ...snapshotProducts()].filter((item) => item.available !== false && !item.hidden);
-    if (category) {
-      const normalizedCategory = normalizeCategory(category);
-      items = items.filter((item) => item.category === normalizedCategory
-        || (item.secondaryCategories || item.metadata?.secondaryCategories || []).includes(normalizedCategory));
-    }
-    if (source) items = items.filter((item) => item.source === source);
-    if (cleanSearch) items = items.filter((item) => productSearchText(item).includes(cleanSearch));
-    items.sort((a, b) => {
-      if (category) {
-        const normalizedCategory = normalizeCategory(category);
-        const aSecondary = (a.secondaryCategories || a.metadata?.secondaryCategories || []).includes(normalizedCategory);
-        const bSecondary = (b.secondaryCategories || b.metadata?.secondaryCategories || []).includes(normalizedCategory);
-        if (aSecondary !== bSecondary) return aSecondary ? -1 : 1;
-      }
-      if (normalizeCategory(category) === "Bracelets") {
-        const aRank = BRACELET_FEATURED_IDS.indexOf(a.id);
-        const bRank = BRACELET_FEATURED_IDS.indexOf(b.id);
-        if (aRank >= 0 || bRank >= 0) return (aRank >= 0 ? aRank : 999) - (bRank >= 0 ? bRank : 999);
-      }
-      const aMissing = !a.priceCents;
-      const bMissing = !b.priceCents;
-      if (aMissing !== bMissing) return aMissing ? 1 : -1;
-      const aPrice = a.priceCents || 0;
-      const bPrice = b.priceCents || 0;
-      return sort === "price-desc" ? bPrice - aPrice : aPrice - bPrice;
-    });
-    return {
-      items: items.slice((safePage - 1) * safeLimit, safePage * safeLimit).map(applyRetailPricing),
-      total: items.length,
-      page: safePage,
-      limit: safeLimit,
-      fallback: true,
-    };
-  };
-  if (!databaseConfigured()) return localResult();
-  const values = [];
-  const where = ["available=TRUE", "hidden=FALSE"];
-  let categoryValueIndex = 0;
-  if (category) {
-    values.push(normalizeCategory(category));
-    categoryValueIndex = values.length;
-    where.push(`(category=$${values.length} OR COALESCE(metadata->'secondaryCategories', '[]'::jsonb) ? $${values.length})`);
-  }
-  if (source) {
-    values.push(source);
-    where.push(`source=$${values.length}`);
-  }
-  if (cleanSearch) {
-    values.push(`%${cleanSearch}%`);
-    where.push(`(
-      LOWER(COALESCE(id, '')) LIKE $${values.length}
-      OR LOWER(COALESCE(external_id, '')) LIKE $${values.length}
-      OR LOWER(COALESCE(name, '')) LIKE $${values.length}
-      OR LOWER(COALESCE(category, '')) LIKE $${values.length}
-      OR LOWER(COALESCE(description, '')) LIKE $${values.length}
-      OR LOWER(specs::text) LIKE $${values.length}
-      OR LOWER(metadata::text) LIKE $${values.length}
-    )`);
-  }
-  const priceOrder = sort === "price-desc"
-    ? "price_cents DESC NULLS LAST, name ASC"
-    : "price_cents ASC NULLS LAST, name ASC";
-  const featuredOrder = normalizeCategory(category) === "Bracelets"
-    ? `CASE id ${BRACELET_FEATURED_IDS.map((id, index) => `WHEN '${id}' THEN ${index}`).join(" ")} ELSE 999 END ASC, `
-    : "";
-  const secondaryOrder = categoryValueIndex
-    ? `CASE WHEN COALESCE(metadata->'secondaryCategories', '[]'::jsonb) ? $${categoryValueIndex} THEN 0 ELSE 1 END ASC, `
-    : "";
-  const order = `${secondaryOrder}${featuredOrder}${priceOrder}`;
-  values.push(safeLimit, (safePage - 1) * safeLimit);
-  try {
-    const result = await query(`
-      SELECT *, COUNT(*) OVER()::int AS full_count
-      FROM products WHERE ${where.join(" AND ")}
-      ORDER BY ${order} LIMIT $${values.length - 1} OFFSET $${values.length}
-    `, values);
-    return {
-      items: result.rows.map(rowToProduct),
-      total: result.rows[0]?.full_count || 0,
-      page: safePage,
-      limit: safeLimit,
-      fallback: false,
-    };
-  } catch (error) {
-    console.warn("Product database list failed; continuing with local catalog:", error?.message || error);
-    return localResult();
-  }
+  // Apply presentation exclusions before sorting and pagination, including
+  // database-backed records, so page totals and category filters stay correct.
+  let curated = (await listVisibleProducts({source})).filter(storefrontVisible);
+  if (category) curated = curated.filter(item => item.category === normalizeCategory(category) || (item.secondaryCategories || item.metadata?.secondaryCategories || []).includes(normalizeCategory(category)));
+  curated = curated.filter(item => matchesCatalogSearch(item, search, audience, type));
+  if (section && type==='wholesale') curated=curated.filter(item=>item.metadata?.wholesaleSection===section);
+
+  curated.sort((a,b) => (sort === 'recommended' ? displayRank(a)-displayRank(b) || a.name.localeCompare(b.name) : (!a.priceCents)-(!b.priceCents) || (sort === 'price-desc' ? (b.priceCents||0)-(a.priceCents||0) : (a.priceCents||0)-(b.priceCents||0))) || String(a.id).localeCompare(String(b.id)));
+  return {items:curated.slice((safePage-1)*safeLimit,safePage*safeLimit),total:curated.length,page:safePage,limit:safeLimit,fallback:!databaseConfigured()};
 }
 
 async function listVisibleProducts({ source = "" } = {}) {
   const localResult = () => {
-    let items = [...manualProducts(), ...snapshotProducts()].filter((item) => item.available !== false && !item.hidden);
+    let items = [...manualProducts(), ...wholesaleProducts()].filter((item) => item.available !== false && !item.hidden && storefrontVisible(item));
     if (source) items = items.filter((item) => item.source === source);
     return items.map(applyRetailPricing).map((item) => ({
       ...item,
@@ -307,7 +236,7 @@ async function listVisibleProducts({ source = "" } = {}) {
   };
   if (!databaseConfigured()) return localResult();
   const values = [];
-  const where = ["available=TRUE", "hidden=FALSE"];
+  const where = ["available=TRUE", "hidden=FALSE", "source <> 'lgd-jewelry'"];
   if (source) {
     values.push(source);
     where.push(`source=$${values.length}`);
@@ -317,9 +246,10 @@ async function listVisibleProducts({ source = "" } = {}) {
       SELECT *
       FROM products
       WHERE ${where.join(" AND ")}
-      ORDER BY updated_at DESC NULLS LAST, name ASC
+      ORDER BY updated_at DESC NULLS LAST, name ASC, id ASC
     `, values);
-    return result.rows.map(rowToProduct);
+    const rows=result.rows.map(rowToProduct).filter(storefrontVisible);
+    return [...rows.filter(item=>!wholesaleCatalog.items.some(p=>p.id===item.id)),...wholesaleProducts().filter(item=>!source || item.source===source)];
   } catch (error) {
     console.warn("Visible product database list failed; continuing with local catalog:", error?.message || error);
     return localResult();
@@ -329,10 +259,12 @@ async function listVisibleProducts({ source = "" } = {}) {
 async function getProduct(id) {
   const clean = String(id || "").trim();
   if (!clean) return null;
-  const localResult = () => applyRetailPricing([...manualProducts(), ...snapshotProducts()].find((item) => item.id === clean || item.externalId === clean) || null);
+  const wholesale=wholesaleProducts().find(item=>item.id===clean || item.externalId===clean);
+  if (wholesale) return wholesale;
+  const localResult = () => applyRetailPricing(manualProducts().find((item) => item.id === clean || item.externalId === clean) || null);
   if (!databaseConfigured()) return localResult();
   try {
-    const result = await query("SELECT * FROM products WHERE (id=$1 OR external_id=$1) LIMIT 1", [clean]);
+    const result = await query("SELECT * FROM products WHERE source <> 'lgd-jewelry' AND (id=$1 OR external_id=$1) LIMIT 1", [clean]);
     return result.rows[0] ? rowToProduct(result.rows[0]) : localResult();
   } catch (error) {
     console.warn("Product database lookup failed; continuing with local catalog:", error?.message || error);
@@ -350,6 +282,7 @@ function slugify(value) {
 }
 
 function productSlug(product) {
+  if (product?.slug || product?.metadata?.slug) return product.slug || product.metadata.slug;
   const id = slugify(product?.externalId || product?.id || "");
   const name = slugify(product?.name || "jewelry");
   if (!name) return id;
@@ -363,9 +296,17 @@ async function getProductBySlug(slug) {
   const direct = await getProduct(clean);
   if (direct) return direct;
   const products = await listVisibleProducts();
-  return products.find((product) => productSlug(product) === clean
+  const visible = products.find((product) => productSlug(product) === clean
     || slugify(product.id) === clean
-    || slugify(product.externalId) === clean) || null;
+    || slugify(product.externalId) === clean);
+  if (visible) return visible;
+  // A partially synchronized database must not orphan valid snapshot URLs.
+  // Resolve the exact catalog identity, then honor the database's availability.
+  const local = manualProducts().find(product =>
+    productSlug(product) === clean || slugify(product.id) === clean || slugify(product.externalId) === clean);
+  if (!local) return null;
+  const resolved = await getProduct(local.id);
+  return resolved && resolved.available !== false && !resolved.hidden && storefrontVisible(resolved) ? resolved : null;
 }
 
 module.exports = {

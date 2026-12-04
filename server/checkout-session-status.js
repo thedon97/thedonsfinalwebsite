@@ -30,14 +30,14 @@ module.exports = async function handler(req, res) {
       item_id: line.price?.product?.metadata?.product_id || line.price?.product?.id || line.price?.id || "",
       item_name: line.description || line.price?.product?.name || "Jewelry",
       item_category: line.price?.product?.metadata?.category || "Jewelry",
-      price: Number(line.amount_subtotal || 0) / 100 / Math.max(1, Number(line.quantity || 1)),
+      price: Math.max(0, Number(line.amount_total ?? line.amount_subtotal ?? 0) - Number(line.amount_tax || 0)) / 100 / Math.max(1, Number(line.quantity || 1)),
       quantity: Math.max(1, Number(line.quantity || 1)),
     }));
     sendJson(res, 200, {
       ok: true,
       paid: true,
       transactionId: session.id,
-      value: Number(session.amount_total || 0) / 100,
+      value: Math.max(0, Number(session.amount_total || 0) - Number(session.total_details?.amount_tax || 0) - Number(session.total_details?.amount_shipping || 0)) / 100,
       tax: Number(session.total_details?.amount_tax || 0) / 100,
       shipping: Number(session.total_details?.amount_shipping || 0) / 100,
       currency: session.currency || "usd",

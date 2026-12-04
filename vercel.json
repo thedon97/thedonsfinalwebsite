@@ -2,15 +2,112 @@
   "cleanUrls": false,
   "outputDirectory": "dist",
   "trailingSlash": false,
-    "redirects": [
-    { "source": "/category/rings", "destination": "/category/engagement-rings", "permanent": true },
-    { "source": "/blog/how-to-buy-a-diamond-pendant", "destination": "/diamond-pendants", "permanent": true },
-    { "source": "/blog/best-engagement-ring-styles", "destination": "/custom-engagement-rings", "permanent": true },
-    { "source": "/blog/how-to-clean-jewelry", "destination": "/jewelry-care", "permanent": true },
-    { "source": "/blog/what-makes-vvs-diamonds-better", "destination": "/blog/vvs-vs-vs-diamonds", "permanent": true },
-    { "source": "/products/round-hoops-earrings-tj9116ehc", "destination": "/products", "permanent": true },
-    { "source": "/products/pear-drop-earrings-tj9218efc", "destination": "/category/womens-earrings", "permanent": true },
-    { "source": "/products/round-basket-stud-earrings-tj6988esc", "destination": "/category/mens-earrings", "permanent": true }
+  "redirects": [
+    {
+      "source": "/engagement-preview.html",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/category/rings",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-buy-a-diamond-pendant",
+      "destination": "/diamond-pendants",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-engagement-ring-styles",
+      "destination": "/custom-engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-clean-jewelry",
+      "destination": "/jewelry-care",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-makes-vvs-diamonds-better",
+      "destination": "/blog/vvs-vs-vs-diamonds",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-hoops-earrings-tj9116ehc",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/products/pear-drop-earrings-tj9218efc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-basket-stud-earrings-tj6988esc",
+      "destination": "/category/mens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/blog/diamond-cut-explained",
+      "destination": "/diamond-education",
+      "permanent": true
+    },
+    {
+      "source": "/blog/rolex-cartier-audemars-piguet-and-patek-philippe-watch-buying-notes",
+      "destination": "/products?type=watches",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-jewelry-gifts-for-birthdays",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cuban-chains-buying-guide",
+      "destination": "/products?type=chains",
+      "permanent": true
+    },
+    {
+      "source": "/blog/igi-vs-gia-diamond-certificates",
+      "destination": "/blog/read-igi-lab-diamond-report",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lab-diamonds-vs-natural-diamonds",
+      "destination": "/diamond-education",
+      "permanent": true
+    },
+    {
+      "source": "/blog/white-gold-vs-yellow-gold-vs-rose-gold",
+      "destination": "/blog/14k-gold-vs-18k-gold-for-custom-jewelry",
+      "permanent": true
+    },
+    {
+      "source": "/blog/questions-to-ask-a-jeweler-before-buying",
+      "destination": "/blog/private-jeweler-vs-retail-jewelry-store",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-store-fine-jewelry",
+      "destination": "/jewelry-care",
+      "permanent": true
+    },
+    {
+      "source": "/blog/custom-jewelry-process",
+      "destination": "/blog/custom-engagement-ring-timeline",
+      "permanent": true
+    },
+    {
+      "source": "/blog/lab-diamond-ring-buying-guide",
+      "destination": "/custom-engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/blog/diamond-carat-weight-explained",
+      "destination": "/diamond-education",
+      "permanent": true
+    }
   ],
   "crons": [
     {
@@ -42,7 +139,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://*.stripe.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.instagram.com https://js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.stripe.network; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com https://ionos.ai-voicereceptionist.com https://sdk.twilio.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://*.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://ionos.ai-voicereceptionist.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://misc.aireceptionist.voiceable.tech https://engine.aireceptionist.voiceable.tech wss://engine.aireceptionist.voiceable.tech https://*.twilio.com wss://*.twilio.com; frame-src https://ionos.ai-voicereceptionist.com https://dna3.dnalinks.in https://www.instagram.com https://js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.stripe.network; media-src 'self' https://dna3.dnalinks.in https://sdk.twilio.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com"
         },
         {
           "key": "X-Frame-Options",
@@ -58,12 +155,16 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
         }
       ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/custom-tennis-builder",
+      "destination": "/custom-tennis-builder.html"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "/api/index?route=seo&action=sitemap"
@@ -472,5 +573,7 @@
       "source": "/((?!api/|.*\\..*).*)",
       "destination": "/api/index?route=seo&action=not-found"
     }
-  ]
+  ],
+  "buildCommand": "",
+  "framework": null
 }
