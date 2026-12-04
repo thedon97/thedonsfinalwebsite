@@ -148,8 +148,8 @@ function categorySlug(category = "") {
 
 const staticPageMeta = {
     "/": {
-        title: "Custom Jeweler NYC & Engagement Rings | The Don Jewelers",
-        description: "Design custom engagement rings and diamond jewelry with a private NYC jeweler. GIA and IGI options, financing, insured shipping, and personal service.",
+        title: "Custom Engagement Rings | Lehigh Valley & NYC | The Don Jewelers",
+        description: "Design custom engagement rings with a private jeweler serving Easton, Allentown, Bethlehem and NYC. Certified diamonds, financing and insured shipping.",
         label: "Home",
         priority: "1.0"
     },
@@ -1311,9 +1311,9 @@ function localBusinessJsonLd() {
         hasMap: GOOGLE_BUSINESS_PROFILE_URL,
         openingHoursSpecification: [ {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" ],
+            dayOfWeek: [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ],
             opens: "08:00",
-            closes: "20:00"
+            closes: "18:00"
         } ],
         priceRange: "$$$",
         description: "Appointment-only private jeweler for custom engagement rings, diamond jewelry, CAD design, diamond sourcing, and nationwide jewelry consultation.",
@@ -1396,7 +1396,7 @@ async function sitemap(req, res) {
 }
 
 function robots(req, res) {
-    const body = `User-agent: * Allow: / Disallow: /admin Disallow: /api/ Disallow: /checkout Disallow: /checkout-success Disallow: /checkout-cancel Disallow: /account Disallow: /cart?* Sitemap: ${SITE_URL}/sitemap.xml `;
+    const body = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /checkout\nDisallow: /checkout-success\nDisallow: /checkout-cancel\nDisallow: /account\nDisallow: /cart?*\nSitemap: ${SITE_URL}/sitemap.xml\n`;
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
