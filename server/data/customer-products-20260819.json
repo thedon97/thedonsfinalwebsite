@@ -1736,6 +1736,1464 @@
       "madeToOrder": true,
       "available": true,
       "source": "manual"
+    },
+    {
+      "id": "scrollwork-oval-engagement-ring",
+      "name": "Alma Oval Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1950,
+      "estimate": 1950,
+      "priceLabel": "",
+      "image": "assets/customer-products/scrollwork-oval-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A six-prong oval diamond sits above an engraved scrollwork band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1950
+            ],
+            [
+              "1.5 carat",
+              2350
+            ],
+            [
+              "2 carats",
+              2750
+            ],
+            [
+              "2.5 carats",
+              3150
+            ],
+            [
+              "3 carats",
+              3550
+            ],
+            [
+              "3.5 carats",
+              3950
+            ],
+            [
+              "4 carats",
+              4350
+            ],
+            [
+              "4.5 carats",
+              4750
+            ],
+            [
+              "5 carats",
+              5150
+            ],
+            [
+              "5.5 carats",
+              5550
+            ],
+            [
+              "6 carats",
+              5950
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Oval Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "aurelia-d-oro-oval-engagement-ring-scrollwork-oval-engagement-ring",
+      "previousNames": [
+        "Aurelia d’Oro Oval Engagement Ring"
+      ]
+    },
+    {
+      "id": "ribbon-marquise-solitaire-engagement-ring",
+      "name": "Duquesa Marquise Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1950,
+      "estimate": 1950,
+      "priceLabel": "",
+      "image": "assets/customer-products/ribbon-marquise-solitaire-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A slender twisted band frames a marquise solitaire.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1950
+            ],
+            [
+              "1.5 carat",
+              2350
+            ],
+            [
+              "2 carats",
+              2750
+            ],
+            [
+              "2.5 carats",
+              3150
+            ],
+            [
+              "3 carats",
+              3550
+            ],
+            [
+              "3.5 carats",
+              3950
+            ],
+            [
+              "4 carats",
+              4350
+            ],
+            [
+              "4.5 carats",
+              4750
+            ],
+            [
+              "5 carats",
+              5150
+            ],
+            [
+              "5.5 carats",
+              5550
+            ],
+            [
+              "6 carats",
+              5950
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "la-contessa-marquise-solitaire-engagement-ring-ribbon-marquise-solitaire-engagement-ring",
+      "previousNames": [
+        "La Contessa Marquise Solitaire Engagement Ring"
+      ]
+    },
+    {
+      "id": "blush-floral-cushion-engagement-ring",
+      "name": "Rosa Cushion Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/blush-floral-cushion-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Floral engraving and round shoulder accents frame a blush cushion diamond.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Cushion"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Blush pink"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Cushion Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "fiore-di-rosa-cushion-engagement-ring-blush-floral-cushion-engagement-ring",
+      "previousNames": [
+        "Fiore di Rosa Cushion Engagement Ring"
+      ]
+    },
+    {
+      "id": "laurel-leaf-marquise-engagement-ring",
+      "name": "Laurel Marquise Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1950,
+      "estimate": 1950,
+      "priceLabel": "",
+      "image": "assets/customer-products/laurel-leaf-marquise-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Sculpted leaves curl around a marquise diamond.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1950
+            ],
+            [
+              "1.5 carat",
+              2350
+            ],
+            [
+              "2 carats",
+              2750
+            ],
+            [
+              "2.5 carats",
+              3150
+            ],
+            [
+              "3 carats",
+              3550
+            ],
+            [
+              "3.5 carats",
+              3950
+            ],
+            [
+              "4 carats",
+              4350
+            ],
+            [
+              "4.5 carats",
+              4750
+            ],
+            [
+              "5 carats",
+              5150
+            ],
+            [
+              "5.5 carats",
+              5550
+            ],
+            [
+              "6 carats",
+              5950
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "alloro-reale-marquise-engagement-ring-laurel-leaf-marquise-engagement-ring",
+      "previousNames": [
+        "Alloro Reale Marquise Engagement Ring"
+      ]
+    },
+    {
+      "id": "blue-marquise-infinity-engagement-ring",
+      "name": "Azul Marquise Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/blue-marquise-infinity-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Polished loops weave around the round accents beside a blue marquise diamond.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Blue"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "riviera-azzurra-marquise-engagement-ring-blue-marquise-infinity-engagement-ring",
+      "previousNames": [
+        "Riviera Azzurra Marquise Engagement Ring"
+      ]
+    },
+    {
+      "id": "champagne-marquise-scroll-engagement-ring",
+      "name": "Miel Marquise Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/champagne-marquise-scroll-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A champagne marquise diamond meets clusters of round accents on an engraved band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Champagne"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "sole-di-venezia-marquise-engagement-ring-champagne-marquise-scroll-engagement-ring",
+      "previousNames": [
+        "Sole di Venezia Marquise Engagement Ring"
+      ]
+    },
+    {
+      "id": "radiant-scroll-solitaire-engagement-ring",
+      "name": "Imperio Radiant Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1950,
+      "estimate": 1950,
+      "priceLabel": "",
+      "image": "assets/customer-products/radiant-scroll-solitaire-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Four corner prongs hold a radiant diamond above an engraved scrollwork band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1950
+            ],
+            [
+              "1.5 carat",
+              2350
+            ],
+            [
+              "2 carats",
+              2750
+            ],
+            [
+              "2.5 carats",
+              3150
+            ],
+            [
+              "3 carats",
+              3550
+            ],
+            [
+              "3.5 carats",
+              3950
+            ],
+            [
+              "4 carats",
+              4350
+            ],
+            [
+              "4.5 carats",
+              4750
+            ],
+            [
+              "5 carats",
+              5150
+            ],
+            [
+              "5.5 carats",
+              5550
+            ],
+            [
+              "6 carats",
+              5950
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Radiant"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Radiant Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "palazzo-ducale-radiant-engagement-ring-radiant-scroll-solitaire-engagement-ring",
+      "previousNames": [
+        "Palazzo Ducale Radiant Engagement Ring"
+      ]
+    },
+    {
+      "id": "green-oval-cluster-engagement-ring",
+      "name": "Verde Oval Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/green-oval-cluster-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Graduated diamond clusters flank a green oval center.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Green"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Oval Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "giardino-verde-oval-engagement-ring-green-oval-cluster-engagement-ring",
+      "previousNames": [
+        "Giardino Verde Oval Engagement Ring"
+      ]
+    },
+    {
+      "id": "ice-blue-oval-cascade-engagement-ring",
+      "name": "Cielo Oval Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/ice-blue-oval-cascade-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "Round accents taper away from an ice-blue oval diamond along a slender band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Ice blue"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Oval Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "luce-di-como-oval-engagement-ring-ice-blue-oval-cascade-engagement-ring",
+      "previousNames": [
+        "Luce di Como Oval Engagement Ring"
+      ]
+    },
+    {
+      "id": "pink-pear-blossom-engagement-ring",
+      "name": "Aurora Pear Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/pink-pear-blossom-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A pink pear-shaped diamond sits between two flower-like clusters of round diamonds.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Pear"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Pink"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Pear Center"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual",
+      "slug": "ros-e-de-monaco-pear-engagement-ring-pink-pear-blossom-engagement-ring",
+      "previousNames": [
+        "Rosée de Monaco Pear Engagement Ring"
+      ]
     }
   ]
 }

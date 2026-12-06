@@ -1,9 +1,10 @@
 const Stripe = require("stripe");
 const { readJson, sendJson } = require("./_http");
 const { getProduct } = require("./_product-store");
-const { fetchFeed } = require("./_diamond-utils");
+const { loadFeed: fetchFeed } = require("./_diamond-utils");
 const { fetchVendor } = require("./_live-inventory-utils");
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
+const tennisBuilder = require("./_tennis-builder");
 const { configured: leadDatabaseConfigured, createLead, updateLeadCheckout } = require("./_lead-store");
 const { processFallbackEmails, processLeadEmails } = require("./send-request")._test;
 
@@ -80,6 +81,8 @@ async function savedProductLine(body) {
   const product = await getProduct(body.productId);
   if (!product) throw new Error("Product not found.");
   if (!product.available || product.hidden) throw new Error("This product is currently unavailable.");
+  if ((product.metadata?.fields||product.fields||[]).some(([label])=>label==='Chain Length') && (product.metadata?.fields||product.fields||[]).some(([label])=>label==='Diamond Size')) throw new Error('Please use the custom tennis builder and confirm your design quote before payment.');
+  if (product.requiresQuote || product.metadata?.requiresQuote || product.tennisChain || product.metadata?.tennisChain) throw new Error("This catalog item requires a confirmed quote before payment. Please request current pricing.");
   const unitAmount = product.source === "manual"
     ? manualSelectedPrice(product, body.selections || {})
     : product.priceCents;
@@ -109,6 +112,7 @@ async function liveDiamondLine(body) {
     if (cached?.payload?.diamonds?.length) items = cached.payload.diamonds;
     else {
       const result = await fetchFeed(feed, page);
+      if (result.stale) throw new Error("Please confirm current diamond availability before checkout.");
       items = result.diamonds;
       await setInventoryCache(`${feed}:${page}`, { diamonds: items }, 900);
     }
@@ -127,8 +131,8 @@ async function liveDiamondLine(body) {
   const diamond = items.find((item) => String(item.id) === String(body.diamondId)
     || String(item.stockNumber) === String(body.stockNumber));
   if (!diamond) throw new Error("This diamond is no longer in the current active inventory.");
-  if (/HPHT/i.test(JSON.stringify(diamond)) || !/CVD/i.test(`${diamond.growthMethod || "CVD"} ${diamond.diamondType || ""}`)) {
-    throw new Error("Only active CVD lab-grown diamonds can be checked out.");
+  if (/HPHT/i.test(`${diamond.growthMethod || ""} ${diamond.diamondType || ""}`)) {
+    throw new Error("This growth method requires a confirmed quote before payment.");
   }
   const price = numericPrice(diamond.price);
   if (!price) throw new Error("This diamond requires a current price request before checkout.");
@@ -203,7 +207,9 @@ module.exports = async function handler(req, res) {
     const body = await readJson(req);
     const lines = body.kind === "live-diamond"
       ? [{ ...(await liveDiamondLine(body)), quantity: 1 }]
-      : await checkoutLines(body);
+      : body.kind === "tennis-builder"
+        ? [{ ...tennisBuilder.checkoutLine(body.configuration || {}), quantity: 1 }]
+        : await checkoutLines(body);
     const line = {
       ...lines[0],
       name: lines.length === 1 ? lines[0].name : `${lines.length} jewelry items`,

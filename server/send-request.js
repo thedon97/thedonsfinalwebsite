@@ -1,3 +1,4 @@
+const { sanitize: sanitizeAttribution } = require("../public/traffic-attribution");
 const { readJson, sendJson } = require("./_http");
 const {
   businessEmail,
@@ -104,6 +105,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const payload = await readJson(req);
+    payload.attribution = sanitizeAttribution(payload.attribution);
     if (!leadDatabaseConfigured()) {
       const result = await processFallbackEmails(payload);
       sendFallbackResult(res, result, false);
