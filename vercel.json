@@ -4,6 +4,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/products/the-donya-pink-rose-engagement-ring",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/products/the-danya-eternal-rose-engagement-ring",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/products/the-donya-fleur-royale-engagement-ring",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
       "source": "/engagement-preview.html",
       "destination": "/category/engagement-rings",
       "permanent": true

@@ -22,9 +22,6 @@ const engagementDisplayOrder = [
  'rose-three-stone-diamond-engagement-ring',
  'princess-solitaire-diamond-engagement-ring',
  'luna-solitaire',
- 'the-donya-fleur-royale-engagement-ring',
- 'the-danya-eternal-rose-engagement-ring',
- 'the-donya-pink-rose-engagement-ring',
  'yellow-oval-diamond-ring','pink-oval-engagement-ring','queen-aurelia-oval-marquise-ring'
 ];
 function displayRank(product) {
