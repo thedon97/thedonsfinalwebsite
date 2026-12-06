@@ -52,7 +52,7 @@
 
   const play = () => {
     const v = videos[current];
-    if (userPaused || !inView || document.hidden) { v.pause(); return; }
+    if (userPaused || !inView || document.hidden || root.classList.contains('df-viewer-on')) { v.pause(); return; }
     const p = v.play();
     if (p && p.catch) p.catch(() => { userPaused = true; sync(); });
     sync();
@@ -99,6 +99,7 @@
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: 0.15 }).observe(film);
+    new IntersectionObserver(([e]) => root.classList.toggle('df-film-inview', e.intersectionRatio > 0.5), { threshold: [0, 0.5, 1] }).observe(film);
   }
   document.addEventListener('visibilitychange', play);
 
@@ -106,16 +107,53 @@
   if (!reduced) raf = requestAnimationFrame(tick);
   addEventListener('pagehide', () => cancelAnimationFrame(raf));
 
-  /* ---- "View in 3D": glide to the 3D ring and switch on free rotation ---- */
-  document.querySelectorAll('[data-df-open-3d]').forEach((a) => a.addEventListener('click', (e) => {
-    const stage = document.getElementById('cad-stage');
-    if (!stage) return;
-    e.preventDefault();
-    const story = stage.closest('.cad-story') || stage;
-    scrollTo({ top: scrollY + story.getBoundingClientRect().top, behavior: reduced ? 'instant' : 'smooth' });
-    setTimeout(() => {
-      const explore = document.getElementById('explore-toggle');
-      if (explore && explore.getAttribute('aria-pressed') !== 'true') explore.click();
-    }, reduced ? 50 : 900);
+  /* ---- 3D model: a full-screen viewer opened by the floating button. The 3D engine and the
+     ring model (~5 MB) download only the first time someone opens it, never on page load. ---- */
+  const viewer = document.getElementById('cad-viewer');
+  const floatBtn = document.querySelector('.df-float');
+  let loaded = null, opener = null;
+  const startExplore = () => {
+    const explore = document.getElementById('explore-toggle');
+    if (explore && explore.getAttribute('aria-pressed') !== 'true') explore.click();
+  };
+  const load3d = () => loaded || (loaded = new Promise((resolve) => {
+    const sc = document.createElement('script');
+    sc.type = 'module';
+    sc.src = viewer.dataset.src;
+    sc.onload = resolve; sc.onerror = resolve;
+    document.body.appendChild(sc);
   }));
+  const openViewer = (e) => {
+    if (!viewer) return;
+    e?.preventDefault();
+    opener = document.activeElement;
+    viewer.hidden = false;
+    viewer.classList.add('is-open');
+    root.classList.add('df-viewer-on');
+    play(); /* pauses the film while the viewer covers it */
+    viewer.querySelector('.df-viewer-close')?.focus({ preventScroll: true });
+    load3d().then(() => setTimeout(startExplore, 60));
+  };
+  const closeViewer = () => {
+    if (!viewer || viewer.hidden) return;
+    viewer.classList.remove('is-open');
+    viewer.hidden = true;
+    root.classList.remove('df-viewer-on');
+    play();
+    opener?.focus?.({ preventScroll: true });
+  };
+  document.querySelectorAll('[data-df-open-3d]').forEach((a) => a.addEventListener('click', openViewer));
+  viewer?.querySelector('.df-viewer-close')?.addEventListener('click', closeViewer);
+  viewer?.querySelector('.cad-skip')?.addEventListener('click', closeViewer);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeViewer(); });
+  if (location.hash === '#cad-stage' || location.hash === '#cad-viewer') openViewer();
+  /* warm the 3D files once the visitor shows intent (hover or first touch on the button) */
+  ['pointerenter', 'touchstart'].forEach((t) => floatBtn?.addEventListener(t, () => {
+    if (loaded || floatBtn.dataset.warm) return;
+    floatBtn.dataset.warm = '1';
+    for (const href of ['/monarch/vendor/three.module.js', viewer?.dataset.src]) {
+      if (!href) continue;
+      const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = href; document.head.appendChild(l);
+    }
+  }, { passive: true }));
 })();
