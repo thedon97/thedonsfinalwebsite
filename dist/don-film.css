@@ -185,3 +185,42 @@
   .df-film:after{z-index:0}
   .df-bubble{bottom:118px;right:28px}
 }
+
+/* ---- floating "Press here for 3D model" button (page-level, sits above the live-chat pill) ---- */
+.df-float{position:fixed;right:28px;bottom:92px;z-index:2147481000;font:inherit;cursor:pointer;color:#f2ebda;text-align:left;
+  animation:df-float-in .8s 1.2s cubic-bezier(.2,.7,.2,1) both}
+.df-float .df-orb b{color:#0b0a07;background:#cfb67e}
+.df-float:focus-visible{outline:2px solid #f4d495;outline-offset:4px}
+.df-viewer-on .df-float,.df-curtain-on .df-float{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes df-float-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .df-float{top:auto;right:12px;bottom:76px;padding:4px 14px 4px 4px;gap:10px;border-radius:60px}
+  .df-float>span:last-child{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+  .df-float .df-orb{width:42px;height:42px}
+  .df-float .df-orb img{width:30px;height:30px}
+  .df-float span{font-size:6.5px;letter-spacing:1.4px}
+  .df-float strong{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.df-float{animation:none}}
+
+/* ---- the 3D model as a full-screen viewer (closed until the button is pressed) ---- */
+.cinematic-home .cad-story.df-viewer:not(.is-open){display:none!important}
+.cinematic-home .cad-story.df-viewer.is-open{display:block;position:fixed!important;inset:0!important;height:100%!important;min-height:0!important;z-index:2147482000;background:#090907;overflow:hidden;animation:df-viewer-in .45s ease both}
+.cinematic-home .df-viewer .cad-stage{position:relative!important;top:0!important;height:100%!important;min-height:0!important}
+.df-viewer .chapter-nav,.df-viewer .scroll-hint{display:none!important}
+.df-viewer-on,.df-viewer-on body{overflow:hidden!important}
+.df-viewer-close{position:absolute;top:20px;right:22px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #cfb67e80;background:#0b0a08cc;color:#ecdcb6;display:grid;place-items:center;padding:0;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s,color .3s}
+.df-viewer-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4}
+.df-viewer-close:hover{background:#cfb67e;color:#0b0a07}
+.df-viewer-close:focus-visible{outline:2px solid #f4d495;outline-offset:3px}
+@media (max-width:900px){.df-viewer-close{top:auto;bottom:calc(100% - 64px);right:14px;width:40px;height:40px}}
+@keyframes df-viewer-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cinematic-home .cad-story.df-viewer.is-open{animation:none}}
+@media (max-width:900px){
+  /* while the opening film fills the phone screen the button is a compact orb, clear of the film's links */
+  .df-film-inview .df-float{bottom:96px;padding:4px;gap:0}
+  .df-film-inview .df-float>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .df-viewer-close{bottom:auto;top:12px;right:auto;left:12px}
+}
+/* the floating button only exists where the 3D viewer does (not after in-app navigation to other pages) */
+body:not(:has(#cad-viewer)) .df-float{display:none!important}

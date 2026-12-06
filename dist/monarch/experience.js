@@ -7,7 +7,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const stage=document.querySelector('#cad-stage'),story=document.querySelector('.cad-story'),canvas=document.querySelector('#cad-canvas'),status=document.querySelector('#cad-status');
 if(new URLSearchParams(location.search).has('verde')){
   const intro=stage.querySelector('.chapter');
-  intro.querySelector('h1').textContent='Verde Oval';
+  intro.querySelector('h1,h2').textContent='Verde Oval';
   intro.querySelector('.chapter-copy').textContent='Photo-based 3D study of the green oval and diamond cluster setting.';
   stage.querySelector('.cad-poster').src='/monarch/assets/green-oval-cluster-engagement-ring-catalog.webp';
 }
