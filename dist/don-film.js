@@ -70,7 +70,8 @@
 
   /* live ambient: a tiny cover-cropped copy of the playing clip, blurred by CSS (desktop only) */
   const live = film.querySelector('.df-live');
-  const ctx = live && matchMedia('(min-width: 901px)').matches ? live.getContext('2d', { alpha: false }) : null;
+  /* desktop now plays its own widescreen film full-bleed, so the blurred canvas copy is retired */
+  const ctx = null;
   let frame = 0;
   const drawLive = () => {
     const v = videos[current];

@@ -172,3 +172,16 @@
   .df-orb{width:50px;height:50px}
   .df-orb img{width:36px;height:36px}
 }
+
+/* ---- desktop: one widescreen film, full-bleed behind the whole opening (mirrors the mobile layout) ----
+   The desktop clips (don-film-*-desktop.mp4) are composed 16:9 with the jewel on the right, so the frame,
+   borders and the blurred canvas copy are no longer needed. The 3D bubble sits above the live-chat button. */
+@media (min-width:901px){
+  .df-live,.df-ambient,.df-frame:before,.df-corner{display:none!important}
+  .df-frame{inset:0;top:0;left:0;width:100%;height:100%;aspect-ratio:auto;transform:none;box-shadow:none;border:0;z-index:-2;background:#090907}
+  .df-frame:after{background:linear-gradient(0deg,#090907d9 0%,transparent 24%,transparent 84%,#09090780 100%)}
+  .df-video{object-fit:cover;object-position:64% 42%}
+  .df-film:before{z-index:-1;background:linear-gradient(90deg,#090907f2 0%,#090907d9 24%,#09090799 40%,#09090714 56%,transparent 64%)}
+  .df-film:after{z-index:0}
+  .df-bubble{bottom:118px;right:28px}
+}
