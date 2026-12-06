@@ -3194,6 +3194,1458 @@
       "previousNames": [
         "Rosée de Monaco Pear Engagement Ring"
       ]
+    },
+    {
+      "id": "sol-oval-bezel-engagement-ring",
+      "name": "Sol Oval Bezel Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/sol-oval-bezel-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "An oval diamond wrapped in a polished bezel on a smooth, tapering gold band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Oval Center",
+        "Bezel Set"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "reina-esmeralda-three-stone-engagement-ring",
+      "name": "Reina Esmeralda Three-Stone Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/reina-esmeralda-three-stone-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "An emerald-cut center diamond flanked by tapered baguettes on a polished white-metal band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Emerald"
+          ]
+        ],
+        [
+          "Side Stone Shape",
+          [
+            "Tapered baguette"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Emerald Center",
+        "Three-Stone"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "ola-marquise-bypass-engagement-ring",
+      "name": "Ola Marquise Bypass Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/ola-marquise-bypass-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A marquise diamond held on the diagonal by a sculpted gold bypass band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center",
+        "Bypass Band"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "dorada-emerald-bezel-engagement-ring",
+      "name": "Dorada Emerald Bezel Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/dorada-emerald-bezel-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "An emerald-cut diamond in a clean gold bezel above a slim polished band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Emerald"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Emerald Center",
+        "Bezel Set"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "estrella-marquise-cluster-engagement-ring",
+      "name": "Estrella Marquise Cluster Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/estrella-marquise-cluster-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A marquise center surrounded by a cluster of diamond accents on a gold band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center",
+        "Cluster"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "oceano-blue-oval-half-moon-engagement-ring",
+      "name": "Océano Blue Oval Half-Moon Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/oceano-blue-oval-half-moon-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A blue oval center diamond between two white half-moon diamonds on a polished platinum-look band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Side Stone Shape",
+          [
+            "Half-moon"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Blue"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Blue Oval",
+        "Three-Stone"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "rosa-antigua-pink-oval-engraved-ring",
+      "name": "Rosa Antigua Pink Oval Engraved Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/rosa-antigua-pink-oval-engraved-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A pink oval center diamond set above a hand-engraved yellow-gold band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Pink"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Pink Oval",
+        "Engraved Band"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "celeste-engraved-blue-oval-ring",
+      "name": "Celeste Engraved Blue Oval Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/celeste-engraved-blue-oval-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A blue oval center diamond above an engraved yellow-gold band with diamond accents.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Oval"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "Blue"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Blue Oval",
+        "Engraved Band"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "emperatriz-cushion-halo-engagement-ring",
+      "name": "Emperatriz Cushion Halo Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/emperatriz-cushion-halo-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A cushion-cut center diamond framed by a diamond halo on an engraved gold band.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Cushion"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Cushion Center",
+        "Halo"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
+    },
+    {
+      "id": "jardin-rosa-marquise-engagement-ring",
+      "name": "Jardín Rosa Marquise Engagement Ring",
+      "category": "Engagement Rings",
+      "secondaryCategories": [
+        "Women's Rings"
+      ],
+      "price": 1800,
+      "estimate": 1800,
+      "priceLabel": "",
+      "image": "assets/customer-products/jardin-rosa-marquise-engagement-ring.jpg",
+      "imageUrl": "",
+      "gallery": [],
+      "description": "A marquise diamond on a band of sculpted gold roses, pink accent stones and marquise diamond leaves.",
+      "specs": "",
+      "fields": [
+        [
+          "Diamond Size",
+          [
+            [
+              "1 carat",
+              1800
+            ],
+            [
+              "1.5 carat",
+              2150
+            ],
+            [
+              "2 carats",
+              2500
+            ],
+            [
+              "2.5 carats",
+              2850
+            ],
+            [
+              "3 carats",
+              3200
+            ],
+            [
+              "3.5 carats",
+              3550
+            ],
+            [
+              "4 carats",
+              3900
+            ],
+            [
+              "4.5 carats",
+              4250
+            ],
+            [
+              "5 carats",
+              4600
+            ],
+            [
+              "5.5 carats",
+              4950
+            ],
+            [
+              "6 carats",
+              5300
+            ]
+          ]
+        ],
+        [
+          "Center Stone Shape",
+          [
+            "Marquise"
+          ]
+        ],
+        [
+          "Side Stone Shape",
+          [
+            "Round and marquise, pink accents"
+          ]
+        ],
+        [
+          "Diamond Color",
+          [
+            "D",
+            "E",
+            "F"
+          ]
+        ],
+        [
+          "Clarity",
+          [
+            "VVS",
+            "VS"
+          ]
+        ],
+        [
+          "Metal",
+          [
+            "14K Yellow Gold",
+            "14K White Gold",
+            "14K Rose Gold",
+            "18K Yellow Gold",
+            "18K White Gold",
+            "18K Rose Gold",
+            "Platinum"
+          ]
+        ],
+        [
+          "Ring Size",
+          [
+            "3",
+            "3.5",
+            "4",
+            "4.5",
+            "5",
+            "5.5",
+            "6",
+            "6.5",
+            "7",
+            "7.5",
+            "8",
+            "8.5",
+            "9",
+            "9.5",
+            "10",
+            "10.5",
+            "11",
+            "11.5",
+            "12",
+            "12.5",
+            "13"
+          ]
+        ]
+      ],
+      "metalSurcharges": {
+        "14K Yellow Gold": 0,
+        "14K White Gold": 0,
+        "14K Rose Gold": 0,
+        "18K Yellow Gold": 350,
+        "18K White Gold": 350,
+        "18K Rose Gold": 350,
+        "Platinum": 450
+      },
+      "badges": [
+        "Engagement Ring",
+        "Marquise Center",
+        "Floral Band"
+      ],
+      "notice": "",
+      "madeToOrder": true,
+      "available": true,
+      "source": "manual"
     }
   ]
 }
