@@ -1350,8 +1350,8 @@ function localBusinessJsonLd() {
         })),
         address: {
             "@type": "PostalAddress",
-            addressLocality: "New York",
-            addressRegion: "NY",
+            addressLocality: "Easton",
+            addressRegion: "PA",
             addressCountry: "US"
         },
         contactPoint: [ {
