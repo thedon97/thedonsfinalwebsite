@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/custom-engagement-rings-nyc",
+      "destination": "/custom-engagement-rings",
+      "permanent": true
+    },
+    {
       "source": "/products/the-donya-pink-rose-engagement-ring",
       "destination": "/category/engagement-rings",
       "permanent": true
