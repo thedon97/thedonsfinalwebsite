@@ -23,9 +23,6 @@ const CUSTOM_IMAGE_REPLACEMENTS = Object.freeze({
 });
 
 const HOME_FEATURED_FLORAL_IDS = Object.freeze([
-    "the-donya-fleur-royale-engagement-ring",
-    "the-danya-eternal-rose-engagement-ring",
-    "the-donya-pink-rose-engagement-ring",
     "the-donya-rose-bloom-earrings",
     "the-donya-golden-bloom-earrings",
     "the-donya-midnight-bloom-earrings"
