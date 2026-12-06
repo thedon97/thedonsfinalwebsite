@@ -4,6 +4,191 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/products/round-eternity-ring-tj6071rec",
+      "destination": "/category/wedding-bands",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-martini-stud-earrings-tj5258esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-basket-stud-earrings-tj1700esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/monarch-pink-diamond-ring-lgd-pink-oval-engagement-ring",
+      "destination": "/products/monarch-pink-diamond-ring-pink-oval-engagement-ring",
+      "permanent": true
+    },
+    {
+      "source": "/diamonds/lab-grown/round-solitaire-pendant-lgd1489pc",
+      "destination": "/category/pendants-charms",
+      "permanent": true
+    },
+    {
+      "source": "/products/pear-basket-stud-earrings-tj9078esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj9228tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-necklace-tj8564ncw",
+      "destination": "/diamond-tennis-chains",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-necklace-tj6793ncw",
+      "destination": "/diamond-tennis-chains",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-eternity-ring-tj4606rec",
+      "destination": "/category/wedding-bands",
+      "permanent": true
+    },
+    {
+      "source": "/products/monarch-canary-oval-ring-lgd-yellow-oval-diamond-ring",
+      "destination": "/products/monarch-canary-oval-ring-yellow-oval-diamond-ring",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-pear-engagement-ring-tj8070rfc",
+      "destination": "/category/engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-bezel-stud-earrings-tj7847esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj7073tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-hoops-earrings-tj5551ehc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/imperial-pear-cut-filigree-men-s-wedding-band-lgd-mens-pear-cut-filigree-diamond-wedding-band",
+      "destination": "/products/imperial-pear-cut-filigree-men-s-wedding-band-mens-pear-cut-filigree-diamond-wedding-band",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-earrings-tj6727efc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-martini-set-diamond-studs-lgd-round-martini-diamond-studs",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-martini-stud-earrings-tj5207esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj4906tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-basket-stud-earrings-tj4698esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/princess-diamond-studs-lgd-celeste-halo",
+      "destination": "/products/princess-diamond-studs-celeste-halo",
+      "permanent": true
+    },
+    {
+      "source": "/products/fear-no-evil-baby-angel-pendant-by-the-don-jewelers-fear-no-evil-baby-angel-pendant",
+      "destination": "/category/pendants-charms",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-buy-an-engagement-ring",
+      "destination": "/custom-engagement-rings",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj9191tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/oval-tennis-bracelet-tj9680tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-choose-gold-chains",
+      "destination": "/category/chains",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-to-know-before-buying-a-diamond-cross",
+      "destination": "/category/pendants-charms",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj9192tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj9435tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/pear-fancy-necklace-tj9780ncw",
+      "destination": "/category/necklaces",
+      "permanent": true
+    },
+    {
+      "source": "/products/round-tennis-bracelet-tj8463tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/products/pear-tennis-necklace-tj9516ncw",
+      "destination": "/diamond-tennis-chains",
+      "permanent": true
+    },
+    {
+      "source": "/products/emerald-tennis-bracelet-tj10014tbc",
+      "destination": "/diamond-tennis-bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/diamonds/lab-grown/round-basket-stud-earrings-tj6988esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/products/pear-oval-fancy-earrings-tj7001fec",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
+      "source": "/diamonds/lab-grown/round-basket-stud-earrings-tj6057esc",
+      "destination": "/category/womens-earrings",
+      "permanent": true
+    },
+    {
       "source": "/custom-engagement-rings-nyc",
       "destination": "/custom-engagement-rings",
       "permanent": true
