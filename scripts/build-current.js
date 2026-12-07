@@ -12,13 +12,20 @@ const terser=require('terser');
 (async()=>{
 const outputs={};
 for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'public/local-guides.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
+// main.min.js and bootstrap.min.js are served "immutable" for a year, so every reference carries a fingerprint of the file's
+// own contents: any code change gets a new URL and every browser picks it up on the next visit.
+const fingerprint=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12);
+outputs['bootstrap.min.js']=outputs['bootstrap.min.js'].replace(/main\.min\.js\?v=[\w.-]+/g,'main.min.js?v='+fingerprint(outputs['main.min.js']));
+const stampVersions=html=>html.replace(/bootstrap\.min\.js\?v=[\w.-]+/g,'bootstrap.min.js?v='+fingerprint(outputs['bootstrap.min.js'])).replace(/main\.min\.js\?v=[\w.-]+/g,'main.min.js?v='+fingerprint(outputs['main.min.js']));
+const serverTemplate=path.join(root,'server/template.html'),templateBefore=fs.readFileSync(serverTemplate,'utf8'),templateAfter=stampVersions(templateBefore);
+if(templateAfter!==templateBefore)fs.writeFileSync(serverTemplate,templateAfter);
 fs.rmSync(output,{recursive:true,force:true});fs.cpSync(staticRoot,output,{recursive:true});
 for(const [name,body]of Object.entries(outputs))fs.writeFileSync(path.join(output,name),body);
 const originalHtml=fs.readFileSync(path.join(staticRoot,'index.html'),'utf8'),authoredHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const body=html=>html.match(/<body\b[\s\S]*$/i)?.[0];
 const approvedCopy=require('./approved-home-copy.json'); const expectedBody=approvedCopy.reduce((html,[from,to])=>html.replaceAll(from,to),body(originalHtml)||'');
 if(!body(originalHtml)||expectedBody!==body(authoredHtml))throw Error('Homepage body differs from approved production; visual review required');
-fs.writeFileSync(path.join(output,'index.html'),authoredHtml);
+fs.writeFileSync(path.join(output,'index.html'),stampVersions(authoredHtml));
 const film=path.join(root,'public/don-film.js');if(fs.existsSync(film))fs.copyFileSync(film,path.join(output,'don-film.js'));
 const tennis=path.join(root,'public/tennis-builder.js');if(fs.existsSync(tennis))fs.copyFileSync(tennis,path.join(output,'tennis-builder.js'));
 const admin=path.join(root,'public/admin-leads.html');if(fs.existsSync(admin))fs.copyFileSync(admin,path.join(output,'admin-leads.html'));
