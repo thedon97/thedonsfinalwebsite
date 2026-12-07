@@ -1,5 +1,8 @@
 const { catalogCategoryLabel } = require("./_merchandising");
 const fs = require("fs");
+const eastonGuide = require("../public/easton-guide.js");
+const SEARCH_IMAGE = "https://www.thedonjewelersandjewelrynyc.com/images/search/custom-engagement-rings-easton-pa.jpg";
+function preferredSearchImage(pathname){return /engagement|ring|^\/$/.test(String(pathname))?SEARCH_IMAGE:DEFAULT_IMAGE;}
 
 const path = require("path");
 
@@ -656,6 +659,7 @@ const categoryPageMeta = {
 
 function pageMetaForPath(pathname) {
     const clean = `/${String(pathname || "").replace(/^\/+|\/+$/g, "")}`.replace(/\/$/, "") || "/";
+    if(clean===eastonGuide.data.path)return {path:clean,...eastonGuide.data};
     if (staticPageMeta[clean]) {
         const meta = {
             path: clean,
@@ -1034,6 +1038,7 @@ async function diamondPage(req, res, certNumber) {
 }
 
 function pageMain(meta) {
+    if(meta.path===eastonGuide.data.path)return eastonGuide.render();
     if (meta.path === "/") return applyHomepageCustomPricing(homeMain());
     const ctas = moneyPageCtas(meta.path);
     const supporting = moneyPageSupport(meta);
@@ -1112,6 +1117,8 @@ function pageJsonLd(meta, url) {
         "@context": "https://schema.org",
         "@type": "WebPage",
         name: meta.label,
+        primaryImageOfPage: {"@type":"ImageObject",url:preferredSearchImage(meta.path)},
+        image: preferredSearchImage(meta.path),
         headline: meta.title.replace(" | The Don Jewelers", ""),
         description: meta.description,
         url: url,
@@ -1278,7 +1285,7 @@ function localBusinessJsonLd() {
         alternateName: BRAND_ALIASES,
         url: SITE_URL,
         logo: `${SITE_URL}/don-logo.jpg`,
-        image: DEFAULT_IMAGE,
+        image: eastonGuide.data.images.map(image=>SITE_URL+image.src),
         email: CONTACT_EMAIL,
         telephone: PHONE_DISPLAY,
         sameAs: OFFICIAL_SOCIAL_LINKS,
@@ -1320,7 +1327,7 @@ function staticPage(req, res, pathname) {
         title: meta.title,
         description: meta.description,
         url: url,
-        image: DEFAULT_IMAGE,
+        image: preferredSearchImage(meta.path),
         imageAlt: `${meta.label} by ${BUSINESS_NAME}`,
         jsonLd: jsonLd
     }).replace(/<div id="app">[\s\S]*?<\/div>/i, `<div id="app">${renderShell(pageMain(meta), meta.path)}</div>`);
@@ -1356,7 +1363,7 @@ async function sitemap(req, res) {
     const products = (await listVisibleProducts()).filter(product => product.available !== false && !product.hidden);
     const basePaths = [ [ "/", "weekly", "1.0" ], [ "/products", "daily", "0.9" ], [ "/select-diamond", "daily", "0.8" ], [ "/custom-orders", "monthly", "0.8" ], [ "/start-custom-ring-design", "monthly", "0.95" ], [ "/ring-size-guide", "monthly", "0.82" ], [ "/diamond-shape-guide", "monthly", "0.84" ], [ "/category/engagement-rings", "weekly", "0.9" ], [ "/category/wedding-bands", "weekly", "0.8" ], [ "/category/chains", "weekly", "0.8" ], [ "/category/bracelets", "weekly", "0.8" ], [ "/category/pendants-charms", "weekly", "0.8" ], [ "/custom-engagement-rings", "monthly", "0.9" ], [ "/lab-diamond-rings", "monthly", "0.85" ], [ "/natural-diamond-rings", "monthly", "0.85" ], [ "/diamond-tennis-chains", "monthly", "0.85" ], [ "/diamond-tennis-bracelets", "monthly", "0.85" ], [ "/diamond-pendants", "monthly", "0.85" ], [ "/diamond-crosses", "monthly", "0.8" ], [ "/custom-jewelry", "monthly", "0.9" ], [ "/jewelry-financing", "monthly", "0.8" ], [ "/diamond-education", "monthly", "0.8" ], [ "/lab-diamonds-vs-natural-diamonds", "monthly", "0.8" ], [ "/jewelry-care", "monthly", "0.75" ], [ "/custom-cad-design", "monthly", "0.85" ], [ "/nyc-diamond-district-jeweler", "monthly", "0.95" ], [ "/private-jeweler", "monthly", "0.9" ], [ "/appointment-only-jeweler", "monthly", "0.85" ], [ "/engagement-rings-allentown-pa", "monthly", "0.9" ], [ "/engagement-rings-lehigh-valley", "monthly", "0.9" ], [ "/custom-jewelry-nyc", "monthly", "0.9" ], [ "/custom-jeweler-new-jersey", "monthly", "0.88" ], [ "/diamond-jeweler-connecticut", "monthly", "0.88" ], [ "/tri-state-custom-jeweler", "monthly", "0.9" ], [ "/diamond-jeweler-pennsylvania", "monthly", "0.88" ], [ "/free-engagement-ring-consultation", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-allentown", "monthly", "0.88" ], [ "/private-jeweler-allentown", "monthly", "0.86" ], [ "/engagement-rings-nyc", "monthly", "0.92" ], [ "/engagement-rings-tri-state", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-nyc", "monthly", "0.9" ], [ "/custom-diamond-pendants-nyc", "monthly", "0.86" ], [ "/custom-jewelry-allentown-pa", "monthly", "0.88" ], [ "/custom-jewelry-lehigh-valley", "monthly", "0.88" ], [ "/tennis-bracelets-allentown-pa", "monthly", "0.86" ], [ "/cvd-lab-grown-diamond-jewelry", "daily", "0.88" ], [ "/diamond-rings-near-me", "monthly", "0.88" ], [ "/engagement-rings-new-jersey", "monthly", "0.88" ], [ "/engagement-rings-connecticut", "monthly", "0.88" ], [ "/engagement-ring-consultation-easton-bethlehem", "monthly", "0.92" ], [ "/custom-jewelry-project-gallery", "monthly", "0.88" ], [ "/the-don-jewelers", "monthly", "0.95" ], [ "/the-don-jewelers-and-jewelry", "monthly", "0.95" ], [ "/don-jewelers-nyc", "monthly", "0.9" ], [ "/the-don-jewelers-engagement-rings", "monthly", "0.92" ], [ "/diamond-pendants-allentown-pa", "monthly", "0.84" ], [ "/custom-engagement-ring-process", "monthly", "0.9" ], [ "/engagement-ring-cost-guide", "monthly", "0.88" ], [ "/lab-diamond-buying-guide", "monthly", "0.88" ], [ "/private-jeweler-vs-retail-store", "monthly", "0.86" ], [ "/service-areas", "monthly", "0.86" ], [ "/custom-jeweler-syracuse-ny", "monthly", "0.84" ], [ "/custom-jeweler-floral-park-ny", "monthly", "0.84" ], [ "/custom-jeweler-long-island-ny", "monthly", "0.86" ], [ "/custom-jeweler-new-york-state", "monthly", "0.86" ], [ "/custom-jeweler-philadelphia-pa", "monthly", "0.84" ], [ "/custom-jeweler-pennsylvania", "monthly", "0.88" ], [ "/custom-jewelry-pennsylvania", "monthly", "0.9" ], [ "/jewelry-store-easton-pa", "monthly", "0.9" ], [ "/engagement-rings-easton-pa", "monthly", "0.92" ], [ "/diamond-jewelry-pennsylvania", "monthly", "0.9" ], [ "/diamond-district-custom-jewelry-nyc", "monthly", "0.94" ], [ "/custom-jeweler-northern-new-jersey", "monthly", "0.84" ], [ "/custom-jeweler-ohio", "monthly", "0.82" ], [ "/blog", "weekly", "0.7" ] ];
     basePaths.push(["/category/womens-rings", "weekly", "0.82"]);
-    const urls = [ ...basePaths.map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority)), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
+    const urls = [ ...basePaths.map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority, preferredSearchImage(pagePath)===DEFAULT_IMAGE?"":preferredSearchImage(pagePath))), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/xml; charset=utf-8");

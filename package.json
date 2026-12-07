@@ -14,7 +14,7 @@
     "check": "node scripts/check-current.js",
     "lint": "npm run check",
     "typecheck": "node scripts/check-current.js",
-    "test:seo": "node tests/seo-merchant-safety.cjs",
+    "test:seo": "node tests/seo-merchant-safety.cjs && node tests/easton-image-seo.cjs",
     "test:notifications": "node scripts/notification-audit.js",
     "test:production": "node scripts/production-health.js",
     "validate": "npm run lint && npm run typecheck && npm run build && npm run test:assets && npm run test:checkout && npm run test:seo && npm run test:notifications && npm run test:attribution && npm run test:tennis",

@@ -11,7 +11,7 @@ if(!['dist','dist-release'].includes(path.basename(output))||path.dirname(output
 const terser=require('terser');
 (async()=>{
 const outputs={};
-for(const name of ['main','bootstrap']){const result=await terser.minify(fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
+for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
 fs.rmSync(output,{recursive:true,force:true});fs.cpSync(staticRoot,output,{recursive:true});
 for(const [name,body]of Object.entries(outputs))fs.writeFileSync(path.join(output,name),body);
 const originalHtml=fs.readFileSync(path.join(staticRoot,'index.html'),'utf8'),authoredHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
@@ -21,6 +21,7 @@ if(!body(originalHtml)||expectedBody!==body(authoredHtml))throw Error('Homepage 
 fs.writeFileSync(path.join(output,'index.html'),authoredHtml);
 const tennis=path.join(root,'public/tennis-builder.js');if(fs.existsSync(tennis))fs.copyFileSync(tennis,path.join(output,'tennis-builder.js'));
 const admin=path.join(root,'public/admin-leads.html');if(fs.existsSync(admin))fs.copyFileSync(admin,path.join(output,'admin-leads.html'));
+fs.cpSync(path.join(root,'public/images/search'),path.join(output,'images/search'),{recursive:true});
 const generated=new Set(['main.min.js','bootstrap.min.js','index.html','tennis-builder.js']);
 for(const item of manifest.files)if(!generated.has(item.path)&&hash(path.join(output,item.path))!==item.sha256)throw Error('Build modified original '+item.path);
 console.log('Built current storefront; preserved '+manifest.files.length+' static paths with byte verification.');
