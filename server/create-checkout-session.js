@@ -14,6 +14,14 @@ const STRIPE_PAYMENT_LINK = process.env.STRIPE_PAYMENT_LINK || "https://buy.stri
 const PROMOTION_CODE = "THEDON15";
 const PROMOTION_COUPON_ID = "the-don-15-percent";
 
+const CHECKOUT_BRANDING = {
+  display_name: "The Don Jewelers & Jewelry",
+  background_color: "#0b0a08",
+  button_color: "#c9a24f",
+  border_style: "rectangular",
+  font_family: "lora",
+};
+
 function stripeClient() {
   if (!process.env.STRIPE_SECRET_KEY) throw new Error("Missing server environment variable: STRIPE_SECRET_KEY");
   return new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -267,7 +275,7 @@ module.exports = async function handler(req, res) {
     const stripe = stripeClient();
     if(lead.stripeSessionId){const prior=await stripe.checkout.sessions.retrieve(lead.stripeSessionId);if(prior.status!=="open")throw Error("This checkout has closed. Please start a new checkout.");sendJson(res,200,{ok:true,clientSecret:prior.client_secret,leadId:lead.publicId,reused:true});return;}
     const nameParts = String(contact.customer.name || "").trim().split(/\s+/), firstName = nameParts.shift() || "", lastName = nameParts.join(" ");
-    const session = await stripe.checkout.sessions.create({
+    const sessionParams = {
       mode: "payment",
       ui_mode: "embedded_page",
       line_items: lines.map((item) => ({
@@ -317,7 +325,17 @@ module.exports = async function handler(req, res) {
         },
       },
       return_url: `${origin}/#/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
-    },{idempotencyKey:`checkout-${contact.key}`});
+    };
+    // Black-and-gold payment form to match the site. If Stripe ever rejects the branding, fall back to the
+    // default look rather than failing the checkout (separate idempotency key, since the parameters differ).
+    let session;
+    try {
+      session = await stripe.checkout.sessions.create({ ...sessionParams, branding_settings: CHECKOUT_BRANDING }, { idempotencyKey: `checkout-${contact.key}` });
+    } catch (brandingError) {
+      if (!/branding/i.test(String(brandingError?.message || "") + String(brandingError?.param || ""))) throw brandingError;
+      console.warn("Stripe checkout branding rejected; using default appearance:", brandingError.message);
+      session = await stripe.checkout.sessions.create(sessionParams, { idempotencyKey: `checkout-${contact.key}-plain` });
+    }
     const payload = checkoutLeadPayload({ body, line, session, origin });
     payload.notificationKey=`checkout-${lead.publicId}`;
     if (lead) {
