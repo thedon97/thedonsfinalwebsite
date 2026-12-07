@@ -266,6 +266,7 @@ module.exports = async function handler(req, res) {
     }
     const stripe = stripeClient();
     if(lead.stripeSessionId){const prior=await stripe.checkout.sessions.retrieve(lead.stripeSessionId);if(prior.status!=="open")throw Error("This checkout has closed. Please start a new checkout.");sendJson(res,200,{ok:true,clientSecret:prior.client_secret,leadId:lead.publicId,reused:true});return;}
+    const nameParts = String(contact.customer.name || "").trim().split(/\s+/), firstName = nameParts.shift() || "", lastName = nameParts.join(" ");
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       ui_mode: "embedded_page",
@@ -294,12 +295,14 @@ module.exports = async function handler(req, res) {
           label: { type: "custom", custom: "First name" },
           type: "text",
           optional: false,
+          ...(firstName ? { text: { default_value: firstName.slice(0, 255) } } : {}),
         },
         {
           key: "last_name",
           label: { type: "custom", custom: "Last name" },
           type: "text",
           optional: false,
+          ...(lastName ? { text: { default_value: lastName.slice(0, 255) } } : {}),
         },
         {
           key: "offer_code",
