@@ -30,6 +30,7 @@ const film=path.join(root,'public/don-film.js');if(fs.existsSync(film))fs.copyFi
 const tennis=path.join(root,'public/tennis-builder.js');if(fs.existsSync(tennis))fs.copyFileSync(tennis,path.join(output,'tennis-builder.js'));
 const admin=path.join(root,'public/admin-leads.html');if(fs.existsSync(admin))fs.copyFileSync(admin,path.join(output,'admin-leads.html'));
 fs.cpSync(path.join(root,'public/images/search'),path.join(output,'images/search'),{recursive:true});
+fs.cpSync(path.join(root,'public/images/home'),path.join(output,'images/home'),{recursive:true});
 const generated=new Set(['main.min.js','bootstrap.min.js','index.html','tennis-builder.js','don-film.js']);
 for(const item of manifest.files)if(!generated.has(item.path)&&hash(path.join(output,item.path))!==item.sha256)throw Error('Build modified original '+item.path);
 console.log('Built current storefront; preserved '+manifest.files.length+' static paths with byte verification.');

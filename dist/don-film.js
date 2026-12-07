@@ -18,7 +18,7 @@
     curtain.querySelector('.df-curtain-skip')?.addEventListener('click', open);
     curtain.addEventListener('click', open);
     addEventListener('keydown', open, { once: true });
-    setTimeout(open, 1900);
+    setTimeout(open, 2400);
   }
 
   /* ---- two-scene reel ---- */
