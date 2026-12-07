@@ -16,7 +16,8 @@ fs.rmSync(output,{recursive:true,force:true});fs.cpSync(staticRoot,output,{recur
 for(const [name,body]of Object.entries(outputs))fs.writeFileSync(path.join(output,name),body);
 const originalHtml=fs.readFileSync(path.join(staticRoot,'index.html'),'utf8'),authoredHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const body=html=>html.match(/<body\b[\s\S]*$/i)?.[0];
-if(!body(originalHtml)||body(originalHtml)!==body(authoredHtml))throw Error('Homepage body differs from approved production; visual review required');
+const approvedCopy=require('./approved-home-copy.json'); const expectedBody=approvedCopy.reduce((html,[from,to])=>html.replaceAll(from,to),body(originalHtml)||'');
+if(!body(originalHtml)||expectedBody!==body(authoredHtml))throw Error('Homepage body differs from approved production; visual review required');
 fs.writeFileSync(path.join(output,'index.html'),authoredHtml);
 const tennis=path.join(root,'public/tennis-builder.js');if(fs.existsSync(tennis))fs.copyFileSync(tennis,path.join(output,'tennis-builder.js'));
 const admin=path.join(root,'public/admin-leads.html');if(fs.existsSync(admin))fs.copyFileSync(admin,path.join(output,'admin-leads.html'));

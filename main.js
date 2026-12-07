@@ -4536,7 +4536,7 @@ function collectCheckoutContact() {
     return new Promise(resolve => {
         const overlay = document.createElement('div');
         overlay.className = 'stripe-checkout-overlay';
-        overlay.innerHTML = '<section class="stripe-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-contact-title"><header><h2 id="checkout-contact-title">Before You Check Out</h2><button type="button" data-contact-close aria-label="Close checkout">Close</button></header><p>Please provide your email address and phone number so The Don Jewelers &amp; Jewelry can assist you with your purchase and provide personalized customer service.</p><form id="checkout-contact-form"><label>Full name<input name="name" autocomplete="name" required minlength="2" maxlength="120"></label><label>Email address — required<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Phone number — required<input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><label class="checkout-consent"><input name="consent" type="checkbox"> I agree to receive follow-up calls, emails and text messages from The Don Jewelers &amp; Jewelry regarding my jewelry selection, order or inquiry.</label><p>Your information is kept private and secure. <a href="#/privacy-policy">Privacy policy</a></p><p role="alert" data-contact-error></p><button class="button button-gold" type="submit">Continue to Secure Checkout</button></form></section>';
+        overlay.innerHTML = '<section class="stripe-checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-contact-title"><header><h2 id="checkout-contact-title">Before You Check Out</h2><button type="button" data-contact-close aria-label="Close checkout">Close</button></header><p>Please provide your email address and phone number so The Don Jewelers &amp; Jewelry can assist you with your purchase and provide personalized customer service.</p><form id="checkout-contact-form" style="display:grid;gap:16px"><label style="display:grid;gap:6px">Full name<input style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #b89a5b;border-radius:4px;background:#fff;color:#17120c;font:inherit" name="name" autocomplete="name" required minlength="2" maxlength="120"></label><label style="display:grid;gap:6px">Email address — required<input style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #b89a5b;border-radius:4px;background:#fff;color:#17120c;font:inherit" name="email" type="email" autocomplete="email" required maxlength="254"></label><label style="display:grid;gap:6px">Phone number — required<input style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #b89a5b;border-radius:4px;background:#fff;color:#17120c;font:inherit" name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><label class="checkout-consent" style="display:flex;align-items:flex-start;gap:10px"><input name="consent" type="checkbox" style="width:auto;flex:none"> I agree to receive follow-up calls, emails and text messages from The Don Jewelers &amp; Jewelry regarding my jewelry selection, order or inquiry.</label><p>Your information is kept private and secure. <a href="#/privacy-policy">Privacy policy</a></p><p role="alert" data-contact-error></p><button class="button button-gold" type="submit">Continue to Secure Checkout</button></form></section>';
         document.body.appendChild(overlay);
         document.body.classList.add('checkout-open');
         const previousFocus = document.activeElement;
@@ -4567,13 +4567,6 @@ async function startProductCheckout(e) {
     const t = e.textContent;
     e.disabled = !0, e.textContent = "Loading secure checkout...";
     try {
-        await loadStripeJs();
-        const t = await fetchWithTimeout("/api/stripe-config", {
-            headers: {
-                Accept: "application/json"
-            }
-        }, 1e4), a = await t.json();
-        if (!t.ok || !a.publishableKey) throw new Error(a.message || "Stripe is not configured.");
         const n = e.dataset.buyTennis ? {
             kind: "tennis-builder",
             configuration: JSON.parse(e.dataset.buyTennis)
@@ -4601,6 +4594,14 @@ async function startProductCheckout(e) {
         };
         const contact = await collectCheckoutContact();
         if (!contact) return;
+        await loadStripeJs();
+        const t = await fetchWithTimeout("/api/stripe-config", {
+            headers: {
+                Accept: "application/json"
+            }
+        }, 1e4), a = await t.json();
+        if (!t.ok || !a.publishableKey) throw new Error(a.message || "Stripe is not configured.");
+
         Object.assign(n, contact);
         n.attribution = typeof window.DonAttribution?.get === 'function' ? window.DonAttribution.get() : {};
         const retryIdentity=JSON.stringify(n);
