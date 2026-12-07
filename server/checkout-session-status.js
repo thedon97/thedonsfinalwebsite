@@ -45,7 +45,7 @@ module.exports = async function handler(req, res) {
       items,
     });
   } catch (error) {
-    console.error("Checkout status lookup failed", { sessionId, message: error?.message || String(error) });
+    console.error("Checkout status lookup failed", {code:"STATUS_LOOKUP_FAILED"});
     sendJson(res, 502, { ok: false, message: "Checkout status could not be verified." });
   }
 };

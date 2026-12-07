@@ -198,16 +198,18 @@ function emailAttachments(files = []) {
   });
 }
 
-async function sendResendEmail({ to, subject, text, html, replyTo, attachments = [] }) {
+async function sendResendEmail({ to, subject, text, html, replyTo, attachments = [], idempotencyKey }) {
   const apiKey = clean(process.env.RESEND_API_KEY);
   if (!apiKey) {
     return { ok: false, status: 503, message: "Email notifications are not configured. Add RESEND_API_KEY in Vercel." };
   }
   const response = await fetch("https://api.resend.com/emails", {
+    signal: AbortSignal.timeout(10000),
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      ...(idempotencyKey ? {"Idempotency-Key":idempotencyKey} : {}),
     },
     body: JSON.stringify({
       from: fromEmail(),
@@ -230,6 +232,7 @@ async function sendBusinessEmail(payload) {
   const customer = normalizedCustomer(payload);
   return sendResendEmail({
     to: businessEmail(),
+    idempotencyKey:payload.notificationKey?`${payload.notificationKey}-business`:undefined,
     replyTo: clean(customer.email),
     subject: requestSubject(payload),
     text: requestText(payload),
@@ -243,6 +246,7 @@ async function sendCustomerConfirmation(payload) {
   if (!to) return { ok: true, skipped: true, status: 204, message: "No customer email provided." };
   return sendResendEmail({
     to,
+    idempotencyKey:payload.notificationKey?`${payload.notificationKey}-customer`:undefined,
     subject: customerSubject(payload),
     text: customerText(payload),
     html: customerHtml(payload),

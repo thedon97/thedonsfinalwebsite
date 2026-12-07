@@ -1,11 +1,26 @@
+const fs = require("fs");
+const path = require("path");
+const bundledImages = new Set(require("./data/merchant-image-manifest.json"));
 const { listVisibleProducts, productSlug, seedManualProducts, seedSnapshotProducts, databaseConfigured } = require("./_product-store");
 
 const SITE_URL = "https://www.thedonjewelersandjewelrynyc.com";
 const BUSINESS_NAME = "The Don Jewelers & Jewelry";
+// Validate bundled image references; retain the original if a derivative is absent.
+function localImageExists(value) {
+  const relative = String(value || "").split(/[?#]/)[0].replace(/^\/+/, "");
+  if (!relative || relative.split(/[\\/]/).includes("..")) return false;
+  if (bundledImages.has(relative)) return true;
+  return ["public", "dist", "."].some(root => {
+    const base = path.resolve(__dirname, "..", root);
+    const file = path.resolve(base, relative);
+    return file.startsWith(base + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile();
+  });
+}
 function optimizedLocalImage(value) {
   const text = String(value || "").replace(/^\/+/, "");
-  if (!/\.(?:png|jpe?g)$/i.test(text)) return text;
-  return text.replace(/\.(?:png|jpe?g)$/i, "-catalog.webp");
+  const candidate = text.replace(/\.(?:png|jpe?g)(?=[?#]|$)/i, "-catalog.webp");
+  if (candidate !== text && localImageExists(candidate)) return candidate;
+  return localImageExists(text) ? text : "";
 }
 
 function xml(value) {
@@ -19,9 +34,10 @@ function xml(value) {
 
 function absoluteImage(value) {
   const text = String(value || "").trim();
-  if (!text) return `${SITE_URL}/don-logo-catalog.webp`;
+  if (!text) return "";
   if (/^https?:\/\//i.test(text)) return text;
-  return `${SITE_URL}/${optimizedLocalImage(text)}`;
+  const image = optimizedLocalImage(text);
+  return image ? `${SITE_URL}/${image}` : "";
 }
 
 function productUrl(product) {
@@ -46,7 +62,7 @@ function description(product) {
     specs.caratWeight && `Carat weight: ${specs.caratWeight}`,
     specs.color && `Color: ${specs.color}`,
     specs.clarity && `Clarity: ${specs.clarity}`,
-    product.madeToOrder && "Made to order by The Don Jewelers & Jewelry.",
+    "Made to order by The Don Jewelers & Jewelry. Production and delivery timing are confirmed for the selected design before ordering.",
   ].filter(Boolean).join(" ");
   return details || `${product.name} from ${BUSINESS_NAME}, available for private jeweler quote, custom jewelry consultation, and insured shipping where appropriate.`;
 }
@@ -63,13 +79,14 @@ async function productsForFeed() {
 }
 
 async function xmlFeed(req, res) {
-  const products = (await productsForFeed()).filter((product) => price(product)).slice(0, 4000);
+  const products = (await productsForFeed()).filter((product) => price(product) && absoluteImage(product.imageUrl || product.image)).slice(0, 4000);
   const items = products.map((product) => {
     const productPrice = price(product);
     const gallery = (Array.isArray(product.gallery) ? product.gallery : [])
+      .map(absoluteImage)
       .filter(Boolean)
       .slice(0, 8)
-      .map((image) => `<g:additional_image_link>${xml(absoluteImage(image))}</g:additional_image_link>`)
+      .map((image) => `<g:additional_image_link>${xml(image)}</g:additional_image_link>`)
       .join("\n        ");
     return `
       <item>
@@ -86,7 +103,7 @@ async function xmlFeed(req, res) {
         <g:google_product_category>Apparel &amp; Accessories &gt; Jewelry</g:google_product_category>
         <g:product_type>${xml(product.category || "Jewelry")}</g:product_type>
         <g:shipping_label>insured-jewelry</g:shipping_label>
-        <g:custom_label_0>${product.madeToOrder || product.source === "lgd-jewelry" ? "made-to-order" : "ready-made"}</g:custom_label_0>
+        <g:custom_label_0>made-to-order</g:custom_label_0>
         <g:custom_label_1>insured-shipping</g:custom_label_1>
         <g:identifier_exists>no</g:identifier_exists>
       </item>
@@ -114,6 +131,6 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     res.statusCode = 500;
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
-    res.end(`Merchant feed unavailable: ${error.message}`);
+    res.end("Merchant feed temporarily unavailable.");
   }
 };

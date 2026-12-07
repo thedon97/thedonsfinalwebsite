@@ -1,0 +1,127 @@
+html{scroll-behavior:smooth}body{margin:0;background:#090907;overflow-x:hidden}.preview-banner{height:20px;position:sticky;top:0;z-index:100;background:#19160f;color:#bca77c;font:400 8px/20px Outfit,Arial,sans-serif;letter-spacing:2px;text-align:center}.site-header.don-header{top:20px!important}.cinematic-home .cad-story{height:900vh}.cinematic-home .cad-stage{position:sticky;top:114px;height:calc(100svh - 114px);isolation:isolate;overflow:hidden;background:#090907}.cinematic-home .cad-stage:before{display:none}.cad-atmosphere{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 74% 46%,#66502c23,transparent 60%),linear-gradient(150deg,#090907,#100e0b);pointer-events:none}.cad-poster{position:absolute;right:-2%;top:0;width:80%;height:100%;object-fit:contain;opacity:1;z-index:1;transition:opacity .9s ease;mix-blend-mode:lighten}#cad-canvas{position:absolute;right:0;top:0;width:78%;height:100%;z-index:2;opacity:0;transition:opacity 1s ease;touch-action:pan-y}.cad-stage.cad-ready:not(.render-mode) #cad-canvas{opacity:1}.cad-stage.cad-ready:not(.render-mode) .cad-poster{opacity:0}.cad-vignette{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#090907 0,#090907de 20%,transparent 53%),linear-gradient(0deg,#090907cc,transparent 19%)}.cad-stage .grid{z-index:4;pointer-events:none;opacity:.26}.cad-stage .chapter{z-index:6;left:5.5vw;top:25%;max-width:520px;width:42%;opacity:0;pointer-events:none;transition:opacity .7s,transform .7s;transform:translateY(12px)}.cad-stage .chapter.active{opacity:1;pointer-events:auto;transform:none}.cad-stage .chapter h1,.cad-stage .chapter h2{font-size:clamp(57px,6.5vw,102px);line-height:1.03}.cad-stage .chapter .chapter-copy{font-size:14px;line-height:1.85;max-width:340px}.cad-stage .chapter h1 em,.cad-stage .chapter h2 em{font-style:normal;color:#cfb67e}.cad-stage .view-switch{z-index:8;right:5.5vw;top:27px}.cad-stage .stage-foot,.cad-stage .chapter-nav{z-index:8}.cad-stage .stage-foot{left:5.5vw;right:5.5vw;bottom:25px}.cad-stage .piece-caption{max-width:330px}.cad-stage .piece-caption small{display:block;color:#928165;font:300 8px/1.6 Outfit,Arial;letter-spacing:1.3px;margin-top:8px}#cad-status{display:block;font:300 9px/1.5 Outfit,Arial;letter-spacing:.5px;color:#b5a27c;margin-top:12px}.cad-stage .cad-word{display:inline-block;white-space:nowrap}.cad-stage .cad-letter{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(16px);transition:opacity .65s,filter .65s,transform .65s;transition-delay:calc(var(--i)*.015s)}.cad-stage .active .cad-letter{opacity:1;filter:none;transform:none}.cad-stage .gold-link svg{width:31px;height:20px;fill:none;stroke:currentColor;stroke-width:1}.cad-stage .chapter-nav button{cursor:pointer}.craft-proof{padding:100px 6vw;background:#0e0c09;border-top:1px solid #cfb67e25}.craft-proof .section-top{display:flex;justify-content:space-between;gap:40px;align-items:end}.craft-proof h2{font-size:clamp(39px,4.2vw,65px);line-height:1.05;margin-top:16px}.craft-proof h2 em{font-style:normal;color:#cfb67e}.proof-intro{max-width:320px;font-size:13px;color:#a99d84;line-height:1.8}.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px}.proof-grid figure{margin:0;min-width:0}.proof-grid figure>img{width:100%;height:350px;object-fit:cover;background:#eee}.proof-grid figcaption{font:400 24px/1.35 Italiana,Georgia,serif;color:#e7d9b9;margin-top:22px}.proof-grid figcaption span{display:block;font:400 8px/1.8 Outfit,Arial;letter-spacing:1.7px;color:#ad9567;margin-bottom:8px}.finished-photo{height:350px;position:relative;overflow:hidden;background:#15120f}.finished-photo img{position:absolute;width:125%;max-width:none!important;height:auto;left:-12.5%;top:-90px}.preview-menu{background:#11100c;border:1px solid #ae95633d;color:#eadcc2;width:min(430px,90vw);padding:34px}.preview-menu h2{font:400 40px Italiana,serif}.preview-menu nav{display:grid;gap:18px;margin-top:35px}.preview-menu a{font:300 17px Outfit,Arial;color:#d8c6a3;text-decoration:none;border-bottom:1px solid #ae95632a;padding-bottom:16px}.dialog-close,.gallery-view button{background:none;border:1px solid #ae956355;color:#d8c6a3;padding:9px 15px;font:300 12px Outfit;cursor:pointer}.preview-menu .dialog-close{float:right}dialog::backdrop{background:#000a;backdrop-filter:blur(7px)}.gallery-view p{padding:16px;color:#ad9e82;font-size:12px}.cursor-inner,.cursor-outer{position:fixed;top:0;left:0;pointer-events:none;border:1px solid #d4b77880;border-radius:50%;z-index:200;transform:translate(-50%,-50%);opacity:0}.cursor-inner{width:4px;height:4px;background:#d4b778}.cursor-outer{width:32px;height:32px}body.pointer-seen .cursor-inner,body.pointer-seen .cursor-outer{opacity:1}@media(min-width:701px){body.pointer-seen,.pointer-seen a,.pointer-seen button{cursor:none}}@media(max-width:1050px) and (min-width:701px){.cinematic-home .cad-stage{top:150px;height:calc(100svh - 150px)}}@media(max-width:700px){.preview-banner{font-size:7px;letter-spacing:1.2px}.cinematic-home .cad-stage{top:98px;height:calc(100svh - 98px)}#cad-canvas{width:100%;height:66%;top:0}.cad-poster{width:100%;height:66%;right:0}.cad-vignette{background:linear-gradient(0deg,#090907 3%,#090907e8 28%,transparent 68%)}.cad-stage .chapter{left:24px;right:24px;width:auto;max-width:none;top:auto;bottom:87px}.cad-stage .chapter h1,.cad-stage .chapter h2{font-size:49px;line-height:1.03}.cad-stage .chapter .chapter-copy{font-size:11px;line-height:1.75;max-width:290px;margin-top:18px}.cad-stage .view-switch{right:24px;top:17px}.cad-stage .chapter-actions{margin-top:19px;gap:24px}.cad-stage .chapter-nav{bottom:24px;right:22px}.cad-stage .stage-foot{left:24px;right:24px;bottom:23px}.cad-stage .grid{inset:70px 24px}.cad-stage .piece-caption{display:none}.craft-proof{padding:60px 23px}.craft-proof .section-top{display:block}.proof-intro{margin-top:22px}.proof-grid{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:28px}.proof-grid figure>img,.finished-photo{height:360px}.finished-photo img{top:-105px}.proof-grid figcaption{font-size:28px}.cursor-inner,.cursor-outer{display:none}}@media(max-height:740px) and (max-width:700px){.cad-stage .chapter h1,.cad-stage .chapter h2{font-size:43px}.cad-stage .chapter{bottom:72px}.cad-stage .chapter .chapter-copy{font-size:10px;margin-top:13px}.cad-stage .chapter-actions{margin-top:13px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cad-stage .cad-letter{transition:none;filter:none;transform:none}.cursor-inner,.cursor-outer{display:none}.cad-stage .chapter{transition:none}}
+
+/* Shorter story and direct, independent inspection controls. */
+.cinematic-home .cad-story{height:300vh}.cad-poster{mix-blend-mode:normal}.cad-stage .cad-tools{position:absolute;z-index:12;right:5.5vw;bottom:95px;max-width:460px;color:#cfb67e}.cad-tools-row{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.cad-tools button{min-height:38px;min-width:38px;border:1px solid #d0b27155;border-radius:22px;background:#0d0c09cc;color:#ddc590;font:300 10px/1.2 Outfit,Arial,sans-serif;padding:9px 13px;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s}.cad-tools button:hover,.cad-tools button[aria-pressed=true]{background:#b99a5826;border-color:#d0b271aa}.cad-tools button:disabled{opacity:.35;cursor:default}.cad-tools button[hidden]{display:none!important}.cad-tools svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.15;fill:none;vertical-align:middle}.cad-tools #explore-toggle{min-width:112px}.cad-tools #zoom-in,.cad-tools #zoom-out{font-size:19px;line-height:1}.cad-tools #explore-hint{display:block;text-align:right;font:300 9px/1.6 Outfit,Arial,sans-serif;color:#aa9a7a;margin-top:10px;letter-spacing:.15px}.cad-tools .cad-skip{display:flex;justify-content:flex-end;align-items:center;gap:14px;color:#cbb47f;text-decoration:none;font:300 9px/1.6 Outfit,Arial,sans-serif;margin-top:10px}.cad-tools .cad-skip svg{width:25px}#cad-canvas{cursor:grab;touch-action:pan-y}body.pointer-seen #cad-canvas{cursor:grab!important}.is-exploring #cad-canvas{touch-action:none}.is-exploring #cad-canvas:active,body.pointer-seen .is-exploring #cad-canvas:active{cursor:grabbing!important}.render-mode .cad-tools{opacity:.3;pointer-events:none}.cad-stage:has(#cad-canvas:focus-visible){outline:1px solid #c9ad72;outline-offset:-3px}
+@media(max-width:700px){.cinematic-home .cad-story{height:260vh}.cad-stage .cad-tools{bottom:17px;left:23px;right:23px;max-width:none}.cad-tools-row{justify-content:center;gap:8px}.cad-tools button{min-height:40px;min-width:40px;font-size:10px}.cad-tools #explore-toggle{min-width:128px}.cad-tools #follow-scroll{display:none!important}.cad-tools #explore-hint{text-align:center;font-size:8px;margin-top:8px}.cad-tools .cad-skip{display:none}.cad-stage .stage-foot{display:none}.cad-stage .chapter{bottom:131px}.cad-stage .chapter-nav{bottom:101px;right:24px}.cad-stage .chapter h1,.cad-stage .chapter h2{font-size:45px}.cad-stage .chapter .chapter-copy{margin-top:15px}.cad-stage .chapter-actions{margin-top:16px}#cad-canvas{pointer-events:none}.is-exploring #cad-canvas{pointer-events:auto}.cad-stage .view-switch{top:16px}.cad-stage .cad-poster{top:0}}
+@media(max-height:740px) and (max-width:700px){.cad-stage .chapter{bottom:124px}.cad-stage .chapter h1,.cad-stage .chapter h2{font-size:40px}.cad-stage .chapter .chapter-copy{margin-top:11px}.cad-stage .chapter-actions{margin-top:12px}}
+.site-header.don-header a{text-decoration:none!important}.cad-stage #cad-canvas{right:-7%}.cad-stage .cad-poster{right:-7%;width:78%}@media(max-width:700px){.cad-stage #cad-canvas{right:0}.cad-stage .cad-poster{right:0;width:100%}}
+/* Preserve the storefront's base sizing and clear, readable mobile typography. */
+*,*::before,*::after{box-sizing:border-box}.don-header-tools .don-bag{stroke:currentColor;fill:none}.cad-stage .chapter h1 br,.cad-stage .chapter h2 br{display:initial!important}.site-header.don-header{min-height:94px}.cad-stage .chapter h1,.cad-stage .chapter h2{overflow-wrap:normal;word-break:normal}@media(max-width:700px){.site-header.don-header{min-height:78px}.cad-stage .cad-story{height:260vh}}
+@media(max-width:700px){.cad-stage #cad-canvas,.cad-stage .cad-poster{height:60%;top:-20px}.cad-stage.is-exploring #cad-canvas{height:calc(100% - 95px);top:-12px}.cad-stage.is-exploring .chapter{opacity:0!important;pointer-events:none!important}.cad-stage.is-exploring .chapter-nav{opacity:0;pointer-events:none}.cad-stage #cad-canvas{transition:opacity .7s,height .35s ease,top .35s ease}}
+
+/* Matched studio atmosphere; restrained so the CAD remains the focus. */
+.cad-atmosphere{background:linear-gradient(90deg,#090907 0%,#090907df 26%,#09090740 67%,#09090765),url('/monarch/assets/studio-backdrop-frameless.webp') center right/cover!important;opacity:.88!important}.no-studio-backdrop .cad-atmosphere{background:#090907!important}.cad-stage .grid{opacity:.07}.cad-stage .view-switch{gap:5px}.cad-stage .view-switch button{padding:9px 11px}@media(max-width:700px){.cad-atmosphere{background-position:72% center!important}.cad-stage .view-switch button{padding:8px 9px;font-size:9px}}
+
+@media(max-width:700px){.cad-stage:not(.is-exploring) #cad-canvas,.cad-stage:not(.is-exploring) .cad-poster{top:30px;height:54%}.cad-stage .view-switch{z-index:30}}
+.finished-reveal{position:absolute;inset:9% 10% 12% 51%;z-index:8;opacity:0;pointer-events:none;background:#100e0b;overflow:hidden;display:grid;align-items:center}
+.finished-reveal img{width:100%;height:100%;object-fit:cover;position:absolute;transform:scale(1.21);object-position:50% 49%}
+.finished-reveal span{z-index:1;align-self:end;padding:20px;background:#090907dc;color:#efdbb6;font:13px Outfit,sans-serif;letter-spacing:.12em}
+@media(max-width:700px){.finished-reveal{inset:56px 26px auto;height:calc(54% - 30px)}}
+.finished-reveal video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0908}
+.cad-stage.cad-ready:not(.render-mode) #cad-canvas,
+.cad-stage .cad-poster { opacity: calc(1 - var(--film-blend, 0)); }
+.cad-stage.cad-ready:not(.render-mode) .cad-poster { opacity: 0; }
+.finished-reveal {
+  inset: 9% 13% 22% 48%;
+  border: 1px solid #b9a07445;
+  box-shadow: 0 18px 48px #0007;
+}
+.finished-reveal video {
+  object-fit: cover;
+  object-position: 50% 44%;
+  transform: scale(1.48);
+  transform-origin: 50% 43%;
+  filter: contrast(1.06) saturate(.94);
+}
+.finished-reveal span {
+  background: linear-gradient(transparent,#080705e8);
+  padding: 36px 18px 16px;
+  width:100%;
+}
+@media(max-width:700px){
+  .finished-reveal{inset:56px 25px auto;height:calc(54% - 36px)}
+  .finished-reveal video{transform:scale(1.28)}
+}
+.finished-reveal{background:#0c0a07}.finished-reveal video{background:transparent}
+.finished-reveal:not([inert]){pointer-events:auto}
+.finished-reveal img{inset:0;object-fit:cover;object-position:50% 46%;transform:scale(1.35)}
+.finished-reveal span{text-decoration:underline;text-underline-offset:5px}
+.finished-reveal:focus-visible{outline:2px solid #e2c590;outline-offset:4px}
+/* Keep the editorial collection readable as the interactive stage gives way. */
+.cinematic-home #collections {scroll-margin-top: 122px}
+.cinematic-home #collections .edition-grid img{display:block;width:100%;object-fit:cover}
+.cinematic-home a:focus-visible,.cad-stage button:focus-visible{outline:2px solid #e3c68b;outline-offset:5px}
+@media(max-width:700px){.cinematic-home #collections{scroll-margin-top:105px}}
+.cad-stage:not(.render-mode) .cad-poster{opacity:0}
+.chapter-photo{position:absolute;inset:0 0 0 39%;z-index:2;opacity:0;pointer-events:none;background-size:cover;background-position:center;transition:opacity .55s ease}
+.chapter-photo-verde{background-image:url('/monarch/assets/green-oval-cluster-engagement-ring-catalog.webp')}
+.chapter-photo-azul{background-image:url('/monarch/assets/blue-marquise-infinity-engagement-ring-catalog.webp')}
+.cad-stage[data-chapter="2"]:not(.is-exploring) .chapter-photo-verde,
+.cad-stage[data-chapter="3"]:not(.is-exploring) .chapter-photo-azul{opacity:1}
+.cad-stage:is([data-chapter="2"],[data-chapter="3"]):not(.is-exploring) :is(#cad-canvas,.cad-poster,.view-switch,.cad-tools-row,.cad-explore-hint){opacity:0;pointer-events:none;visibility:hidden}
+.cad-stage button[data-angle]{background:transparent;color:#ead2a1;border:1px solid #a8884d;padding:12px 16px;display:inline-flex;align-items:center;gap:14px}
+.cad-stage button[data-angle]:hover{background:#2c2114;color:#fff0d1}
+#collections a:has(> img){display:block;overflow:hidden;background:#100d0a}
+#collections a > img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.04)}
+@media(max-width:700px){.chapter-photo{inset:0 0 auto;height:55%;background-position:center 48%}.cad-stage button[data-angle]{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){.chapter-photo{transition:none}}
+/* Full-bleed collection chapters with the copy over the photograph. */
+.cad-stage .chapter-photo {
+  inset: 0;
+  height: auto;
+  background-position: center 52%;
+}
+.cad-stage .chapter-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#090705ec 0%,#090705a6 26%,#09070526 58%,transparent 78%),
+    linear-gradient(0deg,#090705b8,transparent 27%);
+}
+.cad-stage:is([data-chapter="2"],[data-chapter="3"]) .chapter h2 {
+  color: #fff5e5;
+  text-shadow: 0 2px 24px #080604a0;
+}
+.cad-stage:is([data-chapter="2"],[data-chapter="3"]) .chapter-copy {color:#f2e7d5}
+@media(max-width:700px){
+  .cad-stage .chapter-photo{background-position:center 43%}
+  .cad-stage .chapter-photo::after{
+    background:linear-gradient(0deg,#090705 0%,#090705e8 21%,#09070570 45%,transparent 67%);
+  }
+}
+/* Repeat the homepage palette and typography in the service footer. */
+body .site-footer {
+  padding: clamp(42px,7vw,96px) clamp(24px,7vw,108px);
+  background:#0c0a08;
+  color:#d3c3ad;
+  border-top:1px solid #84683959;
+}
+.site-footer strong{color:#f0e1c8;font-family:Italiana,Georgia,serif;font-size:clamp(22px,3vw,35px);font-weight:400}
+.site-footer .footer-navigation{border-top:1px solid #84683959;margin-top:36px;padding-top:28px;gap:24px}
+.site-footer .footer-link-group a,.site-footer .footer-contact a{color:#e1c89b;line-height:1.55}
+.site-footer a:hover{color:#fff0d2}
+@media(max-width:700px){
+  body .site-footer{padding:42px 24px 72px}
+  .site-footer .footer-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Claude: in explore mode the ring needs the full stage below 1180px, or it covers the headline. */
+@media(max-width:1180px){.cad-stage.is-exploring .chapter{opacity:0!important;pointer-events:none!important}}
+/* Keep the scroll chapters short and join the collection without a blank beat. */
+.cinematic-home .cad-story{height:calc(var(--monarch-stage-height,100svh) + 115svh)}
+.cinematic-home .cad-story:not(:has(.cad-ready)){height:auto;min-height:0}
+.cinematic-home .cad-story:not(:has(.cad-ready)) .cad-poster{opacity:1}
+.cinematic-home .cad-story:not(:has(.cad-ready)) :is(.cad-tools-row,.chapter-nav,#view-3d){visibility:hidden}
+.cinematic-home .marquee-note{margin:0;padding:clamp(12px,2vw,22px) 18px}
+.cinematic-home .collections#collections{padding-top:clamp(46px,6vw,86px)}
+@media(max-width:700px){.cinematic-home .cad-story{height:185svh}}
+
+/* Claude 2026-11-27: html/body use overflow-x:hidden site-wide, which makes them scroll containers and
+   silently disables position:sticky. The ring stage then scrolled away and left ~1,200px of empty black
+   before "Objects of Desire". `clip` prevents sideways scroll the same way without breaking sticky. */
+html:has(.cinematic-home),html:has(.cinematic-home) body{overflow-x:clip!important}
+@media (max-width:700px) {
+  body:has(.cinematic-home) .site-header.don-header {top:0!important}
+  .cinematic-home .financing-scroll-link:not([hidden]) {top:var(--home-header-height,81px);height:24px}
+  .cinematic-home .cad-stage {top:calc(var(--home-header-height,81px) + 24px);height:calc(100svh - var(--home-header-height,81px) - 24px)}
+}

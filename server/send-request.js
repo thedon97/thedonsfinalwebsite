@@ -15,6 +15,7 @@ const {
 } = require("./_lead-store");
 
 async function sendAndLog(lead, payload, kind) {
+  if(payload.notificationKey?.startsWith("checkout-")&&lead[kind==="business"?"businessEmailStatus":"customerEmailStatus"]==="sent")return {ok:true,skipped:true,message:"Already notified."};
   const recipient = kind === "business" ? businessEmail() : payload.customer?.email;
   const subject = kind === "business" ? requestSubject(payload) : `Customer confirmation: ${requestSubject(payload)}`;
   const result = kind === "business"
@@ -73,6 +74,15 @@ async function processLeadEmails(lead, payload) {
   return { lead: updated, businessResult, customerResult };
 }
 
+
+async function processCheckoutContactEmail(lead,payload){
+  let result;
+  try{result=await sendAndLog(lead,payload,'business');}
+  catch{result={ok:false,message:'Internal checkout email failed.'};await logEmailAttempt(lead.id,{kind:'business',recipient:businessEmail(),subject:requestSubject(payload),status:'failed',error:result.message}).catch(()=>{});}
+  await updateLeadEmailStatus(lead.id,{businessEmailStatus:result.ok?'sent':'failed',customerEmailStatus:lead.customerEmailStatus||'pending',status:result.ok?'pending':'email_failed',lastError:result.ok?'':result.message});
+  return result;
+}
+
 async function processFallbackEmails(payload) {
   const businessResult = await sendBusinessEmail(payload);
   const customerResult = await sendCustomerConfirmation(payload);
@@ -106,25 +116,15 @@ module.exports = async function handler(req, res) {
   try {
     const payload = await readJson(req);
     payload.attribution = sanitizeAttribution(payload.attribution);
-    if (!leadDatabaseConfigured()) {
-      const result = await processFallbackEmails(payload);
-      sendFallbackResult(res, result, false);
-      return;
-    }
-
+    if(!leadDatabaseConfigured()){sendJson(res,503,{ok:false,saved:false,message:'Your request could not be saved. Please try again shortly.'});return;}
     let lead;
-    try {
-      lead = await createLead(payload);
-    } catch (databaseError) {
-      console.warn("Lead database unavailable; sending inquiry emails without persistence.", databaseError.message);
-      const fallback = await processFallbackEmails(payload);
-      sendFallbackResult(res, fallback, false);
-      return;
-    }
+    try{lead=await createLead(payload);}catch{sendJson(res,503,{ok:false,saved:false,message:'Your request could not be saved. Please try again shortly.'});return;}
     const result = await processLeadEmails(lead, payload);
     const ok = result.businessResult?.ok && result.customerResult?.ok;
     sendJson(res, ok ? 200 : 202, {
-      ok,
+      ok:true,
+      saved:true,
+      notificationOk:Boolean(ok),
       leadId: result.lead.publicId,
       message: ok
         ? "Request saved and email notifications sent."
@@ -133,16 +133,16 @@ module.exports = async function handler(req, res) {
       databaseConfigured: true,
       businessEmailStatus: result.lead.businessEmailStatus,
       customerEmailStatus: result.lead.customerEmailStatus,
-      lastError: result.lead.lastError,
+
     });
   } catch (error) {
     sendJson(res, 500, {
       ok: false,
-      message: error?.message || "Request could not be saved or emailed.",
+      message: "Request could not be saved or emailed.",
       emailConfigured: resendConfigured(),
       databaseConfigured: leadDatabaseConfigured(),
     });
   }
 };
 
-module.exports._test = { processFallbackEmails, processLeadEmails };
+module.exports._test = { processFallbackEmails, processLeadEmails, processCheckoutContactEmail };
