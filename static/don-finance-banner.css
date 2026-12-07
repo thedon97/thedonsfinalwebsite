@@ -1,0 +1,53 @@
+/* The Don — $500 credit + financing banner (visual layer only; text, links and behaviour unchanged).
+   Loaded last on every page so it sits above the older banner styles. */
+html body .financing-announcement{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px 30px!important;
+  min-height:0!important;padding:14px max(24px,4.6vw)!important;margin:0!important;
+  background:
+    linear-gradient(90deg,#cfb67e00,#cfb67e66 30%,#f3dc9f 50%,#cfb67e66 70%,#cfb67e00) top/100% 1px no-repeat,
+    radial-gradient(ellipse 40% 140% at 12% 50%,#5a43203d,transparent 70%),
+    linear-gradient(100deg,#0d0b08,#15110b 55%,#0d0b08)!important;
+  border:0!important;border-bottom:1px solid #b5914b47!important;box-shadow:0 10px 30px #00000059!important;
+  color:#efe2c4!important;font:300 12px/1.5 Outfit,Arial,sans-serif!important;text-align:left!important;overflow:hidden
+}
+html body .financing-announcement:before{display:none!important}
+html body .financing-announcement .financing-pulse{display:none!important}
+html body .financing-announcement>strong{display:flex!important;align-items:center;gap:14px!important;margin:0!important;padding-right:30px;border-right:1px solid #cfb67e40;font:400 16px/1 Georgia,serif!important;font-style:normal!important}
+html body .financing-announcement .credit-value{font:400 40px/1 Italiana,Georgia,serif!important;letter-spacing:-.5px!important;color:transparent!important;background:linear-gradient(180deg,#fff1cc,#e8c77f 45%,#b98d43);-webkit-background-clip:text;background-clip:text;text-shadow:none}
+html body .financing-announcement .credit-caption{font:400 9px/1.45 Outfit,Arial,sans-serif!important;letter-spacing:2.2px!important;text-transform:uppercase;color:#f3e6c8!important;max-width:120px!important}
+html body .financing-announcement .finance-desktop-copy{display:block!important;max-width:520px!important;color:#e6d8b9!important;font:300 12.5px/1.6 Outfit,Arial,sans-serif!important}
+html body .financing-announcement .finance-mobile-copy{display:none!important}
+html body .financing-announcement .finance-provider-label{display:none!important}
+html body .financing-announcement .bnpl-logos{display:inline-flex!important;align-items:center;flex-wrap:nowrap;gap:7px!important;margin:0!important}
+html body .financing-announcement .bnpl-logos:before{content:"Pay over time";margin-right:6px;font:300 9px/1 Outfit,Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#bfae88;white-space:nowrap}
+html body .financing-announcement .bnpl-logo{display:inline-flex!important;align-items:center;justify-content:center;min-height:26px!important;padding:0 11px!important;border-radius:6px!important;border:0!important;box-shadow:0 2px 8px #0000004d!important;font:700 12px/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;letter-spacing:-.2px!important;white-space:nowrap}
+html body .financing-announcement .affirm-logo{background:#4a4af4!important;color:#fff!important;text-transform:lowercase}
+html body .financing-announcement .klarna-logo{background:#ffb3c7!important;color:#17120f!important}
+html body .financing-announcement .afterpay-logo{background:#b2fce4!important;color:#000!important;text-transform:lowercase}
+html body .financing-announcement>a{display:inline-flex!important;align-items:center;gap:10px;padding:11px 18px!important;border:1px solid #cfb67eb3!important;border-radius:0!important;background:linear-gradient(120deg,#cfb67e26,#cfb67e05)!important;color:#f6e2ad!important;font:400 10px/1 Outfit,Arial,sans-serif!important;letter-spacing:1.6px!important;text-transform:uppercase;text-decoration:none!important;white-space:nowrap;transition:background .35s,color .35s}
+html body .financing-announcement>a:after{content:"\2192";font-size:13px;line-height:1}
+html body .financing-announcement>a:hover{background:#cfb67e!important;color:#0d0b08!important}
+html body .financing-announcement>a:focus-visible{outline:2px solid #f4d495;outline-offset:3px}
+
+@media (max-width:1100px){
+  html body .financing-announcement{grid-template-columns:auto minmax(0,1fr) auto!important;gap:10px 22px!important}
+  html body .financing-announcement .finance-desktop-copy{grid-column:2;grid-row:1}
+  html body .financing-announcement .bnpl-logos{grid-column:2;grid-row:2}
+  html body .financing-announcement>a{grid-column:3;grid-row:1/span 2}
+  html body .financing-announcement>strong{grid-row:1/span 2}
+}
+@media (max-width:760px){
+  html body .financing-announcement{grid-template-columns:auto 1fr!important;gap:10px 14px!important;padding:12px 16px 13px!important;text-align:left!important}
+  html body .financing-announcement>strong{grid-column:1;grid-row:1;padding-right:0;border-right:0;gap:10px!important}
+  html body .financing-announcement .credit-value{font-size:32px!important}
+  html body .financing-announcement .credit-caption{font-size:8px!important;letter-spacing:1.6px!important;max-width:96px!important}
+  html body .financing-announcement>a{grid-column:2;grid-row:1;justify-self:end;padding:10px 12px!important;font-size:9px!important;letter-spacing:1.2px!important}
+  html body .financing-announcement .finance-desktop-copy{display:none!important}
+  html body .financing-announcement .finance-mobile-copy{display:block!important;grid-column:1/-1;grid-row:3;margin:0!important;text-align:center;color:#cdbf9f!important;font:300 10px/1.4 Outfit,Arial,sans-serif!important}
+  html body .financing-announcement .bnpl-logos{grid-column:1/-1;grid-row:2;justify-content:center;gap:6px!important;padding-top:10px;border-top:1px solid #cfb67e26}
+  html body .financing-announcement .bnpl-logos:before{font-size:8px;letter-spacing:1.4px;margin-right:4px}
+  html body .financing-announcement .bnpl-logo{min-height:24px!important;padding:0 9px!important;font-size:11px!important}
+}
+@media (max-width:360px){
+  html body .financing-announcement .bnpl-logos:before{display:none}
+}

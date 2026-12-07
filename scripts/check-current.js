@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path'),cp=require('child_process');const root=path.resolve(__dirname,'..');let count=0;
+function scan(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())scan(f);else if(e.name.endsWith('.js')){cp.execFileSync(process.execPath,['--check',f],{stdio:'pipe'});count++;}}}
+for(const name of ['main.js','bootstrap.js','preview-server.js']){cp.execFileSync(process.execPath,['--check',path.join(root,name)],{stdio:'pipe'});count++;}scan(path.join(root,'server'));scan(path.join(root,'api'));console.log('Syntax checked '+count+' current JavaScript files');

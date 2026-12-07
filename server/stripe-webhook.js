@@ -1,4 +1,5 @@
 const Stripe = require("stripe");
+const {applyStripeEvent,markPaymentNotified}=require("./_lead-store");
 const { sendJson } = require("./_http");
 const { createLead, updateStripeStatus, configured } = require("./_lead-store");
 const { processFallbackEmails, processLeadEmails } = require("./send-request")._test;
@@ -98,67 +99,19 @@ module.exports = async function handler(req, res) {
   try {
     const raw = await readRaw(req);
     const event = stripeClient().webhooks.constructEvent(raw, signature, secret);
-    if (!["checkout.session.completed", "checkout.session.async_payment_failed", "checkout.session.expired"].includes(event.type)) {
+    if (!["checkout.session.completed", "checkout.session.async_payment_failed", "checkout.session.async_payment_succeeded", "checkout.session.expired"].includes(event.type)) {
       sendJson(res, 200, { ok: true, ignored: true });
       return;
     }
     const session = event.data?.object || {};
     const payload = eventPayload(event, session);
-    if (!configured()) {
-      let result;
-      try {
-        result = await processFallbackEmails(payload);
-      } catch (emailError) {
-        console.error("Stripe webhook email processing failed after event acceptance", {
-          eventId: event.id,
-          eventType: event.type,
-          error: emailError?.message || emailError,
-        });
-        sendJson(res, 200, {
-          ok: false,
-          webhookAccepted: true,
-          databaseConfigured: false,
-          businessEmailStatus: "failed",
-          customerEmailStatus: "failed",
-        });
-        return;
-      }
-      const ok = Boolean(result.businessResult?.ok && result.customerResult?.ok);
-      sendJson(res, 200, {
-        ok,
-        webhookAccepted: true,
-        databaseConfigured: false,
-        businessEmailStatus: result.businessResult?.ok ? "sent" : "failed",
-        customerEmailStatus: result.customerResult?.ok
-          ? (result.customerResult?.skipped ? "skipped" : "sent")
-          : "failed",
-      });
-      return;
-    }
-    await updateStripeStatus(session.id, event.type, { eventId: event.id, eventType: event.type }).catch(() => null);
-    const lead = await createLead(payload);
-    let result;
-    try {
-      result = await processLeadEmails(lead, payload);
-    } catch (emailError) {
-      console.error("Stripe webhook lead email processing failed after event acceptance", {
-        eventId: event.id,
-        eventType: event.type,
-        leadId: lead?.publicId,
-        error: emailError?.message || emailError,
-      });
-      sendJson(res, 200, {
-        ok: false,
-        webhookAccepted: true,
-        leadId: lead?.publicId,
-        status: lead?.status,
-        businessEmailStatus: "failed",
-        customerEmailStatus: "failed",
-      });
-      return;
-    }
+    if(!configured()){sendJson(res,503,{ok:false,message:'Payment event persistence unavailable; retry required.'});return;}
+    const lead=await applyStripeEvent(event,session);
+    // Signed events update the original lead; replays never create another lead or notification.
+    if(lead&&session.payment_status==="paid"){payload.notificationKey=`payment-${session.id}`;const result=await processLeadEmails(lead,payload);if(result.businessResult?.ok===false||result.customerResult?.ok===false){sendJson(res,503,{ok:false,message:"Payment saved; notification retry required."});return;}await markPaymentNotified(lead.id);}
+    const result={lead:lead||{}};
     sendJson(res, 200, { ok: true, leadId: result.lead.publicId, status: result.lead.status });
   } catch (error) {
-    sendJson(res, 400, { ok: false, message: error.message || "Stripe webhook failed." });
+    sendJson(res, error.code==="LEAD_NOT_FOUND"?503:400, { ok: false, message: error.code==="LEAD_NOT_FOUND"?"Payment event persistence requires recovery; retry required.":"Stripe webhook could not be verified or processed." });
   }
 };
