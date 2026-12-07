@@ -4597,19 +4597,21 @@ async function startProductCheckout(e) {
         };
         const contact = await collectCheckoutContact();
         if (!contact) return;
-        await loadStripeJs();
-        const t = await fetchWithTimeout("/api/stripe-config", {
-            headers: {
-                Accept: "application/json"
-            }
-        }, 1e4), a = await t.json();
-        if (!t.ok || !a.publishableKey) throw new Error(a.message || "Stripe is not configured.");
 
         Object.assign(n, contact);
         n.attribution = typeof window.DonAttribution?.get === 'function' ? window.DonAttribution.get() : {};
         const retryIdentity=JSON.stringify(n);
         if(!checkoutRetryKeys.has(retryIdentity))checkoutRetryKeys.set(retryIdentity,crypto.randomUUID());
         n.idempotencyKey=checkoutRetryKeys.get(retryIdentity);
+        const captureResponse=await fetchWithTimeout('/api/create-checkout-session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...n,contactOnly:true})},2e4);
+        const capture=await captureResponse.json();
+        if(!captureResponse.ok||!capture.leadId)throw Error(capture.message||'Your contact details could not be saved. Please try again.');
+        trackEvent('generate_lead',{lead_type:'checkout_contact',currency:'USD'});
+        trackEvent('form_submit',{form_id:'checkout_contact'});
+        await loadStripeJs();
+        const configResponse=await fetchWithTimeout('/api/stripe-config',{headers:{Accept:'application/json'}},1e4),a=await configResponse.json();
+        if(!configResponse.ok||!a.publishableKey)throw Error(a.message||'Secure payment options are temporarily unavailable. Your checkout inquiry was saved.');
+
         closeEmbeddedCheckout();
         const i = document.createElement("div");
         i.className = "stripe-checkout-overlay", i.innerHTML = '<section class="stripe-checkout-dialog" role="dialog" aria-modal="true" aria-label="Secure checkout"><header><div><p class="eyebrow">Secure Payment</p><h2>Complete your purchase</h2></div><button class="stripe-checkout-close" type="button" aria-label="Close checkout">Close</button></header><p class="stripe-checkout-status" role="status">Loading cards, wallets, and eligible financing options…</p><p class="checkout-financing-note">Stripe will display any eligible Affirm, Klarna, or Afterpay options enabled for this purchase. Availability and approval depend on the provider, order amount, and customer location.</p><div id="stripe-embedded-checkout"></div></section>', 
@@ -4628,10 +4630,6 @@ async function startProductCheckout(e) {
                     body: JSON.stringify(n)
                 }, 2e4), a = await t.json();
                 if (!t.ok || !a.clientSecret) throw new Error(a.message || "Checkout could not be started.");
-                if(a.leadId) {
-                    trackEvent('generate_lead',{lead_type:'checkout_contact',currency:'USD'});
-                    trackEvent('form_submit',{form_id:'checkout_contact'});
-                }
                 const i = e.dataset.buyCart ? commerceItems(payableCartItems()) : [ {
                     item_id: e.dataset.buyProduct || e.dataset.buyLiveDiamond || "",
                     item_name: e.dataset.stockNumber || "Jewelry purchase",

@@ -204,6 +204,7 @@ async function sendResendEmail({ to, subject, text, html, replyTo, attachments =
     return { ok: false, status: 503, message: "Email notifications are not configured. Add RESEND_API_KEY in Vercel." };
   }
   const response = await fetch("https://api.resend.com/emails", {
+    signal: AbortSignal.timeout(10000),
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,

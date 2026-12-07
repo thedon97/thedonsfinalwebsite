@@ -74,6 +74,15 @@ async function processLeadEmails(lead, payload) {
   return { lead: updated, businessResult, customerResult };
 }
 
+
+async function processCheckoutContactEmail(lead,payload){
+  let result;
+  try{result=await sendAndLog(lead,payload,'business');}
+  catch{result={ok:false,message:'Internal checkout email failed.'};await logEmailAttempt(lead.id,{kind:'business',recipient:businessEmail(),subject:requestSubject(payload),status:'failed',error:result.message}).catch(()=>{});}
+  await updateLeadEmailStatus(lead.id,{businessEmailStatus:result.ok?'sent':'failed',customerEmailStatus:lead.customerEmailStatus||'pending',status:result.ok?'pending':'email_failed',lastError:result.ok?'':result.message});
+  return result;
+}
+
 async function processFallbackEmails(payload) {
   const businessResult = await sendBusinessEmail(payload);
   const customerResult = await sendCustomerConfirmation(payload);
@@ -136,4 +145,4 @@ module.exports = async function handler(req, res) {
   }
 };
 
-module.exports._test = { processFallbackEmails, processLeadEmails };
+module.exports._test = { processFallbackEmails, processLeadEmails, processCheckoutContactEmail };

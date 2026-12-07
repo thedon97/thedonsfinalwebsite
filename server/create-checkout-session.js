@@ -8,7 +8,7 @@ const { fetchVendor } = require("./_live-inventory-utils");
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
 const tennisBuilder = require("./_tennis-builder");
 const { configured: leadDatabaseConfigured, createLead, updateLeadCheckout } = require("./_lead-store");
-const { processFallbackEmails, processLeadEmails } = require("./send-request")._test;
+const { processFallbackEmails, processLeadEmails, processCheckoutContactEmail } = require("./send-request")._test;
 
 const STRIPE_PAYMENT_LINK = process.env.STRIPE_PAYMENT_LINK || "https://buy.stripe.com/14A5kEeX9aYgfrKfCw5kk00";
 const PROMOTION_CODE = "THEDON15";
@@ -211,7 +211,7 @@ module.exports = async function handler(req, res) {
     }
     const body = await readJson(req);
     const contact=contactRules.validate(body);
-    if(!leadDatabaseConfigured()||!process.env.STRIPE_SECRET_KEY){sendJson(res,503,{ok:false,message:'Secure checkout is temporarily unavailable. Your cart has been kept.'});return;}
+    if(!leadDatabaseConfigured()){sendJson(res,503,{ok:false,message:'Secure checkout is temporarily unavailable. Your cart has been kept.'});return;}
     const lines = body.kind === "live-diamond"
       ? [{ ...(await liveDiamondLine(body)), quantity: 1 }]
       : body.kind === "tennis-builder"
@@ -226,6 +226,12 @@ module.exports = async function handler(req, res) {
     body.customer=contact.customer;body.consent=contact.consent;
     const startingPayload = checkoutLeadPayload({ body, line, session: null, origin });
     const lead=await checkoutLead(startingPayload,contact.key,contactRules.fingerprint(body,contact));
+    if(body.contactOnly===true){
+      const result=await processCheckoutContactEmail(lead,{...startingPayload,type:'Checkout contact received',notificationKey:'checkout-'+lead.publicId});
+      sendJson(res,200,{ok:true,leadId:lead.publicId,contactSaved:true,notificationOk:Boolean(result.ok)});return;
+    }
+    if(!process.env.STRIPE_SECRET_KEY){sendJson(res,503,{ok:false,leadId:lead.publicId,message:'Your checkout inquiry was saved. Secure payment is temporarily unavailable.'});return;}
+
     if (!process.env.STRIPE_SECRET_KEY) {
       const fallbackPayload = {
         ...startingPayload,
