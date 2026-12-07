@@ -8,7 +8,11 @@ const one = (s, a, b, label) => { const n = s.split(a).length - 1; if (n !== 1) 
 const indexFile = path.join(root, 'index.html');
 let home = fs.readFileSync(indexFile, 'utf8');
 const oldHeadScript = "<script>try{if(!sessionStorage.getItem('df-curtain-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname==='/')document.documentElement.classList.add('df-curtain-on')}catch(e){}</script>";
+// Any earlier version of the head script (it is the only inline script that adds df-curtain-on) becomes the current one.
+const headScript = /<script>try\{[^<]*classList\.add\('df-curtain-on'\)[^<]*<\/script>/g;
+const setHeadScript = (s, label) => { const n = (s.match(headScript) || []).length; if (n !== 1) throw Error(label + ': ' + n + ' head scripts'); return s.replace(headScript, () => S.HEAD_SCRIPT); };
 if (home.includes(oldHeadScript)) home = one(home, oldHeadScript, S.HEAD_SCRIPT, 'home head script');
+home = setHeadScript(home, 'home');
 home = home.replace(/<style id="don-curtain-lux">[\s\S]*?<\/style>/, '<style id="don-curtain-lux">' + S.LUX_CSS + '</style>');
 // Homepage body: add the tagline (declared in approved-home-copy.json so the body guard accepts it).
 const oldMark = '<div class="df-curtain-mark"><strong>THE DON</strong><small>JEWELERS &amp; JEWELRY</small><em></em></div>';
@@ -26,8 +30,10 @@ let tpl = fs.readFileSync(templateFile, 'utf8');
 if (!tpl.includes('id="don-intro"')) {
   tpl = one(tpl, '</head>', '<style id="don-intro">' + S.BASE_CSS + S.LUX_CSS + '</style>' + S.HEAD_SCRIPT + '\n</head>', 'template head');
   tpl = one(tpl, '<body>', '<body>\n' + S.BODY_SNIPPET, 'template body');
-  fs.writeFileSync(templateFile, tpl);
 }
+tpl = tpl.replace(/<style id="don-intro">[\s\S]*?<\/style>/, () => '<style id="don-intro">' + S.BASE_CSS + S.LUX_CSS + '</style>');
+tpl = setHeadScript(tpl, 'template');
+fs.writeFileSync(templateFile, tpl);
 
 // 3. Homepage opener: hold a little longer so the tagline can be read.
 const filmFile = path.join(root, 'public/don-film.js');

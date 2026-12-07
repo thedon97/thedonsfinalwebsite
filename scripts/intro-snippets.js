@@ -11,7 +11,8 @@ const LUX_CSS = '.df-curtain-on .df-curtain i{background:radial-gradient(70% 90%
  + '.df-curtain-mark small{color:#cdb47a!important}'
  + '.df-curtain-tag{display:block;margin-top:22px;font:italic 400 clamp(13px,1.6vw,17px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.06em;color:#bfa978;opacity:0;animation:df-fade 1s .95s forwards}'
  + '@keyframes don-sheen{from{background-position:100% 0}to{background-position:0 0}}'
- + '@media (prefers-reduced-motion:reduce){.df-curtain-mark strong{animation:none;opacity:1}}';
+ // Phones with "Reduce Motion" on still see the entrance, just without the moving parts.
+ + '@media (prefers-reduced-motion:reduce){.df-curtain-mark strong,.df-curtain-mark small,.df-curtain-mark em,.df-curtain-tag,.df-curtain-mark::before{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.df-curtain-on .df-curtain i{transition:none!important}}';
 
 // Base curtain rules (same as the homepage's don-film.css) for pages that do not load don-film.css.
 const BASE_CSS = '.df-curtain{display:none}'
@@ -29,8 +30,9 @@ const BASE_CSS = '.df-curtain{display:none}'
  + '@keyframes df-mark{from{opacity:0;letter-spacing:.55em;filter:blur(6px)}to{opacity:1;letter-spacing:.32em;filter:none}}'
  + '@keyframes df-fade{to{opacity:1}}@keyframes df-draw{to{transform:scaleX(1)}}@keyframes df-curtain-out{to{visibility:hidden;pointer-events:none}}';
 
-// Decides before first paint whether this is the visitor's first page of the session.
-const HEAD_SCRIPT = "<script>try{if(!sessionStorage.getItem('df-curtain-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('df-curtain-on')}catch(e){}</script>";
+// Decides before first paint whether the visitor is entering the site: arriving from outside (Google, Instagram, a typed
+// address, a bookmark) or reloading. Clicking from one of our pages to another, or going back, never repeats it.
+const HEAD_SCRIPT = "<script>try{(function(){var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n&&n.type,s=false;try{s=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(t==='reload'||(t!=='back_forward'&&!s))document.documentElement.classList.add('df-curtain-on')})()}catch(e){}</script>";
 
 const MARK = '<div class="df-curtain-mark"><strong>THE DON</strong><small>JEWELERS &amp; JEWELRY</small><em></em><span class="df-curtain-tag">' + TAGLINE + '</span></div>';
 
