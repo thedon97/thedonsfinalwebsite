@@ -2630,7 +2630,7 @@ function safeAnalyticsParams(input={}) {
     const out={};
     const textKeys=new Set(['currency','transaction_id','coupon','checkout_type','form_id','lead_type','item_id','item_category','item_list_id','item_list_name','method','link_type','provider']);
     const numberKeys=new Set(['value','tax','shipping','quantity','price']);
-    const safeText=value=> /@|(?:\\+?\\d[\\d ()-]{7,}\\d)/.test(String(value||'')) ? '' : String(value||'').slice(0,100).replace(/[<>]/g,'');
+    const safeText=value=> /@|(?:\+?\d[\d ()-]{7,}\d)/.test(String(value||'')) ? '' : String(value||'').slice(0,100).replace(/[<>]/g,'');
     for(const [key,value] of Object.entries(input)) {
         if(numberKeys.has(key)&&Number.isFinite(Number(value)))out[key]=Number(value);
         if(textKeys.has(key)&&!/@|(?:\+?\d[\d ()-]{7,}\d)/.test(String(value)) )out[key]=safeText(value);
