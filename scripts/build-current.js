@@ -11,7 +11,7 @@ if(!['dist','dist-release'].includes(path.basename(output))||path.dirname(output
 const terser=require('terser');
 (async()=>{
 const outputs={};
-for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
+for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'public/local-guides.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
 fs.rmSync(output,{recursive:true,force:true});fs.cpSync(staticRoot,output,{recursive:true});
 for(const [name,body]of Object.entries(outputs))fs.writeFileSync(path.join(output,name),body);
 const originalHtml=fs.readFileSync(path.join(staticRoot,'index.html'),'utf8'),authoredHtml=fs.readFileSync(path.join(root,'index.html'),'utf8');

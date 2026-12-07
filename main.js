@@ -2905,6 +2905,7 @@ function localBusinessSchema() {
         telephone: phoneDisplay,
         sameAs: officialSocialLinks,
         hasMap: googleBusinessProfileUrl,
+        address: { "@type": "PostalAddress", addressLocality: "Easton", addressRegion: "PA", addressCountry: "US" },
         openingHoursSpecification: [ {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ],
@@ -3274,6 +3275,7 @@ function customProjectGallerySection() {
 }
 
 function servicePage(e) {
+    if(window.DonLocalGuides&&window.DonLocalGuides.get('/'+e)){const L=window.DonLocalGuides,g=L.get('/'+e);setSeo(g.title,g.description,{path:g.path,image:L.images[0].src.replace(/^\//,''),schema:[L.schema(g,siteUrl)[0]]});shell(L.render(g.path));return;}
     if(e==='engagement-rings-easton-pa'&&window.DonEastonGuide){const g=window.DonEastonGuide;setSeo(g.data.title,g.data.description,{path:g.data.path,image:g.data.images[0].src.replace(/^\//,''),schema:[{'@context':'https://schema.org','@type':'Service',name:'Custom engagement ring design in Easton, PA',areaServed:{'@type':'City',name:'Easton, Pennsylvania'},provider:{'@id':siteUrl+'/#jewelry-store'}}]});shell(g.render());return;} 
     const t = servicePages.find(([t]) => t === e);
     if (!t) return home();

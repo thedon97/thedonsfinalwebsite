@@ -1,6 +1,7 @@
 const { catalogCategoryLabel } = require("./_merchandising");
 const fs = require("fs");
 const eastonGuide = require("../public/easton-guide.js");
+const localGuides = require("../public/local-guides.js");
 const SEARCH_IMAGE = "https://www.thedonjewelersandjewelrynyc.com/images/search/custom-engagement-rings-easton-pa.jpg";
 function preferredSearchImage(pathname){return /engagement|ring|^\/$/.test(String(pathname))?SEARCH_IMAGE:DEFAULT_IMAGE;}
 
@@ -660,6 +661,7 @@ const categoryPageMeta = {
 function pageMetaForPath(pathname) {
     const clean = `/${String(pathname || "").replace(/^\/+|\/+$/g, "")}`.replace(/\/$/, "") || "/";
     if(clean===eastonGuide.data.path)return {path:clean,...eastonGuide.data};
+    if(localGuides.get(clean)){const g=localGuides.get(clean);return {path:clean,title:g.title,description:g.description,label:g.label,sections:g.sections,priority:(staticPageMeta[clean]||{}).priority||"0.9"};}
     if (staticPageMeta[clean]) {
         const meta = {
             path: clean,
@@ -1039,6 +1041,7 @@ async function diamondPage(req, res, certNumber) {
 
 function pageMain(meta) {
     if(meta.path===eastonGuide.data.path)return eastonGuide.render();
+    if(localGuides.get(meta.path))return localGuides.render(meta.path);
     if (meta.path === "/") return applyHomepageCustomPricing(homeMain());
     const ctas = moneyPageCtas(meta.path);
     const supporting = moneyPageSupport(meta);
@@ -1290,6 +1293,7 @@ function localBusinessJsonLd() {
         telephone: PHONE_DISPLAY,
         sameAs: OFFICIAL_SOCIAL_LINKS,
         hasMap: GOOGLE_BUSINESS_PROFILE_URL,
+        address: { "@type": "PostalAddress", addressLocality: "Easton", addressRegion: "PA", addressCountry: "US" },
         openingHoursSpecification: [ {
             "@type": "OpeningHoursSpecification",
             dayOfWeek: [ "Monday", "Tuesday", "Wednesday", "Thursday", "Friday" ],
