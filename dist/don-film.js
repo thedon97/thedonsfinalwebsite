@@ -27,7 +27,15 @@
   const ambient = [...film.querySelectorAll('.df-ambient img')];
   const steps = [...film.querySelectorAll('.df-progress button')];
   const toggle = film.querySelector('.df-toggle');
-  let current = 0, userPaused = reduced, inView = true, raf = 0;
+  let current = 0, userPaused = reduced, inView = true, raf = 0, retryArmed = false;
+  /* autoplay must never depend on the visitor pressing play: keep every clip muted + inline */
+  videos.forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.removeAttribute('controls'); v.addEventListener('canplay', () => { if (v === videos[current] && v.paused) play(); }); });
+  /* if the browser refuses to start (low-power mode, data saver), try again on the first touch, scroll or key, silently */
+  const armRetry = () => {
+    if (retryArmed) return; retryArmed = true;
+    const again = () => { retryArmed = false; ['touchstart', 'pointerdown', 'scroll', 'keydown', 'wheel'].forEach((t) => removeEventListener(t, again, true)); play(); };
+    ['touchstart', 'pointerdown', 'scroll', 'keydown', 'wheel'].forEach((t) => addEventListener(t, again, { capture: true, passive: true }));
+  };
 
   const setScene = (i, restart = true) => {
     current = i;
@@ -54,7 +62,7 @@
     const v = videos[current];
     if (userPaused || !inView || document.hidden || root.classList.contains('df-viewer-on')) { v.pause(); return; }
     const p = v.play();
-    if (p && p.catch) p.catch(() => { userPaused = true; sync(); });
+    if (p && p.catch) p.catch(() => armRetry());
     sync();
   };
   const sync = () => film.classList.toggle('is-paused', userPaused);

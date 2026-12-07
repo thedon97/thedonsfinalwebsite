@@ -779,6 +779,6 @@
       "destination": "/api/index?route=seo&action=not-found"
     }
   ],
-  "buildCommand": "",
+  "buildCommand": "npm run build",
   "framework": null
 }

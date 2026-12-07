@@ -1,4 +1,6 @@
 const Stripe = require("stripe");
+const contactRules=require("./_checkout-contact");
+const {checkoutLead}=require("./_lead-store");
 const { readJson, sendJson } = require("./_http");
 const { getProduct } = require("./_product-store");
 const { loadFeed: fetchFeed } = require("./_diamond-utils");
@@ -6,7 +8,7 @@ const { fetchVendor } = require("./_live-inventory-utils");
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
 const tennisBuilder = require("./_tennis-builder");
 const { configured: leadDatabaseConfigured, createLead, updateLeadCheckout } = require("./_lead-store");
-const { processFallbackEmails, processLeadEmails } = require("./send-request")._test;
+const { processFallbackEmails, processLeadEmails, processCheckoutContactEmail } = require("./send-request")._test;
 
 const STRIPE_PAYMENT_LINK = process.env.STRIPE_PAYMENT_LINK || "https://buy.stripe.com/14A5kEeX9aYgfrKfCw5kk00";
 const PROMOTION_CODE = "THEDON15";
@@ -176,14 +178,17 @@ function checkoutLeadPayload({ body, line, session, origin }) {
   return {
     type: hasSession ? "Stripe checkout session created" : "Stripe checkout session starting",
     source: `${origin}/api/create-checkout-session`,
-    customer: {},
+    customer: body.customer || {},
+    followUpConsent: body.consent,
+    attribution: body.attribution,
+    cart: body.items || body.cart || [],
     jewelry: {
       requestType: "Stripe checkout started",
       productName: line.name,
       productCategory: line.metadata?.category || line.metadata?.product_source || "Checkout",
       budget: `$${Math.round(line.unitAmount / 100).toLocaleString("en-US")}`,
       selectedOptions: line.metadata?.selected_options || line.metadata?.selections || "",
-      notes: `Customer opened a Stripe Checkout session. Kind: ${body.kind || "saved-product"}. Customer contact and address are collected by Stripe on the checkout page and sent after payment completion.`,
+      notes: `Customer opened a Stripe Checkout session. Kind: ${body.kind || "saved-product"}. Customer contact was validated and saved before checkout. Stripe collects billing and shipping details; payment remains unverified until confirmed.`,
     },
     checkout: {
       event: hasSession ? "checkout.session.created" : "checkout.session.starting",
@@ -205,6 +210,8 @@ module.exports = async function handler(req, res) {
       return;
     }
     const body = await readJson(req);
+    const contact=contactRules.validate(body);
+    if(!leadDatabaseConfigured()){sendJson(res,503,{ok:false,message:'Secure checkout is temporarily unavailable. Your cart has been kept.'});return;}
     const lines = body.kind === "live-diamond"
       ? [{ ...(await liveDiamondLine(body)), quantity: 1 }]
       : body.kind === "tennis-builder"
@@ -216,15 +223,15 @@ module.exports = async function handler(req, res) {
       unitAmount: lines.reduce((total, item) => total + item.unitAmount * item.quantity, 0),
     };
     const origin = process.env.SITE_URL || `https://${req.headers?.host || "www.thedonjewelersandjewelrynyc.com"}`;
+    body.customer=contact.customer;body.consent=contact.consent;
     const startingPayload = checkoutLeadPayload({ body, line, session: null, origin });
-    let lead = null;
-    if (leadDatabaseConfigured()) {
-      try {
-        lead = await createLead(startingPayload);
-      } catch (leadError) {
-        console.warn("Checkout lead creation failed; continuing without database lead recovery:", leadError?.message || leadError);
-      }
+    const lead=await checkoutLead(startingPayload,contact.key,contactRules.fingerprint(body,contact));
+    if(body.contactOnly===true){
+      const result=await processCheckoutContactEmail(lead,{...startingPayload,type:'Checkout contact received',notificationKey:'checkout-'+lead.publicId});
+      sendJson(res,200,{ok:true,leadId:lead.publicId,contactSaved:true,notificationOk:Boolean(result.ok)});return;
     }
+    if(!process.env.STRIPE_SECRET_KEY){sendJson(res,503,{ok:false,leadId:lead.publicId,message:'Your checkout inquiry was saved. Secure payment is temporarily unavailable.'});return;}
+
     if (!process.env.STRIPE_SECRET_KEY) {
       const fallbackPayload = {
         ...startingPayload,
@@ -258,6 +265,7 @@ module.exports = async function handler(req, res) {
       return;
     }
     const stripe = stripeClient();
+    if(lead.stripeSessionId){const prior=await stripe.checkout.sessions.retrieve(lead.stripeSessionId);if(prior.status!=="open")throw Error("This checkout has closed. Please start a new checkout.");sendJson(res,200,{ok:true,clientSecret:prior.client_secret,leadId:lead.publicId,reused:true});return;}
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       ui_mode: "embedded_page",
@@ -275,7 +283,8 @@ module.exports = async function handler(req, res) {
           },
         },
       })),
-      metadata: line.metadata,
+      metadata: {...line.metadata,lead_id:lead.publicId},
+      customer_email:contact.customer.email,
       billing_address_collection: "required",
       shipping_address_collection: { allowed_countries: ["US"] },
       phone_number_collection: { enabled: true },
@@ -301,12 +310,13 @@ module.exports = async function handler(req, res) {
       ],
       custom_text: {
         submit: {
-          message: "Promo codes do not change the checkout total automatically. After purchase, someone from our team will contact you to verify the purchase and first-time customer eligibility for either the $500 credit or 15% offer. Offers cannot be combined.",
+          message: "A $500 credit may apply to qualifying custom jewelry purchases of $2,500 or more when financed, subject to applicable terms and eligibility.",
         },
       },
       return_url: `${origin}/#/checkout-success?session_id={CHECKOUT_SESSION_ID}`,
-    });
+    },{idempotencyKey:`checkout-${contact.key}`});
     const payload = checkoutLeadPayload({ body, line, session, origin });
+    payload.notificationKey=`checkout-${lead.publicId}`;
     if (lead) {
       try {
         const updatedLead = await updateLeadCheckout(lead.id, payload.checkout, {
@@ -333,7 +343,7 @@ module.exports = async function handler(req, res) {
       leadWarning: `Checkout continued without database lead recovery.${notificationWarning}`,
     });
   } catch (error) {
-    console.error("Checkout session creation failed:", error?.message || error);
+    console.error("Checkout session creation failed", {code:"CHECKOUT_FAILED"});
     sendJson(res, 400, { ok: false, message: error.message || "Checkout could not be started." });
   }
 };

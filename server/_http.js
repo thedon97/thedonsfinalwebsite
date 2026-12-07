@@ -21,7 +21,7 @@ function adminAuthorized(req) {
   const expected = process.env.ADMIN_SYNC_SECRET || process.env.CRON_SECRET;
   if (!expected) return false;
   const supplied = bearerToken(req) || String(req.headers?.["x-admin-key"] || "").trim();
-  return supplied === expected;
+  const crypto=require("crypto"); const a=Buffer.from(supplied), b=Buffer.from(expected); return a.length===b.length && crypto.timingSafeEqual(a,b);
 }
 
 module.exports = { adminAuthorized, bearerToken, readJson, sendJson };

@@ -1,0 +1,47 @@
+[
+  {
+    "source": "assets/film/don-film-engagement-desktop-poster.webp",
+    "file": "custom-engagement-rings-easton-pa.jpg",
+    "alt": "Oval diamond engagement ring with marquise side stones from The Don Jewelers homepage film",
+    "caption": "A ring design featured in our homepage film",
+    "href": "/custom-engagement-rings",
+    "crop": {
+      "left": 720,
+      "top": 0,
+      "width": 1200,
+      "height": 1080
+    },
+    "derivative": "images/search/custom-engagement-rings-easton-pa.jpg",
+    "width": 1200,
+    "height": 1080,
+    "bytes": 75178,
+    "originalSha256": "51d76e7ccb193d5ed314e4724d49a86736e1480e0b3127e369836de7c763b05a",
+    "derivativeSha256": "4f1e53fa2c99a005e264c8d31e6ecf4c18d15571deee2938a53a3b8d10638ad4"
+  },
+  {
+    "source": "monarch/assets/green-oval-cluster-engagement-ring-catalog.webp",
+    "file": "verde-oval-engagement-ring.jpg",
+    "alt": "Verde green oval engagement ring design with diamond accents",
+    "caption": "Verde oval engagement ring design",
+    "href": "/products/giardino-verde-oval-engagement-ring-green-oval-cluster-engagement-ring",
+    "derivative": "images/search/verde-oval-engagement-ring.jpg",
+    "width": 720,
+    "height": 480,
+    "bytes": 81031,
+    "originalSha256": "546253c271395f906db286c3d19f59f55fa28024f7d64b3f9aeafda06a9f1645",
+    "derivativeSha256": "519c379c60f76510844f7886cdf31b4f72d99848d7aa80ad57c35f78d951ed60"
+  },
+  {
+    "source": "monarch/assets/ice-blue-oval-cascade-engagement-ring-catalog.webp",
+    "file": "cielo-oval-engagement-ring.jpg",
+    "alt": "Cielo ice-blue oval engagement ring design with a slender diamond band",
+    "caption": "Cielo oval engagement ring design",
+    "href": "/products/luce-di-como-oval-engagement-ring-ice-blue-oval-cascade-engagement-ring",
+    "derivative": "images/search/cielo-oval-engagement-ring.jpg",
+    "width": 720,
+    "height": 480,
+    "bytes": 77627,
+    "originalSha256": "6f8aa597a4fc89736964b79d68b173137115b96c658b9e7da7d54262efe08c07",
+    "derivativeSha256": "bde9bf131cd7a260c69c3c57f62fef9202326e1355d9bfd80c2a87f3dc2c5805"
+  }
+]
