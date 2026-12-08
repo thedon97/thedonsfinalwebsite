@@ -30,5 +30,9 @@
   [
     "<div class=\"df-curtain-mark\"><strong>THE DON</strong><small>JEWELERS &amp; JEWELRY</small><em></em></div>",
     "<div class=\"df-curtain-mark\"><strong>THE DON</strong><small>JEWELERS &amp; JEWELRY</small><em></em><span class=\"df-curtain-tag\">Custom made in Manhattan, New York City</span></div>"
+  ],
+  [
+    "<button class=\"df-toggle\" type=\"button\" aria-label=\"Pause the film\"><svg class=\"df-i-pause\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><rect x=\"1\" y=\"0\" width=\"3\" height=\"10\"/><rect x=\"6\" y=\"0\" width=\"3\" height=\"10\"/></svg><svg class=\"df-i-play\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M1 0l9 5-9 5z\"/></svg></button>",
+    ""
   ]
 ]
