@@ -16,7 +16,8 @@ for(const name of ['main','bootstrap']){const result=await terser.minify((name==
 // own contents: any code change gets a new URL and every browser picks it up on the next visit.
 const fingerprint=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12);
 outputs['bootstrap.min.js']=outputs['bootstrap.min.js'].replace(/main\.min\.js\?v=[\w.-]+/g,'main.min.js?v='+fingerprint(outputs['main.min.js']));
-const stampVersions=html=>html.replace(/bootstrap\.min\.js\?v=[\w.-]+/g,'bootstrap.min.js?v='+fingerprint(outputs['bootstrap.min.js'])).replace(/main\.min\.js\?v=[\w.-]+/g,'main.min.js?v='+fingerprint(outputs['main.min.js']));
+const filmVersion=fingerprint(fs.readFileSync(path.join(root,'public/don-film.js'),'utf8'));
+const stampVersions=html=>html.replace(/don-film\.js\?v=[\w.-]+/g,'don-film.js?v='+filmVersion).replace(/bootstrap\.min\.js\?v=[\w.-]+/g,'bootstrap.min.js?v='+fingerprint(outputs['bootstrap.min.js'])).replace(/main\.min\.js\?v=[\w.-]+/g,'main.min.js?v='+fingerprint(outputs['main.min.js']));
 const serverTemplate=path.join(root,'server/template.html'),templateBefore=fs.readFileSync(serverTemplate,'utf8'),templateAfter=stampVersions(templateBefore);
 if(templateAfter!==templateBefore)fs.writeFileSync(serverTemplate,templateAfter);
 fs.rmSync(output,{recursive:true,force:true});fs.cpSync(staticRoot,output,{recursive:true});
