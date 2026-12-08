@@ -1,8 +1,8 @@
-const fs=require('fs'),cp=require('child_process'),vm=require('vm'),assert=require('assert/strict');
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const repo=require('path').resolve(__dirname,'..');
-let source=fs.readFileSync(repo+'/public/don-film.js','utf8').replace("v.autoplay = true; v.setAttribute('autoplay', '');", "v.autoplay = v === videos[0]; if (v.autoplay) v.setAttribute('autoplay', ''); else v.removeAttribute('autoplay');");
+const source=fs.readFileSync(repo+'/public/don-film.js','utf8');
 
-function exercise(reduced,blocked){const timers=[],events={},vevents=[],classes=new Set();let calls=0,paused=true;
+function exercise(reduced,blocked){const timers=[],events={},vevents=[];let calls=0,paused=true;
  const video={preload:'none',get paused(){return paused},setAttribute(){},removeAttribute(){},classList:{toggle(){}},pause(){paused=true},play(){calls++;if(!blocked)paused=false;return {catch(fn){if(blocked)fn()}}},addEventListener(type,fn){vevents.push([type,fn])}};
  const toggle={addEventListener(type,fn){events.toggle=fn},setAttribute(){}};
  const film={querySelectorAll(s){return s==='.df-video'?[video]:[]},querySelector(s){return s==='.df-toggle'?toggle:null},classList:{toggle(){}} ,getBoundingClientRect(){return {top:70}},style:{setProperty(){}}};
