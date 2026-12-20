@@ -199,8 +199,8 @@ const staticPageMeta = {
         priority: "0.84"
     },
     "/custom-engagement-rings": {
-        title: "Custom Engagement Rings | Lehigh Valley & NYC | The Don",
-        description: "Design made-to-order engagement rings with a private jeweler serving Easton, Allentown, Bethlehem and NYC. Compare certified diamonds, CAD design and financing.",
+        title: "Custom Engagement Rings in Lehigh Valley & NYC | The Don",
+        description: "Create your custom engagement ring with a private jeweler in Easton, Allentown, Bethlehem or Manhattan. Compare certified diamonds and book a consultation.",
         label: "Custom Engagement Rings",
         priority: "0.9"
     },
@@ -641,7 +641,7 @@ const staticPageMeta = {
 
 const categoryPageMeta = {
     "custom-jewelry": [ "Custom Jewelry & Collections | The Don Jewelers", "Explore made-to-order custom jewelry, signature collections, engagement rings, earrings, pendants, and one-of-one designs from The Don Jewelers.", "Custom Jewelry & Collections", "0.9" ],
-    "engagement-rings": [ "Engagement Rings | Custom Diamond Engagement Rings | The Don Jewelers", "Explore custom engagement rings in white, pink, blue, green and champagne diamonds. Choose your center stone size and 14K gold, 18K gold or platinum setting.", "Engagement Rings", "0.9" ],
+    "engagement-rings": [ "Diamond Engagement Rings | Shop Designs | The Don Jewelers", "Browse oval, marquise, pear and other diamond engagement ring designs. Choose your stone and gold or platinum setting, or request a private consultation.", "Engagement Rings", "0.9" ],
     "cvd-lab-grown-diamond-jewelry": [ "CVD Lab-Grown Diamond Jewelry | The Don Jewelers", "Shop CVD lab-grown diamond jewelry including engagement rings, earrings, pendants, bracelets, and custom designs from The Don Jewelers.", "CVD Lab-Grown Diamond Jewelry", "0.88" ],
     "mens-earrings": [ "Men's Diamond Earrings | The Don Jewelers", "Shop men's diamond earrings, lab-grown diamond studs, and custom earring designs from The Don Jewelers.", "Men's Earrings", "0.82" ],
     "womens-earrings": [ "Women's Diamond Earrings | The Don Jewelers", "Shop women's diamond earrings, lab-grown diamond studs, and custom earring designs from The Don Jewelers.", "Women's Earrings", "0.82" ],
