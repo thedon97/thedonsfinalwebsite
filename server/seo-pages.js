@@ -151,8 +151,8 @@ function categorySlug(category = "") {
 
 const staticPageMeta = {
     "/": {
-        title: "Custom Engagement Rings NYC & Bespoke Jewelry | The Don",
-        description: "Design a custom engagement ring with a private jeweler serving Easton, Allentown, Bethlehem, the Lehigh Valley and Manhattan. Book a weekday diamond consultation.",
+        title: "The Don Jewelers & Jewelry NYC | Custom Fine Jewelry",
+        description: "Established in 2022. Private jeweler specializing in custom engagement rings, certified diamonds and luxury jewelry. Serving NYC, Pennsylvania and clients nationwide.",
         label: "Home",
         priority: "1.0"
     },
