@@ -3383,7 +3383,7 @@ function customCollectionHomeSection() {
 }
 
 function home() {
-    setSeo("Custom Engagement Rings in Lehigh Valley & Manhattan | The Don Jewelers", "Design a custom engagement ring with a private jeweler serving Easton, Allentown, Bethlehem, the Lehigh Valley and Manhattan. Book a weekday diamond consultation.", {
+    setSeo("The Don Jewelers & Jewelry NYC | Custom Fine Jewelry", "Established in 2022. Private jeweler specializing in custom engagement rings, certified diamonds and luxury jewelry. Serving NYC, Pennsylvania and clients nationwide.", {
         path: "/",
         image: defaultSeoImage,
         faqs: globalFaqs
@@ -3847,20 +3847,18 @@ function wireMatchingPairs(e = new URLSearchParams) {
     }));
 }
 
+function diamondSourcingForm() {
+    return '<form class="custom-order-form engagement-build-form" id="diamond-inventory-form" data-request-type="Product Inquiry Form" data-product-category="Lab-Grown Diamond Inventory" data-product-name="Live diamond sourcing"><label>Full Name<input name="fullName" autocomplete="name" required></label><label>Email Address<input name="email" type="email" autocomplete="email" required></label><label>Phone Number<input name="phone" type="tel" autocomplete="tel" required></label><input type="hidden" name="selectedLiveDiamond"><input type="hidden" name="selectedLiveDiamondStock"><input type="hidden" name="stoneType" value="Lab-Grown Diamond"><label>Preferred shape<input name="diamondShape" placeholder="Oval, radiant, round..."></label><label>Target carat weight<input name="caratWeight" placeholder="Example: 2 ct"></label><label>Budget<input name="budget" placeholder="Optional budget"></label><label class="form-wide">Selected stone or other preferences<textarea name="notes" rows="4" placeholder="Report number, color, clarity, setting or anything else"></textarea></label><label class="form-wide"><span><input name="contactConsent" type="checkbox" value="yes" required> I agree to be contacted about this diamond inquiry.</span></label><button class="button button-gold form-wide" type="submit">Request Diamond Options</button><p class="form-success" hidden></p><p class="form-error" hidden></p></form>';
+}
+
 function diamondInventoryPage(e = new URLSearchParams) {
-    setSeo("Live Diamond Selection | Lab Grown Diamonds & Diamond Sourcing", "Browse live diamond inventory and request private diamond sourcing for lab grown diamonds, certified diamonds, matching diamond pairs, engagement rings, and custom jewelry with The Don Jewelers & Jewelry.", {
+    setSeo("Shop Certified CVD Lab Diamonds | The Don Jewelers", "Compare live certified CVD lab-grown diamonds by shape, carat, color, clarity and price. View grading reports or request personal help from The Don Jewelers.", {
         path: "select-diamond",
         image: "round-diamond-studs-catalog.webp",
-        breadcrumbs: [ [ "Diamond Education", "diamond-education" ], [ "Live Diamond Selection", "select-diamond" ] ],
-        faqs: globalFaqs
+        breadcrumbs: [ [ "Diamond Education", "diamond-education" ], [ "Live Diamond Selection", "select-diamond" ] ]
     });
     const t = e.get("shape") || "all", a = e.get("color") || "all", n = e.get("clarity") || "all", i = e.get("type") || "", o = e.get("diamondType") || ("certified_color" === i || "certified-color" === i ? "Certified Color Diamond" : "matching_pair" === i || "matching-pair" === i ? "CVD White Matching Pair" : "matching_pair_color" === i || "matching-pair-color" === i ? "CVD Color Matching Pair" : "certified" === i ? "Certified Diamond" : "all"), r = (e, t) => `<option value="${htmlSafe(e)}" ${String(e).toLowerCase() === String(t).toLowerCase() ? "selected" : ""}>${htmlSafe("all" === e ? "All shapes" : e)}</option>`;
-    shell(` <main> ${pageHero("Live Diamond Selection", "Choose your lab-grown diamond", "Shop certified white diamonds, certified colored diamonds, white matching pairs, and colored matching pairs for engagement rings, custom jewelry, studs, and earrings—all from one streamlined selection page.")} <section class="diamond-inventory-section"> <form class="diamond-filter-bar" id="diamond-filter-form"> <label>Diamond type <select name="diamondType"> <option value="all" ${"all" === o ? "selected" : ""}>All diamonds & matching pairs</option> <option value="Certified Diamond" ${"Certified Diamond" === o ? "selected" : ""}>Certified White Diamonds</option> <option value="Certified Color Diamond" ${"Certified Color Diamond" === o ? "selected" : ""}>Certified Colored Diamonds</option> <option value="CVD White Matching Pair" ${"CVD White Matching Pair" === o ? "selected" : ""}>White Matching Pairs</option> <option value="CVD Color Matching Pair" ${"CVD Color Matching Pair" === o ? "selected" : ""}>Colored Matching Pairs</option> </select> </label> <label>Shape <select name="shape"> ${[ "all", "Round", "Oval", "Marquise", "Radiant", "Emerald", "Pear", "Cushion", "Princess", "Asscher" ].map(e => r(e, t)).join("")} </select> </label> <label>Minimum carat<input name="minCarat" type="number" min="0" step="0.1" placeholder="Any" value="${htmlSafe(e.get("minCarat") || "")}"></label> <label>Maximum carat<input name="maxCarat" type="number" min="0" step="0.1" placeholder="Any" value="${htmlSafe(e.get("maxCarat") || "")}"></label> <label>Color <select name="color"> <option value="all" ${"all" === a ? "selected" : ""}>All colors</option> ${[ "D", "E", "F", "Light Yellow", "Fancy Yellow", "Pink", "Blue", "Green", "Champagne" ].map(e => r(e, a)).join("")} </select> </label> <label>Clarity <select name="clarity"> <option value="all" ${"all" === n ? "selected" : ""}>All VVS/VS</option> ${[ "VVS1", "VVS2", "VS1", "VS2" ].map(e => r(e, n)).join("")} </select> </label> <label>Max price<input name="maxPrice" type="number" min="0" step="1" placeholder="Any" value="${htmlSafe(e.get("maxPrice") || "")}"></label> <label>Certificate #<input name="certificateNumber" placeholder="IGI report #" value="${htmlSafe(e.get("certificateNumber") || "")}"></label> <label>Page<input name="page" type="number" min="1" step="1" value="${htmlSafe(e.get("page") || "1")}"></label> <button class="button button-dark" type="submit">Search Diamonds</button> </form> <div class="diamond-api-note" id="diamond-api-note">Loading diamond inventory...</div> <div class="diamond-inventory-grid" id="diamond-inventory-grid"></div> </section> <section class="custom-form-section"> <div class="section-heading"> <p class="eyebrow">Diamond Request</p> <h2>Request this diamond or a custom match</h2> </div> ${customRequestForm({
-        formId: "diamond-inventory-form",
-        requestType: "Product Inquiry Form",
-        productCategory: "Lab-Grown Diamond Inventory",
-        productName: "Selected lab-grown diamond"
-    })} </section> ${aboutUs()} </main> `), wireDiamondInventory(e), wireRequestForm("diamond-inventory-form", "Thank you for your submission. Your diamond request has been received and is currently under review. We will contact you regarding pricing, design details, and next steps.");
+    shell(` <main> ${pageHero("Live Diamond Selection", "Shop certified CVD lab-grown diamonds", "Compare white and colored diamonds or matching pairs. Filter by shape, carat, color, clarity and price, then request a private jeweler review or securely purchase an eligible stone.", '<div class="hero-actions"><button class="button button-gold" type="button" data-diamond-request>Get Help Choosing a Diamond</button><a class="button button-light" href="/start-custom-ring-design">Design an Engagement Ring</a></div>')} <section class="diamond-inventory-section"> <form class="diamond-filter-bar" id="diamond-filter-form"> <label>Diamond type <select name="diamondType"> <option value="all" ${"all" === o ? "selected" : ""}>All diamonds & matching pairs</option> <option value="Certified Diamond" ${"Certified Diamond" === o ? "selected" : ""}>Certified White Diamonds</option> <option value="Certified Color Diamond" ${"Certified Color Diamond" === o ? "selected" : ""}>Certified Colored Diamonds</option> <option value="CVD White Matching Pair" ${"CVD White Matching Pair" === o ? "selected" : ""}>White Matching Pairs</option> <option value="CVD Color Matching Pair" ${"CVD Color Matching Pair" === o ? "selected" : ""}>Colored Matching Pairs</option> </select> </label> <label>Shape <select name="shape"> ${[ "all", "Round", "Oval", "Marquise", "Radiant", "Emerald", "Pear", "Cushion", "Princess", "Asscher" ].map(e => r(e, t)).join("")} </select> </label> <label>Minimum carat<input name="minCarat" type="number" min="0" step="0.1" placeholder="Any" value="${htmlSafe(e.get("minCarat") || "")}"></label> <label>Maximum carat<input name="maxCarat" type="number" min="0" step="0.1" placeholder="Any" value="${htmlSafe(e.get("maxCarat") || "")}"></label> <label>Color <select name="color"> <option value="all" ${"all" === a ? "selected" : ""}>All colors</option> ${[ "D", "E", "F", "Light Yellow", "Fancy Yellow", "Pink", "Blue", "Green", "Champagne" ].map(e => r(e, a)).join("")} </select> </label> <label>Clarity <select name="clarity"> <option value="all" ${"all" === n ? "selected" : ""}>All VVS/VS</option> ${[ "VVS1", "VVS2", "VS1", "VS2" ].map(e => r(e, n)).join("")} </select> </label> <label>Max price<input name="maxPrice" type="number" min="0" step="1" placeholder="Any" value="${htmlSafe(e.get("maxPrice") || "")}"></label> <label>Certificate #<input name="certificateNumber" placeholder="IGI report #" value="${htmlSafe(e.get("certificateNumber") || "")}"></label> <label>Page<input name="page" type="number" min="1" step="1" value="${htmlSafe(e.get("page") || "1")}"></label> <button class="button button-dark" type="submit">Search Diamonds</button> </form> <div class="diamond-api-note" id="diamond-api-note" role="status" aria-live="polite">Loading diamond inventory...</div> <div class="diamond-inventory-grid" id="diamond-inventory-grid"></div> </section> <section class="custom-form-section"> <div class="section-heading"> <p class="eyebrow">Diamond Request</p> <h2>Request this diamond or a custom match</h2><p>Tell us which stone you like or your ideal shape and budget. We will confirm availability, report details and pricing before you commit.</p> </div> ${diamondSourcingForm()} </section> <section class="seo-section" aria-label="Diamond buying guidance"><div class="section-heading"><h2>Compare diamonds with confidence</h2><p>Use these guides to check the grading report, proportions and origin before selecting your stone.</p></div><div class="policy-link-grid"><a href="/blog/read-igi-lab-diamond-report">Read an IGI diamond report</a><a href="/diamond-shape-guide">Compare diamond shapes</a><a href="/lab-diamonds-vs-natural-diamonds">Lab-grown vs natural diamonds</a><a href="/custom-engagement-ring-process">Custom engagement ring process</a><a href="/request/appointment">Book a private appointment</a></div></section> ${aboutUs()} </main> `), wireDiamondInventory(e), wireRequestForm("diamond-inventory-form", "Thank you for your submission. Your diamond request has been received and is currently under review. We will contact you regarding pricing, design details, and next steps.");
 }
 
 async function loadDiamondInventory(e = new URLSearchParams) {
@@ -3899,16 +3897,16 @@ async function loadDiamondInventory(e = new URLSearchParams) {
     } catch (e) {
         if (a.dataset.requestKey !== n || !a.isConnected) return;
         return t.textContent = "Live diamond inventory is being updated. Contact us for real-time diamond options.", 
-        void (a.innerHTML = '<div class="empty-state">Live diamond inventory is being updated. Contact us for real-time diamond options.</div>');
+        void (a.innerHTML = '<div class="empty-state">Live inventory is being updated. <button class="button button-gold" type="button" data-diamond-request>Request current diamond options</button></div>');
     }
     const h = liveDiamondInventory.filter(e => {
         const t = Number(String(e.price || "").replace(/[^0-9.]/g, "")), a = "all" === s || String(e.shape || "").toUpperCase() === String(s).toUpperCase(), n = "all" === d || String(e.color || "").toUpperCase() === String(d).toUpperCase(), u = "all" === l || String(e.clarity || "").toUpperCase() === String(l).toUpperCase(), g = "all" === c || String(e.diamondType || "") === c, p = !r || t && t <= r, h = !m || `${e.reportNumber || ""} ${e.certificate || ""} ${e.stockNumber || ""}`.toUpperCase().includes(m), y = !/\bHPHT\b/i.test(`${e.growthMethod || ""} ${e.diamondType || ""}`);
         return a && n && u && g && p && h && y && Number(e.carat) >= i && Number(e.carat) <= o;
     }), y = p.cached ? " Showing cached inventory while the live feed refreshes." : "";
-    t.textContent = p.message || `Live diamond inventory loaded. Page ${u}. Showing ${h.length} of ${liveDiamondInventory.length} diamonds.${y}`;
+    t.textContent = [p.message, `Inventory page ${u}: ${h.length} matching results from ${liveDiamondInventory.length} loaded records. Filters apply to this inventory page.${y}`].filter(Boolean).join(" ");
     let b = Math.min(48, h.length);
     const w = () => {
-        a.innerHTML = h.length ? h.slice(0, b).map(e => (e._page = u, g || /Matching Pair/i.test(e.diamondType || "") ? matchingPairCard(e) : diamondInventoryCard(e))).join("") : `<div class="empty-state">${p.message || "No diamonds matched that search. Submit a request for a custom diamond match."}</div>`, 
+        a.innerHTML = h.length ? h.slice(0, b).map(e => (e._page = u, g || /Matching Pair/i.test(e.diamondType || "") ? matchingPairCard(e) : diamondInventoryCard(e))).join("") : `<div class="empty-state">No matches on this inventory page. Try the next page, adjust filters, or <button class="button button-gold" type="button" data-diamond-request>request a custom diamond match</button>.</div>`, 
         b < h.length && (a.insertAdjacentHTML("beforeend", `<button class="button button-light diamond-load-more" type="button">Show more diamonds (${b} of ${h.length})</button>`), 
         a.querySelector(".diamond-load-more").addEventListener("click", () => {
             b = Math.min(b + 48, h.length), w();
@@ -3927,10 +3925,20 @@ function wireDiamondInventory(e = new URLSearchParams) {
             n && e.set(a, n);
         }), n && e.set("returnProduct", n), i && e.set("return", i), e;
     };
+    document.querySelector("main")?.addEventListener("click", event => {
+        if (!event.target.closest("[data-diamond-request]") || !a) return;
+        trackEvent("diamond_sourcing_click", {method:"request_help",item_category:"Lab-Grown Diamonds"});
+        a.scrollIntoView({behavior:"smooth",block:"start"});
+        a.elements.fullName?.focus({preventScroll:true});
+    });
     t?.addEventListener("submit", e => {
-        e.preventDefault(), loadDiamondInventory(o());
+        e.preventDefault(), trackEvent("diamond_inventory_search", {item_category:"Lab-Grown Diamonds"}), loadDiamondInventory(o());
     }), t?.querySelectorAll("select").forEach(e => {
-        e.addEventListener("change", () => loadDiamondInventory(o()));
+        e.addEventListener("change", () => {
+            if(t.elements.page)t.elements.page.value="1";
+            trackEvent("diamond_inventory_filter",{item_category:"Lab-Grown Diamonds"});
+            loadDiamondInventory(o());
+        });
     }), document.getElementById("diamond-inventory-grid")?.addEventListener("click", e => {
         const t = e.target.closest("[data-buy-live-diamond]");
         if (t) return e.stopPropagation(), void startProductCheckout(t);
@@ -3942,8 +3950,8 @@ function wireDiamondInventory(e = new URLSearchParams) {
         if (o) {
             const e = o.closest(".matching-pair-card"), t = e?.innerText?.replace(/\n+/g, " | ") || o.dataset.selectPair;
             if (!a) return;
-            return a.elements.stoneType.value = "Lab-Grown Diamond", a.elements.diamondShape.value = e?.dataset.shape || "", 
-            a.elements.caratWeight.value = e?.dataset.carat || "", a.elements.notes.value = `Selected CVD matching diamond pair: ${t}`, 
+            return trackEvent("select_item",{item_list_id:"live_diamond_inventory",item_category:"Diamond Matching Pair"}), a.elements.stoneType.value = "Lab-Grown Diamond", a.elements.diamondShape.value = e?.dataset.shape || "", 
+            a.elements.caratWeight.value = e?.dataset.carat || "", a.elements.selectedLiveDiamond.value = o.dataset.selectPair || "", a.elements.selectedLiveDiamondStock.value = e?.dataset.stockNumber || "", a.elements.notes.value = `Selected CVD matching diamond pair: ${t}`, 
             void a.scrollIntoView({
                 behavior: "smooth",
                 block: "start"
@@ -3965,9 +3973,10 @@ function wireDiamondInventory(e = new URLSearchParams) {
             details: d,
             selectedAt: (new Date).toISOString()
         };
+        trackEvent("select_item",{item_list_id:"live_diamond_inventory",item_category:"Lab-Grown Diamond"});
         return n ? (localStorage.setItem(`donLiveDiamond:${n}`, JSON.stringify(l)), void (location.hash = `#/product/${n}`)) : "engagement-ring-builder" === i ? (localStorage.setItem("donEngagementBuilderDiamond", JSON.stringify(l)), 
         void (location.hash = "#/start-custom-ring-design?selectedDiamond=1")) : void (a && (a.elements.stoneType.value = "Lab-Grown Diamond", 
-        a.elements.notes.value = `Selected live inventory diamond: ${d}`, a.scrollIntoView({
+        a.elements.diamondShape.value = l.shape, a.elements.caratWeight.value = l.carat, a.elements.selectedLiveDiamond.value = l.reportNumber || l.id, a.elements.selectedLiveDiamondStock.value = l.stockNumber, a.elements.notes.value = `Selected live inventory diamond: ${d}`, a.scrollIntoView({
             behavior: "smooth",
             block: "start"
         })));
@@ -5753,7 +5762,7 @@ runWhenIdle(() => loadAnalyticsConfig()), runWhenIdle(() => {
 
 function serviceSeoTitle(e, t) {
     const a = {
-        "custom-engagement-rings": "Custom Engagement Rings NYC & Lehigh Valley | The Don",
+        "custom-engagement-rings": "Custom Engagement Rings in Lehigh Valley & NYC | The Don",
         "custom-jewelry": "Custom Jewelry NYC | Bespoke Diamond Jewelry | The Don"
     };
     if (a[e]) return a[e];
