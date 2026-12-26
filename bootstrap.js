@@ -11,6 +11,34 @@
             }), document.head.appendChild(a);
         }), t);
     }
+    function wireQuickInquiry() {
+        const form = document.querySelector("[data-quick-inquiry]");
+        if (!form || form.dataset.wired) return;
+        form.dataset.wired = "true";
+        const submit = form.querySelector('button[type="submit"]'), success = form.querySelector(".form-success"), error = form.querySelector(".form-error");
+        const event = name => {
+            if ("1" !== navigator.doNotTrack && true !== navigator.globalPrivacyControl && typeof window.gtag === "function") window.gtag("event",name,{form_id:"quick_inquiry",lead_type:"custom_quote"});
+        };
+        form.addEventListener("focusin",()=>{if(!form.dataset.started){form.dataset.started="true";event("form_start");}});
+        form.addEventListener("submit", async e => {
+            e.preventDefault();
+            if (submit.disabled || !form.reportValidity()) return;
+            submit.disabled = true; success.hidden = true; error.hidden = true;
+            try {
+                const values = new FormData(form), notes = String(values.get("notes") || "").trim();
+                const payload = {type:"General Contact Form",source:location.origin+location.pathname,attribution:window.DonAttribution?.get()||{},customer:{fullName:String(values.get("fullName")||"").trim(),email:String(values.get("email")||"").trim(),phone:String(values.get("phone")||"").trim()},jewelry:{requestType:"General Contact Form",productCategory:"Jewelry Inquiry",notes},submission:{contactConsent:"yes"},files:[]};
+                const response = await fetch("/api/send-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+                const result = await response.json().catch(()=>({}));
+                if (!response.ok || result.ok===false || !(result.leadId || result.submissionId || result.saved===true)) throw Error("Request could not be confirmed");
+                success.textContent="Your inquiry was received. We will follow up during business hours.";success.hidden=false;form.reset();event("generate_lead");event("form_submit");
+            } catch {
+                error.textContent="We could not confirm receipt. Your entries are still here. Please call (484) 761-2008 or email us to confirm your request.";error.hidden=false;
+            } finally {submit.disabled=false;}
+        });
+        submit.disabled=false;
+    }
+    window.DonWireQuickInquiry=wireQuickInquiry;
+    wireQuickInquiry();
     if ("/" !== location.pathname && "/index.html" !== location.pathname || location.hash && "#" !== location.hash && "#/" !== location.hash) return void n();
     const a = document.querySelector(".brand-menu-button");
     a?.addEventListener("click", async t => {

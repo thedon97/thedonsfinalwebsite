@@ -34,5 +34,9 @@
   [
     "<button class=\"df-toggle\" type=\"button\" aria-label=\"Pause the film\"><svg class=\"df-i-pause\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><rect x=\"1\" y=\"0\" width=\"3\" height=\"10\"/><rect x=\"6\" y=\"0\" width=\"3\" height=\"10\"/></svg><svg class=\"df-i-play\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M1 0l9 5-9 5z\"/></svg></button>",
     ""
+  ],
+  [
+    "<footer class=\"site-footer\">",
+    "<section id=\"quick-inquiry\" class=\"seo-section custom-form-section\" aria-labelledby=\"quick-inquiry-title\"><div class=\"section-heading\"><h2 id=\"quick-inquiry-title\">Speak with your private jeweler</h2><p>Ask about engagement rings, certified diamonds or a custom jewelry project. We follow up during business hours.</p></div><form id=\"quick-inquiry-form\" class=\"custom-order-form engagement-build-form\" method=\"post\" action=\"/api/send-request\" data-quick-inquiry><label>Full name<input name=\"fullName\" autocomplete=\"name\" maxlength=\"120\" required></label><label>Email<input name=\"email\" type=\"email\" autocomplete=\"email\" maxlength=\"254\" required></label><label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" maxlength=\"40\" required></label><label class=\"form-wide\">Tell us what you are looking for<textarea name=\"notes\" rows=\"3\" maxlength=\"2000\" required></textarea></label><label class=\"form-wide\"><span><input type=\"checkbox\" name=\"contactConsent\" value=\"yes\" required> I agree to be contacted about this inquiry.</span></label><button class=\"button button-gold form-wide\" type=\"submit\" disabled>Send Jewelry Inquiry</button><p class=\"form-success\" role=\"status\" hidden></p><p class=\"form-error\" role=\"alert\" hidden></p><noscript><p>Call <a href=\"tel:+14847612008\">(484) 761-2008</a> or <a href=\"mailto:thedonjewelersandjewelry@gmail.com\">email us</a> to submit your inquiry.</p></noscript></form></section> <footer class=\"site-footer\">"
   ]
 ]
