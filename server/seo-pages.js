@@ -157,8 +157,8 @@ const staticPageMeta = {
         priority: "1.0"
     },
     "/products": {
-        title: "Diamond Jewelry Products | The Don Jewelers",
-        description: "Shop diamond jewelry, engagement rings, wedding bands, tennis chains, tennis bracelets, pendants, earrings, watches, and custom jewelry from The Don Jewelers.",
+        title: "Shop Fine Jewelry & Diamonds | The Don Jewelers",
+        description: "Explore certified diamond jewelry, engagement rings, tennis chains, bracelets, earrings and custom designs. Shop or request a private jeweler consultation.",
         label: "Products",
         priority: "0.9"
     },
@@ -1351,7 +1351,7 @@ function utilityPage(req, res, pathname) {
     const cleanPath = `/${String(pathname || "").replace(/^\/+/, "")}`.replace(/[^a-z0-9_\-/?=&.%]/gi, "") || "/";
     const template = fs.readFileSync(INDEX_HTML, "utf8");
     const page = injectHead(template, {
-        title: `Secure Customer Service | ${BUSINESS_NAME}`,
+        title: ({"/request/contact":"Contact The Don Jewelers | Private Jewelry Inquiries","/request/appointment":"Book a Private Jewelry Appointment | The Don","/request/custom":"Request a Custom Jewelry Quote | The Don","/request/product":"Product Inquiry | The Don Jewelers","/cart":"Shopping Bag | The Don Jewelers","/checkout":"Secure Checkout | The Don Jewelers","/checkout-success":"Payment Status | The Don Jewelers","/checkout-cancel":"Checkout Canceled | The Don Jewelers","/search":"Search Fine Jewelry | The Don Jewelers"})[cleanPath] || `Customer Service | ${BUSINESS_NAME}`,
         description: "Secure customer service, appointment, search, cart, or checkout page for The Don Jewelers & Jewelry.",
         url: `${SITE_URL}${cleanPath}`,
         image: DEFAULT_IMAGE,
@@ -1361,7 +1361,8 @@ function utilityPage(req, res, pathname) {
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "private, no-store");
-    res.end(optimizeCustomImageUrls(page));
+    const contactMarkup = "<main><section id=\"quick-inquiry\" class=\"seo-section custom-form-section\" aria-labelledby=\"quick-inquiry-title\"><div class=\"section-heading\"><h2 id=\"quick-inquiry-title\">Speak with your private jeweler</h2><p>Ask about engagement rings, certified diamonds or a custom jewelry project. We follow up during business hours.</p></div><form id=\"quick-inquiry-form\" class=\"custom-order-form engagement-build-form\" method=\"post\" action=\"/api/send-request\" data-quick-inquiry><label>Full name<input name=\"fullName\" autocomplete=\"name\" maxlength=\"120\" required></label><label>Email<input name=\"email\" type=\"email\" autocomplete=\"email\" maxlength=\"254\" required></label><label>Phone<input name=\"phone\" type=\"tel\" autocomplete=\"tel\" maxlength=\"40\" required></label><label class=\"form-wide\">Tell us what you are looking for<textarea name=\"notes\" rows=\"3\" maxlength=\"2000\" required></textarea></label><label class=\"form-wide\"><span><input type=\"checkbox\" name=\"contactConsent\" value=\"yes\" required> I agree to be contacted about this inquiry.</span></label><button class=\"button button-gold form-wide\" type=\"submit\" disabled>Send Jewelry Inquiry</button><p class=\"form-success\" role=\"status\" hidden></p><p class=\"form-error\" role=\"alert\" hidden></p><noscript><p>Call <a href=\"tel:+14847612008\">(484) 761-2008</a> or <a href=\"mailto:thedonjewelersandjewelry@gmail.com\">email us</a> to submit your inquiry.</p></noscript></form></section></main>";
+    res.end(optimizeCustomImageUrls(cleanPath === "/request/contact" ? page.replace(/<div id="app"><\/div>/i, () => '<div id="app">'+renderShell(contactMarkup,cleanPath)+'</div>') : page));
 }
 
 function xmlUrl(loc, lastmod, changefreq = "weekly", priority = "0.7", image = "") {
