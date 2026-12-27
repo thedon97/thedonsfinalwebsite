@@ -1,7 +1,6 @@
 const { routeFeed, loadFeed, FALLBACK_MESSAGE, sendJson, testDiamondApi } = require("../server/_diamond-utils");
 const { routeInventory } = require("../server/_live-inventory-utils");
 const products = require("../server/products");
-const tennisBuilder = require('../server/tennis-builder');
 const systemStatus = require("../server/system-status");
 const checkout = require("../server/create-checkout-session");
 const sendRequest = require("../server/send-request");
@@ -49,7 +48,6 @@ module.exports = async function handler(req, res) {
   const route = String(url.searchParams.get("route") || url.pathname.replace(/^\/api\/?/, "")).replace(/^\/+|\/+$/g, "");
   const routes = {
     "products": products,
-    "tennis-builder": tennisBuilder,
     "system-status": systemStatus,
     "create-checkout-session": checkout,
     "send-request": sendRequest,

@@ -1732,11 +1732,6 @@
       "sha256": "c31eaedd32c3a349b51ba6c8992df67713f046ceef138a56829a16cd04c3a961"
     },
     {
-      "path": "custom-tennis-builder.html",
-      "bytes": 4767,
-      "sha256": "f39f572d5bf380a21ea268a1a14b66f04cee0bb6316cac785e11fbf3d8be3694"
-    },
-    {
       "path": "customer-products.js",
       "bytes": 44363,
       "sha256": "6685990f68ec958afa1b5b22e9872bf82d6766d4dc1b696bf0dd4815fba811dd"
@@ -2445,11 +2440,6 @@
       "path": "tennis-bracelet-pointer-lineup-catalog.webp",
       "bytes": 48542,
       "sha256": "e006e835b21cf8f130b2e5ec7bb780f77cd8a407a76ea4581b4a6ad263c3cc97"
-    },
-    {
-      "path": "tennis-builder.js",
-      "bytes": 8911,
-      "sha256": "343792b02d59755ceea4aa4195233276089aafea628cbb264f4c3d6ff722e84a"
     },
     {
       "path": "thirty-pointer-diamond-cross-catalog.webp",

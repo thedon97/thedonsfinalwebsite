@@ -34,5 +34,13 @@
   [
     "<button class=\"df-toggle\" type=\"button\" aria-label=\"Pause the film\"><svg class=\"df-i-pause\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><rect x=\"1\" y=\"0\" width=\"3\" height=\"10\"/><rect x=\"6\" y=\"0\" width=\"3\" height=\"10\"/></svg><svg class=\"df-i-play\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M1 0l9 5-9 5z\"/></svg></button>",
     ""
+  ],
+  [
+    "<a href=\"/products?type=tennis\">Tennis Collection</a>",
+    "<a data-hard-navigation=\"true\" href=\"/wholesale/catalog.html\">Wholesale &amp; Special Offers</a>"
+  ],
+  [
+    "<a class=\"gold-link\" href=\"/custom-tennis-builder\">Design a tennis chain or bracelet</a>",
+    "<a class=\"gold-link\" data-hard-navigation=\"true\" href=\"/wholesale/catalog.html\">Wholesale &amp; Special Offers</a>"
   ]
 ]

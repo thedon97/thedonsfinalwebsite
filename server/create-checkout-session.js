@@ -6,7 +6,7 @@ const { getProduct } = require("./_product-store");
 const { loadFeed: fetchFeed } = require("./_diamond-utils");
 const { fetchVendor } = require("./_live-inventory-utils");
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
-const tennisBuilder = require("./_tennis-builder");
+
 const { configured: leadDatabaseConfigured, createLead, updateLeadCheckout } = require("./_lead-store");
 const { processFallbackEmails, processLeadEmails, processCheckoutContactEmail } = require("./send-request")._test;
 
@@ -230,13 +230,12 @@ module.exports = async function handler(req, res) {
       return;
     }
     const body = await readJson(req);
+    if (body.kind === "tennis-builder") { sendJson(res,410,{ok:false,message:"This collection has been retired."}); return; }
     const contact=contactRules.validate(body);
     if(!leadDatabaseConfigured()){sendJson(res,503,{ok:false,message:'Secure checkout is temporarily unavailable. Your cart has been kept.'});return;}
     const lines = body.kind === "live-diamond"
       ? [{ ...(await liveDiamondLine(body)), quantity: 1 }]
-      : body.kind === "tennis-builder"
-        ? [{ ...tennisBuilder.checkoutLine(body.configuration || {}), quantity: 1 }]
-        : await checkoutLines(body);
+      : await checkoutLines(body);
     const line = {
       ...lines[0],
       name: lines.length === 1 ? lines[0].name : `${lines.length} jewelry items`,

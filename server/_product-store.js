@@ -23,7 +23,7 @@ let snapshotSeedPromise;
 const LGD_RETAIL_MULTIPLIER = 1.6;
 
 function wholesaleProducts() {
-  return wholesaleCatalog.items.map(item => applyRetailPricing({...item, source:'wholesale-catalog', available:true, hidden:false, madeToOrder:true, availability:'Made to order — specifications confirmed by quote', priceCents:item.price ? Math.round(item.price*100) : null}));
+  return [];
 }
 
 function applyRetailPricing(product) {
@@ -256,7 +256,7 @@ async function listVisibleProducts({ source = "" } = {}) {
   }
 }
 
-async function getProduct(id) {
+async function lookupProduct(id) {
   const clean = String(id || "").trim();
   if (!clean) return null;
   const wholesale=wholesaleProducts().find(item=>item.id===clean || item.externalId===clean);
@@ -270,6 +270,11 @@ async function getProduct(id) {
     console.warn("Product database lookup failed; continuing with local catalog:", error?.message || error);
     return localResult();
   }
+}
+
+async function getProduct(id) {
+  const product = await lookupProduct(id);
+  return product && storefrontVisible(product) ? product : null;
 }
 
 function slugify(value) {

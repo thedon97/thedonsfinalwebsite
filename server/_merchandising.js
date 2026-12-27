@@ -1,4 +1,8 @@
 function storefrontVisible(product) {
+  const identity = [product.id, product.name, product.category].join(" ").replace(/[-_]/g, " ");
+  if (product.source === "wholesale-catalog" || /^wholesale-/i.test(product.id || "") ||
+      (/\btennis\b/i.test(identity) && /\b(chains?|bracelets?|necklaces?)\b/i.test(identity))) return false;
+
   if (product.source === 'lgd-jewelry' || /^lgd-jewelry-/i.test(product.id || '')) return false;
   return product.id !== 'round-martini-diamond-studs' && !/archangel|slaying.lucifer|fear.no.evil|baby.angel|jesus.ring|dragon/i.test(`${product.id || ''} ${product.name || ''}`);
 }

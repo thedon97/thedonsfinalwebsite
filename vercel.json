@@ -4,6 +4,71 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/products",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "wholesale"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "buy"
+        }
+      ],
+      "destination": "/wholesale/catalog.html",
+      "permanent": false
+    },
+    {
+      "source": "/products",
+      "has": [
+        {
+          "type": "query",
+          "key": "type",
+          "value": "tennis"
+        }
+      ],
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tennis-builder",
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tennis-builder.html",
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/diamond-tennis-chains",
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/tennis-bracelets-allentown-pa",
+      "destination": "/wholesale/catalog.html",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale/natural.html",
+      "destination": "/wholesale/catalog.html#natural",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale/lab-grown.html",
+      "destination": "/wholesale/catalog.html#lab-grown",
+      "permanent": true
+    },
+    {
       "source": "/products/round-eternity-ring-tj6071rec",
       "destination": "/category/wedding-bands",
       "permanent": true
@@ -35,17 +100,17 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj9228tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/round-tennis-necklace-tj8564ncw",
-      "destination": "/diamond-tennis-chains",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/round-tennis-necklace-tj6793ncw",
-      "destination": "/diamond-tennis-chains",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -70,7 +135,7 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj7073tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -100,7 +165,7 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj4906tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -125,12 +190,12 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj9191tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/oval-tennis-bracelet-tj9680tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -145,12 +210,12 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj9192tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/round-tennis-bracelet-tj9435tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -160,17 +225,17 @@
     },
     {
       "source": "/products/round-tennis-bracelet-tj8463tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/pear-tennis-necklace-tj9516ncw",
-      "destination": "/diamond-tennis-chains",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
       "source": "/products/emerald-tennis-bracelet-tj10014tbc",
-      "destination": "/diamond-tennis-bracelets",
+      "destination": "/wholesale/catalog.html",
       "permanent": true
     },
     {
@@ -362,10 +427,6 @@
   ],
   "rewrites": [
     {
-      "source": "/custom-tennis-builder",
-      "destination": "/custom-tennis-builder.html"
-    },
-    {
       "source": "/sitemap.xml",
       "destination": "/api/index?route=seo&action=sitemap"
     },
@@ -424,14 +485,6 @@
     {
       "source": "/natural-diamond-rings",
       "destination": "/api/index?route=seo&action=page&path=natural-diamond-rings"
-    },
-    {
-      "source": "/diamond-tennis-chains",
-      "destination": "/api/index?route=seo&action=page&path=diamond-tennis-chains"
-    },
-    {
-      "source": "/diamond-tennis-bracelets",
-      "destination": "/api/index?route=seo&action=page&path=diamond-tennis-bracelets"
     },
     {
       "source": "/diamond-pendants",
@@ -564,10 +617,6 @@
     {
       "source": "/private-jeweler-vs-retail-store",
       "destination": "/api/index?route=seo&action=page&path=private-jeweler-vs-retail-store"
-    },
-    {
-      "source": "/tennis-bracelets-allentown-pa",
-      "destination": "/api/index?route=seo&action=page&path=tennis-bracelets-allentown-pa"
     },
     {
       "source": "/cvd-lab-grown-diamond-jewelry",
