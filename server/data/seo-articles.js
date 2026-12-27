@@ -134,20 +134,6 @@ module.exports = [
     ],
   },
   {
-    slug: "how-much-does-a-diamond-tennis-chain-cost",
-    title: "How Much Does a Diamond Tennis Chain Cost?",
-    description: "Understand the diamond, metal, setting, length, certification, and construction choices that determine a tennis-chain quote.",
-    image: "diamond-banner.jpg",
-    published: "2026-07-12",
-    updated: "2026-08-05",
-    sections: [
-      ["Diamond origin and quality drive the range", "Lab-grown and natural diamonds can create very different budgets at the same total carat weight. Cut consistency, color, clarity, matching, and certification also matter because a tennis chain is judged as a continuous line of stones rather than a single center diamond."],
-      ["Length, width, and total carat weight work together", "A longer or wider chain usually requires more metal and more diamonds. Compare millimeter width, wearable length, estimated total carat weight, and stone count together so two quotes are genuinely comparable."],
-      ["Construction changes durability and price", "Gold karat, clasp design, link articulation, setting style, stone security, and whether a piece is solid or weight-reduced affect labor and long-term wear. The lowest quote may not represent the same construction."],
-      ["Request a specification-based quote", "A useful request includes desired length, width, metal, diamond origin, budget, deadline, and reference photos. The final quote should confirm the available stones, estimated weights, production plan, payment terms, and insured delivery path."],
-    ],
-  },
-  {
     slug: "private-jeweler-vs-retail-jewelry-store",
     title: "Private Jeweler vs Retail Jewelry Store",
     description: "Compare private-jeweler service with traditional retail jewelry shopping for diamonds, engagement rings, and custom projects.",
