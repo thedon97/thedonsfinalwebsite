@@ -87,7 +87,19 @@ function manualSelectedPrice(product, selections = {}) {
   return Math.round(price * 100);
 }
 
+
+
 async function savedProductLine(body) {
+  if (/^TD-(ND|LG)-/.test(body.productId)) {
+    const item = require("./data/diamond-wholesale-checkout.json")[body.productId];
+    if (!item) throw new Error("Wholesale item not found.");
+    return {
+      unitAmount: item.unitAmount,
+      name: item.name,
+      imageUrl: "/wholesale/images/" + body.productId + ".webp",
+      metadata: { product_id: body.productId, product_name: item.name, product_source: "diamond-wholesale", selected_options: item.spec }
+    };
+  }
   const product = await getProduct(body.productId);
   if (!product) throw new Error("Product not found.");
   if (!product.available || product.hidden) throw new Error("This product is currently unavailable.");

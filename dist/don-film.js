@@ -27,9 +27,11 @@
   const ambient = [...film.querySelectorAll('.df-ambient img')];
   const steps = [...film.querySelectorAll('.df-progress button')];
   const toggle = film.querySelector('.df-toggle');
-  let current = 0, userPaused = reduced, inView = true, raf = 0, retryArmed = false;
+  let current = 0, userPaused = false, inView = true, raf = 0, retryArmed = false;
+  let startupTimers = [];
+  let hasPlayed = false;
   /* autoplay must never depend on the visitor pressing play: keep every clip muted + inline */
-  videos.forEach((v) => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.removeAttribute('controls'); v.addEventListener('canplay', () => { if (v === videos[current] && v.paused) play(); }); });
+  videos.forEach((v) => { v.autoplay = v === videos[0]; if (v.autoplay) v.setAttribute('autoplay', ''); else v.removeAttribute('autoplay'); v.preload = 'auto'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.removeAttribute('controls'); v.addEventListener('canplay', () => { if (v === videos[current] && v.paused) play(); }); });
   /* if the browser refuses to start (low-power mode, data saver), try again on the first touch, scroll or key, silently */
   const armRetry = () => {
     if (retryArmed) return; retryArmed = true;
@@ -60,7 +62,8 @@
 
   const play = () => {
     const v = videos[current];
-    if (userPaused || !inView || document.hidden || root.classList.contains('df-viewer-on')) { v.pause(); return; }
+    if (userPaused || (!inView && hasPlayed) || document.hidden || root.classList.contains('df-viewer-on')) { v.pause(); return; }
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
     const p = v.play();
     if (p && p.catch) p.catch(() => armRetry());
     sync();
@@ -109,11 +112,21 @@
     new IntersectionObserver(([e]) => { inView = e.isIntersecting; play(); }, { threshold: 0.15 }).observe(film);
     new IntersectionObserver(([e]) => root.classList.toggle('df-film-inview', e.intersectionRatio > 0.5), { threshold: [0, 0.5, 1] }).observe(film);
   }
+  videos.forEach(v => v.addEventListener('playing', () => { if (v === videos[current]) hasPlayed = true; }));
   document.addEventListener('visibilitychange', play);
+  // Retry after first paint, media readiness and curtain opening without waiting for input.
+  addEventListener('pageshow', play);
+  addEventListener('load', play, { once: true });
+  videos.forEach(v => ['loadeddata', 'canplaythrough'].forEach(type => v.addEventListener(type, () => {
+    if (v === videos[current] && v.paused) play();
+  })));
+  startupTimers = [0, 100, 500, 1500, 2800, 4200, 6500, 10000].map(delay => setTimeout(() => {
+    if (videos[current].paused) play();
+  }, delay));
 
   setScene(0, false);
   if (!reduced) raf = requestAnimationFrame(tick);
-  addEventListener('pagehide', () => cancelAnimationFrame(raf));
+  addEventListener('pagehide', () => { cancelAnimationFrame(raf); startupTimers.forEach(clearTimeout); });
 
   /* ---- 3D model: a full-screen viewer opened by the floating button. The 3D engine and the
      ring model (~5 MB) download only the first time someone opens it, never on page load. ---- */
@@ -165,3 +178,4 @@
     }
   }, { passive: true }));
 })();
+
