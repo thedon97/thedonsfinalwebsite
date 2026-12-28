@@ -1373,7 +1373,7 @@ async function sitemap(req, res) {
     const products = (await listVisibleProducts()).filter(product => product.available !== false && !product.hidden);
     const basePaths = [ [ "/", "weekly", "1.0" ], [ "/products", "daily", "0.9" ], [ "/select-diamond", "daily", "0.8" ], [ "/custom-orders", "monthly", "0.8" ], [ "/start-custom-ring-design", "monthly", "0.95" ], [ "/ring-size-guide", "monthly", "0.82" ], [ "/diamond-shape-guide", "monthly", "0.84" ], [ "/category/engagement-rings", "weekly", "0.9" ], [ "/category/wedding-bands", "weekly", "0.8" ], [ "/category/chains", "weekly", "0.8" ], [ "/category/bracelets", "weekly", "0.8" ], [ "/category/pendants-charms", "weekly", "0.8" ], [ "/custom-engagement-rings", "monthly", "0.9" ], [ "/lab-diamond-rings", "monthly", "0.85" ], [ "/natural-diamond-rings", "monthly", "0.85" ], [ "/diamond-tennis-chains", "monthly", "0.85" ], [ "/diamond-tennis-bracelets", "monthly", "0.85" ], [ "/diamond-pendants", "monthly", "0.85" ], [ "/diamond-crosses", "monthly", "0.8" ], [ "/custom-jewelry", "monthly", "0.9" ], [ "/jewelry-financing", "monthly", "0.8" ], [ "/diamond-education", "monthly", "0.8" ], [ "/lab-diamonds-vs-natural-diamonds", "monthly", "0.8" ], [ "/jewelry-care", "monthly", "0.75" ], [ "/custom-cad-design", "monthly", "0.85" ], [ "/nyc-diamond-district-jeweler", "monthly", "0.95" ], [ "/private-jeweler", "monthly", "0.9" ], [ "/appointment-only-jeweler", "monthly", "0.85" ], [ "/engagement-rings-allentown-pa", "monthly", "0.9" ], [ "/engagement-rings-lehigh-valley", "monthly", "0.9" ], [ "/custom-jewelry-nyc", "monthly", "0.9" ], [ "/custom-jeweler-new-jersey", "monthly", "0.88" ], [ "/diamond-jeweler-connecticut", "monthly", "0.88" ], [ "/tri-state-custom-jeweler", "monthly", "0.9" ], [ "/diamond-jeweler-pennsylvania", "monthly", "0.88" ], [ "/free-engagement-ring-consultation", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-allentown", "monthly", "0.88" ], [ "/private-jeweler-allentown", "monthly", "0.86" ], [ "/engagement-rings-nyc", "monthly", "0.92" ], [ "/engagement-rings-tri-state", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-nyc", "monthly", "0.9" ], [ "/custom-diamond-pendants-nyc", "monthly", "0.86" ], [ "/custom-jewelry-allentown-pa", "monthly", "0.88" ], [ "/custom-jewelry-lehigh-valley", "monthly", "0.88" ], [ "/tennis-bracelets-allentown-pa", "monthly", "0.86" ], [ "/cvd-lab-grown-diamond-jewelry", "daily", "0.88" ], [ "/diamond-rings-near-me", "monthly", "0.88" ], [ "/engagement-rings-new-jersey", "monthly", "0.88" ], [ "/engagement-rings-connecticut", "monthly", "0.88" ], [ "/engagement-ring-consultation-easton-bethlehem", "monthly", "0.92" ], [ "/custom-jewelry-project-gallery", "monthly", "0.88" ], [ "/the-don-jewelers", "monthly", "0.95" ], [ "/the-don-jewelers-and-jewelry", "monthly", "0.95" ], [ "/don-jewelers-nyc", "monthly", "0.9" ], [ "/the-don-jewelers-engagement-rings", "monthly", "0.92" ], [ "/diamond-pendants-allentown-pa", "monthly", "0.84" ], [ "/custom-engagement-ring-process", "monthly", "0.9" ], [ "/engagement-ring-cost-guide", "monthly", "0.88" ], [ "/lab-diamond-buying-guide", "monthly", "0.88" ], [ "/private-jeweler-vs-retail-store", "monthly", "0.86" ], [ "/service-areas", "monthly", "0.86" ], [ "/custom-jeweler-syracuse-ny", "monthly", "0.84" ], [ "/custom-jeweler-floral-park-ny", "monthly", "0.84" ], [ "/custom-jeweler-long-island-ny", "monthly", "0.86" ], [ "/custom-jeweler-new-york-state", "monthly", "0.86" ], [ "/custom-jeweler-philadelphia-pa", "monthly", "0.84" ], [ "/custom-jeweler-pennsylvania", "monthly", "0.88" ], [ "/custom-jewelry-pennsylvania", "monthly", "0.9" ], [ "/jewelry-store-easton-pa", "monthly", "0.9" ], [ "/engagement-rings-easton-pa", "monthly", "0.92" ], [ "/diamond-jewelry-pennsylvania", "monthly", "0.9" ], [ "/diamond-district-custom-jewelry-nyc", "monthly", "0.94" ], [ "/custom-jeweler-northern-new-jersey", "monthly", "0.84" ], [ "/custom-jeweler-ohio", "monthly", "0.82" ], [ "/blog", "weekly", "0.7" ] ];
     basePaths.push(["/category/womens-rings", "weekly", "0.82"]);
-    const urls = [ ...basePaths.filter(([path]) => !/tennis/i.test(path)).concat([["/wholesale/catalog.html","weekly","0.9"]]).map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority, preferredSearchImage(pagePath)===DEFAULT_IMAGE?"":preferredSearchImage(pagePath))), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
+    const urls = [ ...basePaths.filter(([path]) => !/tennis/i.test(path)).concat([["/wholesale/catalog.html","weekly","0.9"]]).map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority, preferredSearchImage(pagePath)===DEFAULT_IMAGE?"":preferredSearchImage(pagePath))), ...Object.keys(wholesaleItems).map(sku => xmlUrl(SITE_URL + "/wholesale/items/" + sku, null, "weekly", "0.8", SITE_URL + "/wholesale/images/" + sku + ".webp")), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
@@ -1411,9 +1411,14 @@ function wholesaleProductCard(sku, item) {
 function wholesalePage(res, sku) {
     const item = sku && Object.hasOwn(wholesaleItems, sku) ? wholesaleItems[sku] : null;
     if (sku && !item) return notFoundPage(null, res);
-    const title = item ? item.name : "Wholesale & Special Offers";
+    const origin = sku && sku.startsWith("TD-ND") ? "Natural" : "Lab-Grown";
+    const productName = item ? origin + " " + item.title : "";
+    const metal = item ? item.spec.split("·")[0].trim() : "";
+    const title = item ? productName + " | " + metal + " | " + sku : "Wholesale & Special Offers";
     const route = item ? "/wholesale/items/" + sku : wholesalePath;
-    const description = item ? [item.spec, ...item.details].join(" · ") : "Shop natural and lab-grown wholesale diamond jewelry.";
+    const description = item
+        ? productName + " in " + item.spec.replace(/\s*·\s*/g, ", ") + ". " + item.details.join(". ") + ". Wholesale price " + wholesalePrice.format(item.unitAmount / 100) + ". Item " + sku + "."
+        : "Shop wholesale natural and lab-grown diamond rings, earrings, bracelets, necklaces and pendants. Browse product photos, specifications and final USD prices.";
     const image = item ? SITE_URL + "/wholesale/images/" + sku + ".webp" : DEFAULT_IMAGE;
     let main;
     if (item) {
@@ -1428,7 +1433,24 @@ function wholesalePage(res, sku) {
         const sections = groups.map(([id,prefix,heading]) => `<section class="section" id="${id}"><div class="section-heading"><h2>${heading}</h2></div><div class="product-grid">${Object.entries(wholesaleItems).filter(([key]) => key.startsWith(prefix)).map(([key, row]) => wholesaleProductCard(key,row)).join("")}</div></section>`);
         main = `<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1><nav class="hero-actions" aria-label="Wholesale collections"><a class="button button-dark" href="#natural">Natural Diamond Jewelry</a><a class="button button-light" href="#lab-grown">Lab-Grown Diamond Jewelry</a></nav></section>${sections.join("")}</main>`;
     }
-    const page = injectHead(fs.readFileSync(INDEX_HTML, "utf8"), {title:title + " | The Don Jewelers", description, url:SITE_URL + route, image, jsonLd:[websiteJsonLd()]}).replace('<div id="app"></div>', () => '<div id="app">' + renderShell(main,route) + '</div>');
+    const url = SITE_URL + route;
+    const crumbs = [["Home", "/"], ["Wholesale & Special Offers", wholesalePath]];
+    if (item) crumbs.push([productName + " (" + sku + ")", route]);
+    const entity = item ? {
+        "@context": "https://schema.org", "@type": "Product", "@id": url + "#product",
+        name: productName + " (" + sku + ")", sku, url, image, description, material: metal,
+        category: origin + " Diamond Wholesale Jewelry / " + item.title,
+        offers: {"@type": "Offer", url, priceCurrency: "USD", price: (item.unitAmount / 100).toFixed(2),
+                 seller: {"@type": "Organization", name: BUSINESS_NAME}}
+    } : {
+        "@context": "https://schema.org", "@type": "CollectionPage", name: title, url, description,
+        hasPart: [["natural","Natural"], ["lab-grown","Lab-Grown"]].map(([id,label]) => ({
+            "@type": "ItemList", "@id": url + "#" + id, name: label + " Diamond Wholesale Jewelry",
+            itemListElement: Object.keys(wholesaleItems).filter(key => key.startsWith(id === "natural" ? "TD-ND" : "TD-LG"))
+                .map((key,index) => ({"@type":"ListItem",position:index+1,url:SITE_URL+"/wholesale/items/"+key}))
+        }))
+    };
+    const page = injectHead(fs.readFileSync(INDEX_HTML, "utf8"), {title:title + " | The Don Jewelers", description, url, image, imageAlt:item ? item.name : title, ogType:item ? "product" : "website", jsonLd:[entity,breadcrumbJsonLd(crumbs)]}).replace('<div id="app"></div>', () => '<div id="app">' + renderShell(main,route) + '</div>');
     res.setHeader("Content-Type","text/html; charset=utf-8");
     res.end(page);
 }
