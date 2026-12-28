@@ -227,7 +227,10 @@ const diamondListings = Object.entries(diamondCatalog).map(([id, item]) => {
   };
 });
 
-async function listProducts({ category = "", page = 1, limit = 24, sort = "recommended", source = "", search = "", type = "", audience = "", section = "" } = {}) {
+const jewelryFilters = require("./jewelry-filters");
+const knownDiamondOrigins = require("./data/known-diamond-origins.json");
+
+async function listProducts({ origin = "", category = "", page = 1, limit = 24, sort = "recommended", source = "", search = "", type = "", audience = "", section = "" } = {}) {
   const safePage = Math.max(1, Number(page) || 1);
   const safeLimit = Math.min(48, Math.max(1, Number(limit) || 24));
   const cleanSearch = String(search || "").trim().toLowerCase();
@@ -236,6 +239,7 @@ async function listProducts({ category = "", page = 1, limit = 24, sort = "recom
   let curated = (await listVisibleProducts({source})).filter(storefrontVisible);
   if (!source) curated.push(...diamondListings);
   if (source === "lgd-jewelry") curated.push(...diamondListings.filter(item => item.id.startsWith("TD-LG-")));
+  if (["natural", "lab-grown"].includes(origin)) curated = curated.filter(item => jewelryFilters.origin(item, knownDiamondOrigins) === origin);
   if (category) curated = curated.filter(item => item.category === normalizeCategory(category) || (item.secondaryCategories || item.metadata?.secondaryCategories || []).includes(normalizeCategory(category)));
   curated = curated.filter(item => matchesCatalogSearch(item, search, audience, type));
   if (section && type==='wholesale') curated=curated.filter(item=>item.metadata?.wholesaleSection===section);

@@ -1408,7 +1408,8 @@ function wholesaleProductCard(sku, item) {
       </div></article>`;
 }
 
-function wholesalePage(res, sku) {
+const jewelryFilters = require("./jewelry-filters");
+function wholesalePage(res, sku, params) {
     const item = sku && Object.hasOwn(wholesaleItems, sku) ? wholesaleItems[sku] : null;
     if (sku && !item) return notFoundPage(null, res);
     const origin = sku && sku.startsWith("TD-ND") ? "Natural" : "Lab-Grown";
@@ -1430,8 +1431,13 @@ function wholesalePage(res, sku) {
           <p class="product-price">${wholesalePrice.format(item.unitAmount / 100)}</p><button class="button button-gold" type="button" data-buy-product="${sku}">Check out now</button></div></section></main>`;
     } else {
         const groups = [["natural","TD-ND","Natural Diamond Wholesale Jewelry"],["lab-grown","TD-LG","Lab-Grown Diamond Wholesale Jewelry"]];
-        const sections = groups.map(([id,prefix,heading]) => `<section class="section" id="${id}"><div class="section-heading"><h2>${heading}</h2></div><div class="product-grid">${Object.entries(wholesaleItems).filter(([key]) => key.startsWith(prefix)).map(([key, row]) => wholesaleProductCard(key,row)).join("")}</div></section>`);
-        main = `<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1><nav class="hero-actions" aria-label="Wholesale collections"><a class="button button-dark" href="#natural">Natural Diamond Jewelry</a><a class="button button-light" href="#lab-grown">Lab-Grown Diamond Jewelry</a></nav></section>${sections.join("")}</main>`;
+        const rows = jewelryFilters.select(Object.entries(wholesaleItems).map(([id,item]) => ({id,...item})), params);
+        const sorted = ["price-asc","price-desc"].includes(params.get("sort"));
+        const sections = (sorted ? [["","",""]] : groups).map(([id,prefix,heading]) => {
+            const cards = rows.filter(row => row.id.startsWith(prefix)).map(row => wholesaleProductCard(row.id,row)).join("");
+            return cards ? '<section class="section" id="'+id+'">'+(heading ? '<div class="section-heading"><h2>'+heading+'</h2></div>' : '')+'<div class="product-grid">'+cards+'</div></section>' : '';
+        });
+        main = '<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1>'+jewelryFilters.controls(wholesalePath,params,true)+'</section>'+sections.join("")+'</main>';
     }
     const url = SITE_URL + route;
     const crumbs = [["Home", "/"], ["Wholesale & Special Offers", wholesalePath]];
@@ -1458,7 +1464,7 @@ function wholesalePage(res, sku) {
 module.exports = async function handler(req, res) {
     const url = new URL(req.url, "http://localhost");
     const action = url.searchParams.get("action") || "";
-    if (action === "wholesale") return wholesalePage(res, url.searchParams.get("sku"));
+    if (action === "wholesale") return wholesalePage(res, url.searchParams.get("sku"), url.searchParams);
     if (action === "product") return productPage(req, res, url.searchParams.get("slug") || "");
     if (action === "diamond") return diamondPage(req, res, url.searchParams.get("cert") || "");
     if (action === "article") return articlePage(req, res, url.searchParams.get("slug") || "");

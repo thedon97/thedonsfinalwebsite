@@ -11,7 +11,7 @@ if(!['dist','dist-release'].includes(path.basename(output))||path.dirname(output
 const terser=require('terser');
 (async()=>{
 const outputs={};
-for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'public/local-guides.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
+for(const name of ['main','bootstrap']){const result=await terser.minify((name==='main'?fs.readFileSync(path.join(root,'server/jewelry-filters.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'public/easton-guide.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'public/local-guides.js'),'utf8')+'\n':'')+fs.readFileSync(path.join(root,name+'.js'),'utf8'),{compress:{passes:2},mangle:true,ecma:2020,format:{comments:false}});if(!result.code)throw Error('Empty client bundle');outputs[name+'.min.js']=result.code;}
 // main.min.js and bootstrap.min.js are served "immutable" for a year, so every reference carries a fingerprint of the file's
 // own contents: any code change gets a new URL and every browser picks it up on the next visit.
 const fingerprint=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12);

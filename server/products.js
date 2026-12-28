@@ -23,6 +23,7 @@ module.exports = async function handler(req, res) {
       return;
     }
     const result = await listProducts({
+      origin: params.get("origin") || "",
       category: params.get("category") || "",
       page: params.get("page") || 1,
       limit: params.get("limit") || 24,

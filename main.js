@@ -2766,9 +2766,14 @@ function hideSplashScreen() {
     }, t);
 }
 
+function browsingControls(sidebar = false) {
+    const path = location.pathname;
+    const collection = /^\/(products\/?$|category\/[a-z0-9-]+\/?$|wholesale\/catalog\.html$)/.test(path);
+    return jewelryFilters.controls(collection ? path : "/products", collection ? new URLSearchParams(location.search) : new URLSearchParams(), sidebar);
+}
 function navLinks() {
     const e = (e, t) => "<details><summary>" + ("men" === e ? "Men’s Jewelry" : "Women’s Jewelry") + '</summary><a href="/products?audience=' + e + '">All ' + ("men" === e ? "men’s" : "women’s") + " jewelry</a>" + t.map(([t, a]) => '<a href="/products?type=' + t + "&audience=" + e + '">' + a + "</a>").join("") + "</details>";
-    return '<a class="nav-highlight" href="/select-diamond">Live Diamonds</a><a href="/category/engagement-rings">Engagement Rings</a><a href="/products?type=mens-bands">Men’s Wedding Bands</a>' + e("women", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "womens-bands", "Wedding Bands" ], [ "anklets", "Anklets" ] ]) + e("men", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "watches", "Watches" ] ]) + '<a href="/products?type=custom">Custom Designs</a><a href="/products">All Fine Jewelry</a><a data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><span class="sidebar-section-label">Your Private Jeweler</span><a href="/start-custom-ring-design">Design an Engagement Ring</a><a href="/request/appointment">Book an Appointment</a><a href="/jewelry-financing">Financing</a><a href="/cart">Shopping Bag</a>';
+    return browsingControls(true) + '<a class="nav-highlight" href="/select-diamond">Live Diamonds</a><a href="/category/engagement-rings">Engagement Rings</a><a href="/products?type=mens-bands">Men’s Wedding Bands</a>' + e("women", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "womens-bands", "Wedding Bands" ], [ "anklets", "Anklets" ] ]) + e("men", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "watches", "Watches" ] ]) + '<a href="/products?type=custom">Custom Designs</a><a href="/products">All Fine Jewelry</a><a data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><span class="sidebar-section-label">Your Private Jeweler</span><a href="/start-custom-ring-design">Design an Engagement Ring</a><a href="/request/appointment">Book an Appointment</a><a href="/jewelry-financing">Financing</a><a href="/cart">Shopping Bag</a>';
 }
 
 function commerceItems(e = []) {
@@ -3396,11 +3401,12 @@ function home() {
 }
 
 function productGrid(e, t, a = "", n = "", i = "", o = "", r = {}) {
+    e = jewelryFilters.select(e, new URLSearchParams(location.search), diamondOriginByProduct);
     setSeo(`${t} | ${businessName}`, a || `${t} from ${businessName}. Shop custom jewelry, diamond jewelry, engagement rings, gold jewelry, and private jeweler services across NYC, Manhattan, Lehigh Valley, Easton, Bethlehem, Allentown, and Pennsylvania.`, {
         path: r.path || currentRoutePath(),
         image: r.image || e[0]?.image || defaultSeoImage,
         breadcrumbs: r.breadcrumbs || [ [ "Jewelry", r.path || currentRoutePath() ] ]
-    }), shell(` <main> ${pageHero("The Collection", t, a, n)} ${productFilterPanel()} <section class="product-grid" ${o ? `id="${o}"` : ""}>${e.map(productCard).join("")}</section> ${trustBlockSection()} ${i} </main> `), 
+    }), shell(` <main> ${pageHero("The Collection", t, a, n)} ${browsingControls()} ${productFilterPanel()} <section class="product-grid" ${o ? `id="${o}"` : ""}>${e.map(productCard).join("")}</section> ${trustBlockSection()} ${i} </main> `), 
     wireProductFilterPanel();
 }
 
@@ -3579,7 +3585,7 @@ function databaseCategoryPage(e, t) {
         path: o,
         image: defaultSeoImage,
         breadcrumbs: [ [ "Jewelry", o ] ]
-    }), shell(` <main> ${pageHero("The Collection", htmlSafe(t || "Fine Jewelry"), "", "tennis" === a ? '<div class="hero-actions"><a class="button button-gold" data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><a class="button button-light" data-hard-navigation="true" href="/wholesale/catalog.html">Explore the Tennis Catalog</a></div>' : "")} ${fineJewelryNavigation()} <section class="catalog-toolbar"> <label>Sort products <select id="category-sort"> <option value="recommended">Featured</option><option value="price-asc">Price: Low to High</option> <option value="price-desc">Price: High to Low</option> </select> </label> </section> <section class="product-grid" id="database-product-grid"> ${Array.from({
+    }), shell(` <main> ${pageHero("The Collection", htmlSafe(t || "Fine Jewelry"), "", "tennis" === a ? '<div class="hero-actions"><a class="button button-gold" data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><a class="button button-light" data-hard-navigation="true" href="/wholesale/catalog.html">Explore the Tennis Catalog</a></div>' : "")} ${browsingControls()} ${fineJewelryNavigation()} <section class="catalog-toolbar"> <label>Sort products <select id="category-sort"> <option value="recommended">Featured</option><option value="price-asc">Price: Low to High</option> <option value="price-desc">Price: High to Low</option> </select> </label> </section> <section class="product-grid" id="database-product-grid"> ${Array.from({
         length: 8
     }, () => '<div class="product-card product-skeleton" aria-hidden="true"></div>').join("")} </section> <div class="inventory-pagination" id="database-product-pagination"></div> </main> `), 
     wireDatabaseCategory({
@@ -3592,6 +3598,8 @@ function databaseCategoryPage(e, t) {
 
 function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProducts: n = []}) {
     const i = document.getElementById("database-product-grid"), o = document.getElementById("database-product-pagination"), r = document.getElementById("category-sort");
+    const browseParams = new URLSearchParams(location.search);
+    r.value = ["price-asc","price-desc"].includes(browseParams.get("sort")) ? browseParams.get("sort") : "recommended";
     let s = 1;
     const d = async () => {
         try {
@@ -3603,6 +3611,7 @@ function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProd
                 type: new URLSearchParams(location.search).get("type") || "",
                 audience: new URLSearchParams(location.search).get("audience") || ""
             });
+            if (browseParams.has("origin")) n.set("origin",browseParams.get("origin"));
             e && n.set("category", e), t && n.set("source", t);
             const d = document.getElementById("wholesale-section"), l = document.getElementById("wholesale-search");
             d?.value && n.set("section", d.value), l?.value.trim() && n.set("search", l.value.trim());
@@ -3619,13 +3628,15 @@ function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProd
             i.innerHTML = u.length ? u.map((e, t) => savedProductCard(e, t)).join("") : '<div class="empty-state">This collection is being prepared. Please contact your private jeweler for availability.</div>', 
             o.innerHTML = ` <button class="button button-light" type="button" data-db-page="${Math.max(1, m.page - 1)}" ${m.page <= 1 ? "disabled" : ""}>Previous</button> <span>Page ${m.page} of ${m.totalPages}</span> <button class="button button-light" type="button" data-db-page="${Math.min(m.totalPages, m.page + 1)}" ${m.page >= m.totalPages ? "disabled" : ""}>Next</button> `;
         } catch {
-            const e = new URLSearchParams(location.search).get("type") || "", t = n.filter(storefrontVisible).filter(t => matchesCollection(t, e, new URLSearchParams(location.search).get("audience") || "")).slice(0, 24);
+            const e = new URLSearchParams(location.search).get("type") || "", t = jewelryFilters.select(n,browseParams,diamondOriginByProduct).filter(storefrontVisible).filter(t => matchesCollection(t, e, new URLSearchParams(location.search).get("audience") || "")).slice(0, 24);
             i.innerHTML = t.length ? t.map((e, t) => savedProductCard(e, t)).join("") : '<div class="empty-state">Products are temporarily unavailable. Please refresh or contact us for assistance.</div>', 
             o.innerHTML = "";
         }
     };
     r.addEventListener("change", () => {
-        s = 1, d();
+        const url = new URL(location.href);
+        if (r.value === "recommended") url.searchParams.delete("sort"); else url.searchParams.set("sort",r.value);
+        location.assign(url.href);
     }), document.getElementById("wholesale-section")?.addEventListener("change", () => {
         s = 1, d();
     }), document.getElementById("wholesale-filter")?.addEventListener("submit", e => {
