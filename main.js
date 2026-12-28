@@ -2604,6 +2604,7 @@ function legacyProductUrl(e) {
 }
 
 function catalogProductUrl(e) {
+    if (e.source === "diamond-wholesale") return "/wholesale/items/" + encodeURIComponent(e.id);
     return routePath(`products/${productSlug(e)}`);
 }
 
@@ -3510,7 +3511,8 @@ function savedProductImage(e, t = 0) {
 
 function savedProductCard(e, t = 0) {
     const a = Number(e.price ?? (e.priceCents ? e.priceCents / 100 : 0)), n = catalogProductUrl(e), i = savedProductImage(e, t);
-    return ` <article class="product-card"> <a href="${n}" class="product-image-link" aria-label="View ${htmlSafe(e.name)}"> ${i ? `<img src="${htmlSafe(i)}" alt="${htmlSafe(e.alt || e.name)}" loading="${t < 6 ? "eager" : "lazy"}" decoding="async" fetchpriority="${t < 6 ? "high" : "low"}" width="720" height="720" onerror="this.onerror=null;this.src='${asset(fallbackImage)}';">` : '<div class="product-image-placeholder photo-request"><span>The Don</span><small>Product photography available on request</small></div>'} </a> <div class="product-card-body"> <p class="eyebrow">${htmlSafe(productAudienceLabel(e))}</p> <h3>${htmlSafe(e.name)}</h3> <p class="muted">${a ? "wholesale-catalog" === e.source ? money.format(a) : `Starting at ${money.format(a)}` : htmlSafe(e.priceLabel || "Pricing Available Upon Request")}</p> <div class="card-actions"> <a class="button button-dark" href="${n}">View Details</a> ${!a || e.requiresQuote || e.metadata?.requiresQuote || !1 === e.available ? `<a class="button button-gold" href="${requestHref(e, "custom-quote")}">Request Pricing</a>` : productCheckoutButton(e, a, "Buy Now")} </div> </div> </article> `;
+    const navigation = e.source === "diamond-wholesale" ? 'data-hard-navigation="true"' : "";
+    return ` <article class="product-card"> <a ${navigation} href="${n}" class="product-image-link" aria-label="View ${htmlSafe(e.name)}"> ${i ? `<img src="${htmlSafe(i)}" alt="${htmlSafe(e.alt || e.name)}" loading="${t < 6 ? "eager" : "lazy"}" decoding="async" fetchpriority="${t < 6 ? "high" : "low"}" width="720" height="720" onerror="this.onerror=null;this.src='${asset(fallbackImage)}';">` : '<div class="product-image-placeholder photo-request"><span>The Don</span><small>Product photography available on request</small></div>'} </a> <div class="product-card-body"> <p class="eyebrow">${htmlSafe(productAudienceLabel(e))}</p> <h3>${htmlSafe(e.name)}</h3> <p class="muted">${a ? ["diamond-wholesale","wholesale-catalog"].includes(e.source) ? money.format(a) : `Starting at ${money.format(a)}` : htmlSafe(e.priceLabel || "Pricing Available Upon Request")}</p> <div class="card-actions"> <a class="button button-dark" ${navigation} href="${n}">View Details</a> ${!a || e.requiresQuote || e.metadata?.requiresQuote || !1 === e.available ? `<a class="button button-gold" href="${requestHref(e, "custom-quote")}">Request Pricing</a>` : productCheckoutButton(e, a, "Buy Now")} </div> </div> </article> `;
 }
 
 function tennisBuilderPage(e = {}) {
@@ -3609,7 +3611,7 @@ function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProd
             let u = m.items || [];
             const g = document.getElementById("wholesale-count");
             if (g && (g.textContent = m.total + " pieces · " + ("necklaces" === d?.value ? "Tennis chains & necklaces" : "bracelets" === d?.value ? "Tennis bracelets" : "The tennis collection")), 
-            t && (u = u.filter(e => e.source === t && !/^Custom Jewelry/i.test(e.category || ""))), 
+            t && (u = u.filter(e => (e.source === t || (t === "lgd-jewelry" && e.source === "diamond-wholesale" && e.id.startsWith("TD-LG-"))) && !/^Custom Jewelry/i.test(e.category || ""))), 
             a.length && 1 === s) {
                 const e = new Map(a.map((e, t) => [ e, t ]));
                 u = [ ...u ].sort((t, a) => (e.has(t.id) ? e.get(t.id) : 999) - (e.has(a.id) ? e.get(a.id) : 999));

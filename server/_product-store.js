@@ -210,6 +210,23 @@ function productSearchText(product) {
   }).join(" ").toLowerCase();
 }
 
+const diamondCatalog = require("./data/diamond-wholesale-checkout.json");
+const diamondAudiences = require("./data/diamond-wholesale-audiences.json");
+const diamondCategories = {
+  "Diamond ring": "Rings", "Diamond stud earrings": "Earrings", "Diamond hoop earrings": "Earrings",
+  "Diamond pendant": "Pendants & Charms", "Diamond bracelet": "Bracelets", "Diamond necklace": "Necklaces"
+};
+const diamondListings = Object.entries(diamondCatalog).map(([id, item]) => {
+  const category = diamondCategories[item.title];
+  const audience = diamondAudiences[id];
+  const edits = audience === "unisex" ? ["Men's", "Women's"] : [audience === "men" ? "Men's" : "Women's"];
+  return {
+    id, name: item.name, category, audience, collection: "wholesale", source: "diamond-wholesale",
+    secondaryCategories: edits.map(edit => edit + " " + category),
+    priceCents: item.unitAmount, description: item.spec, imageUrl: "/wholesale/images/" + id + ".webp", available: true
+  };
+});
+
 async function listProducts({ category = "", page = 1, limit = 24, sort = "recommended", source = "", search = "", type = "", audience = "", section = "" } = {}) {
   const safePage = Math.max(1, Number(page) || 1);
   const safeLimit = Math.min(48, Math.max(1, Number(limit) || 24));
@@ -217,6 +234,8 @@ async function listProducts({ category = "", page = 1, limit = 24, sort = "recom
   // Apply presentation exclusions before sorting and pagination, including
   // database-backed records, so page totals and category filters stay correct.
   let curated = (await listVisibleProducts({source})).filter(storefrontVisible);
+  if (!source) curated.push(...diamondListings);
+  if (source === "lgd-jewelry") curated.push(...diamondListings.filter(item => item.id.startsWith("TD-LG-")));
   if (category) curated = curated.filter(item => item.category === normalizeCategory(category) || (item.secondaryCategories || item.metadata?.secondaryCategories || []).includes(normalizeCategory(category)));
   curated = curated.filter(item => matchesCatalogSearch(item, search, audience, type));
   if (section && type==='wholesale') curated=curated.filter(item=>item.metadata?.wholesaleSection===section);
