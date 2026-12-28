@@ -1389,9 +1389,54 @@ function robots(req, res) {
     res.end(body);
 }
 
+const wholesaleItems = require("./data/diamond-wholesale-checkout.json");
+const wholesalePath = "/wholesale/catalog.html";
+const wholesalePrice = new Intl.NumberFormat("en-US", {style:"currency", currency:"USD"});
+
+function wholesaleProductCard(sku, item) {
+    const href = "/wholesale/items/" + sku;
+    const origin = sku.startsWith("TD-ND") ? "Natural Diamond" : "Lab-Grown Diamond";
+    return `<article class="product-card" id="${sku}">
+      <a class="product-image-link" data-hard-navigation="true" href="${href}" aria-label="View ${escapeHtml(item.title)} ${sku}">
+        <img src="/wholesale/images/${sku}.webp" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
+      </a>
+      <div class="product-card-body"><p class="eyebrow">${origin} · ${sku}</p>
+        <h3>${escapeHtml(item.title)}</h3><p class="muted">${escapeHtml(item.spec)}</p>
+        <p>${wholesalePrice.format(item.unitAmount / 100)}</p>
+        <div class="card-actions"><a class="button button-dark" data-hard-navigation="true" href="${href}">View Details</a>
+        <button class="button button-gold" type="button" data-buy-product="${sku}">Check out now</button></div>
+      </div></article>`;
+}
+
+function wholesalePage(res, sku) {
+    const item = sku && Object.hasOwn(wholesaleItems, sku) ? wholesaleItems[sku] : null;
+    if (sku && !item) return notFoundPage(null, res);
+    const title = item ? item.name : "Wholesale & Special Offers";
+    const route = item ? "/wholesale/items/" + sku : wholesalePath;
+    const description = item ? [item.spec, ...item.details].join(" · ") : "Shop natural and lab-grown wholesale diamond jewelry.";
+    const image = item ? SITE_URL + "/wholesale/images/" + sku + ".webp" : DEFAULT_IMAGE;
+    let main;
+    if (item) {
+        main = `<main data-wholesale-page><nav class="product-breadcrumbs" aria-label="Breadcrumb"><a data-hard-navigation="true" href="${wholesalePath}#${sku}">Wholesale &amp; Special Offers</a></nav>
+          <section class="product-detail-hero catalog-jewelry-detail supplier-product-hero">
+          <div class="product-media-stack"><img src="${image}" alt="${escapeHtml(item.name)}" fetchpriority="high"></div>
+          <div class="product-detail-copy"><p class="eyebrow">${sku.startsWith("TD-ND") ? "Natural Diamond" : "Lab-Grown Diamond"} · ${sku}</p>
+          <h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.spec)}</p>${item.details.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
+          <p class="product-price">${wholesalePrice.format(item.unitAmount / 100)}</p><button class="button button-gold" type="button" data-buy-product="${sku}">Check out now</button></div></section></main>`;
+    } else {
+        const groups = [["natural","TD-ND","Natural Diamond Wholesale Jewelry"],["lab-grown","TD-LG","Lab-Grown Diamond Wholesale Jewelry"]];
+        const sections = groups.map(([id,prefix,heading]) => `<section class="section" id="${id}"><div class="section-heading"><h2>${heading}</h2></div><div class="product-grid">${Object.entries(wholesaleItems).filter(([key]) => key.startsWith(prefix)).map(([key, row]) => wholesaleProductCard(key,row)).join("")}</div></section>`);
+        main = `<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1><nav class="hero-actions" aria-label="Wholesale collections"><a class="button button-dark" href="#natural">Natural Diamond Jewelry</a><a class="button button-light" href="#lab-grown">Lab-Grown Diamond Jewelry</a></nav></section>${sections.join("")}</main>`;
+    }
+    const page = injectHead(fs.readFileSync(INDEX_HTML, "utf8"), {title:title + " | The Don Jewelers", description, url:SITE_URL + route, image, jsonLd:[websiteJsonLd()]}).replace('<div id="app"></div>', () => '<div id="app">' + renderShell(main,route) + '</div>');
+    res.setHeader("Content-Type","text/html; charset=utf-8");
+    res.end(page);
+}
+
 module.exports = async function handler(req, res) {
     const url = new URL(req.url, "http://localhost");
     const action = url.searchParams.get("action") || "";
+    if (action === "wholesale") return wholesalePage(res, url.searchParams.get("sku"));
     if (action === "product") return productPage(req, res, url.searchParams.get("slug") || "");
     if (action === "diamond") return diamondPage(req, res, url.searchParams.get("cert") || "");
     if (action === "article") return articlePage(req, res, url.searchParams.get("slug") || "");

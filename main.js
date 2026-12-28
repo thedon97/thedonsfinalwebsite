@@ -5691,8 +5691,15 @@ function policyPage(e) {
     document.getElementById("print-terms")?.addEventListener("click", () => window.print());
 }
 
+const wholesaleDocument = document.querySelector("main[data-wholesale-page]")?.outerHTML;
+const wholesaleDocumentPath = location.pathname;
+
 function router() {
     const e = location.hash && location.hash.startsWith("#/") ? location.hash.slice(2) : "", t = `${location.pathname.replace(/^\/+/, "")}${location.search || ""}`, a = e || t || "", [n, i = ""] = a.split("?"), o = n.split("/"), r = new URLSearchParams(i);
+    if (!e && /^wholesale\/(catalog\.html|items\/TD-(?:ND|LG)-\d{3})$/.test(n)) {
+        if (location.pathname !== wholesaleDocumentPath || !wholesaleDocument) return location.reload();
+        return shell(wholesaleDocument);
+    }
     if (/tennis/i.test(n) && /builder|chain|bracelet|necklace/i.test(n) || r.get("type") === "tennis") return location.replace("/wholesale/catalog.html");
     return  "" === n || "/" === n || "index.html" === n ? home() : "search" === n ? searchPage(r) : "blog" === n ? blogIndex() : "blog" === o[0] ? blogArticlePage(o[1]) : "ring-size-guide" === n ? ringSizeGuidePage() : "diamond-shape-guide" === n ? diamondShapeGuidePage() : "lab-diamonds-vs-natural-diamonds" === n ? labNaturalComparisonPage() : "diamond-education" === n ? educationResourcePage("diamond-education", "diamond-education") : "education" === o[0] ? educationResourcePage(o[1]) : "faq" === o[0] ? faqDetailPage(o[1]) : servicePages.some(([e]) => e === n) ? servicePage(n) : "build-engagement-ring" === n || "start-custom-ring-design" === n ? customRingDesignPage() : "select-diamond" === n ? diamondInventoryPage(r) : "products" === n && r.get("q") ? searchPage(r) : "products" === n ? databaseCategoryPage("all", "All Luxury Jewelry") : "products" === o[0] && o[1] || "engagement-rings" === o[0] && o[1] ? productDetailFromCleanSlug(o[1]) : "diamonds" === o[0] && "lab-grown" === o[1] && o[2] ? productDetailFromCleanSlug(o[2]) : "diamonds" === o[0] && o[1] ? diamondInventoryPage(new URLSearchParams({
         search: decodeURIComponent(o[1])
@@ -5700,6 +5707,10 @@ function router() {
 }
 
 function scrollRouteToTop() {
+    if (document.querySelector("main[data-wholesale-page]") && location.hash && !location.hash.startsWith("#/")) {
+        requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+        return;
+    }
     requestAnimationFrame(() => window.scrollTo({
         top: 0,
         left: 0,

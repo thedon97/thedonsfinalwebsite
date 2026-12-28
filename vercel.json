@@ -427,6 +427,14 @@
   ],
   "rewrites": [
     {
+      "source": "/wholesale/catalog.html",
+      "destination": "/api/index?route=seo&action=wholesale"
+    },
+    {
+      "source": "/wholesale/items/:sku",
+      "destination": "/api/index?route=seo&action=wholesale&sku=:sku"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/index?route=seo&action=sitemap"
     },
