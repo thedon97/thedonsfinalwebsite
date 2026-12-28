@@ -1,0 +1,21 @@
+#site-sidebar .sidebar-links {display:flex;flex-direction:column;gap:0;padding-top:1rem}
+#site-sidebar .sidebar-links :is(a,details,summary) {background:transparent;border:0;border-radius:0;box-shadow:none;color:inherit}
+#site-sidebar .sidebar-links > :is(a,details) {border-bottom:1px solid rgba(185,158,107,.24)}
+#site-sidebar .sidebar-links :is(a,summary) {display:block;padding:.85rem .2rem;text-decoration:none;text-transform:none;letter-spacing:.025em;font-weight:500;line-height:1.4}
+#site-sidebar .sidebar-links details a {padding:.55rem 1rem;font-size:.9em}
+#site-sidebar .sidebar-links summary {list-style:none;cursor:pointer}
+#site-sidebar .sidebar-links summary::-webkit-details-marker,.collection-filters summary::-webkit-details-marker {display:none}
+#site-sidebar .sidebar-links summary::after,.collection-filters summary::after {content:"+";float:right;margin-left:1.2em;color:#a68a54}
+#site-sidebar .sidebar-links details[open] summary::after,.collection-filters[open] summary::after {content:"−"}
+#site-sidebar .sidebar-links :is(a,summary):hover {color:#cfb47d}
+.collection-tools {display:flex;justify-content:flex-end;width:min(100%,80rem);margin:.8rem auto;padding:0 clamp(1rem,4vw,3rem);box-sizing:border-box;color:#28241c;text-align:left}
+.collection-filters {width:min(100%,22rem)}
+.collection-filters summary {list-style:none;cursor:pointer;margin-left:auto;width:fit-content;padding:.7rem .25rem;border-bottom:1px solid #aa9066;font:inherit;letter-spacing:.035em;color:inherit}
+.page-hero .collection-tools {color:inherit}
+.collection-options {margin-top:.6rem;padding:1rem 1.3rem;background:#faf8f3;color:#29251f;border-top:2px solid #aa9066}
+.collection-options fieldset {border:0;margin:0 0 .9rem;padding:0}
+.collection-options legend {font:600 .75rem/1.6 sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#716048}
+.collection-options .collection-choice {display:block;padding:.45rem 0;color:inherit;text-decoration:none}
+.collection-choice[aria-current]::after {content:"✓";float:right;color:#78633c}
+.collection-choice:hover,.collection-choice:focus-visible {text-decoration:underline}
+.collection-options .product-filter-panel {display:grid;grid-template-columns:1fr;margin:0;padding:0}

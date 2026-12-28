@@ -1437,7 +1437,7 @@ function wholesalePage(res, sku, params) {
             const cards = rows.filter(row => row.id.startsWith(prefix)).map(row => wholesaleProductCard(row.id,row)).join("");
             return cards ? '<section class="section" id="'+id+'">'+(heading ? '<div class="section-heading"><h2>'+heading+'</h2></div>' : '')+'<div class="product-grid">'+cards+'</div></section>' : '';
         });
-        main = '<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1>'+jewelryFilters.controls(wholesalePath,params,true)+'</section>'+sections.join("")+'</main>';
+        main = '<main data-wholesale-page><section class="page-hero compact"><img class="page-hero-logo" src="/don-logo-catalog.webp" alt="The Don Jewelers"><p class="eyebrow">Fine Jewelry</p><h1>Wholesale &amp; Special Offers</h1>'+jewelryFilters.controls(wholesalePath,params)+'</section>'+sections.join("")+'</main>';
     }
     const url = SITE_URL + route;
     const crumbs = [["Home", "/"], ["Wholesale & Special Offers", wholesalePath]];

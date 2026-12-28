@@ -2766,14 +2766,14 @@ function hideSplashScreen() {
     }, t);
 }
 
-function browsingControls(sidebar = false) {
+function browsingControls(extra = "") {
     const path = location.pathname;
     const collection = /^\/(products\/?$|category\/[a-z0-9-]+\/?$|wholesale\/catalog\.html$)/.test(path);
-    return jewelryFilters.controls(collection ? path : "/products", collection ? new URLSearchParams(location.search) : new URLSearchParams(), sidebar);
+    return jewelryFilters.controls(collection ? path : "/products", collection ? new URLSearchParams(location.search) : new URLSearchParams(), extra);
 }
 function navLinks() {
     const e = (e, t) => "<details><summary>" + ("men" === e ? "Men’s Jewelry" : "Women’s Jewelry") + '</summary><a href="/products?audience=' + e + '">All ' + ("men" === e ? "men’s" : "women’s") + " jewelry</a>" + t.map(([t, a]) => '<a href="/products?type=' + t + "&audience=" + e + '">' + a + "</a>").join("") + "</details>";
-    return browsingControls(true) + '<a class="nav-highlight" href="/select-diamond">Live Diamonds</a><a href="/category/engagement-rings">Engagement Rings</a><a href="/products?type=mens-bands">Men’s Wedding Bands</a>' + e("women", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "womens-bands", "Wedding Bands" ], [ "anklets", "Anklets" ] ]) + e("men", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "watches", "Watches" ] ]) + '<a href="/products?type=custom">Custom Designs</a><a href="/products">All Fine Jewelry</a><a data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><span class="sidebar-section-label">Your Private Jeweler</span><a href="/start-custom-ring-design">Design an Engagement Ring</a><a href="/request/appointment">Book an Appointment</a><a href="/jewelry-financing">Financing</a><a href="/cart">Shopping Bag</a>';
+    return '<a class="nav-highlight" href="/select-diamond">Live Diamonds</a><a href="/category/engagement-rings">Engagement Rings</a><a href="/products?type=mens-bands">Men’s Wedding Bands</a>' + e("women", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "womens-bands", "Wedding Bands" ], [ "anklets", "Anklets" ] ]) + e("men", [ [ "bracelets", "Bracelets" ], [ "pendants", "Pendants" ], [ "rings", "Rings" ], [ "earrings", "Earrings" ], [ "necklaces", "Chains & Necklaces" ], [ "watches", "Watches" ] ]) + '<a href="/products?origin=lab-grown">All Lab-Grown Jewelry</a><a href="/products?origin=natural">All Natural Jewelry</a><a href="/products?type=custom">Custom Designs</a><a href="/products">All Fine Jewelry</a><a data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><span class="sidebar-section-label">Your Private Jeweler</span><a href="/start-custom-ring-design">Design an Engagement Ring</a><a href="/request/appointment">Book an Appointment</a><a href="/jewelry-financing">Financing</a><a href="/cart">Shopping Bag</a>';
 }
 
 function commerceItems(e = []) {
@@ -3406,12 +3406,12 @@ function productGrid(e, t, a = "", n = "", i = "", o = "", r = {}) {
         path: r.path || currentRoutePath(),
         image: r.image || e[0]?.image || defaultSeoImage,
         breadcrumbs: r.breadcrumbs || [ [ "Jewelry", r.path || currentRoutePath() ] ]
-    }), shell(` <main> ${pageHero("The Collection", t, a, n)} ${browsingControls()} ${productFilterPanel()} <section class="product-grid" ${o ? `id="${o}"` : ""}>${e.map(productCard).join("")}</section> ${trustBlockSection()} ${i} </main> `), 
+    }), shell(` <main> ${pageHero("The Collection", t, a, n)} ${browsingControls(productFilterPanel())} <section class="product-grid" ${o ? `id="${o}"` : ""}>${e.map(productCard).join("")}</section> ${trustBlockSection()} ${i} </main> `), 
     wireProductFilterPanel();
 }
 
 function productFilterPanel() {
-    return ' <section class="product-filter-panel" aria-label="Product filters"> <label>Search <input id="product-filter-search" type="search" placeholder="Oval ring, Cuban chain, pendant"> </label> <label>Max price <select id="product-filter-price"> <option value="">Any price</option> <option value="1000">Under $1,000</option> <option value="2500">Under $2,500</option> <option value="5000">Under $5,000</option> <option value="10000">Under $10,000</option> </select> </label> <label>Metal / color <select id="product-filter-metal"> <option value="">Any metal</option> <option>Yellow Gold</option> <option>White Gold</option> <option>Rose Gold</option> <option>Platinum</option> <option>Silver</option> </select> </label> <label>Diamond type <select id="product-filter-diamond"> <option value="">Any diamond</option> <option>Lab</option> <option>Natural</option> <option>VVS</option> <option>VS</option> </select> </label> <button class="button button-light" type="button" id="product-filter-reset">Reset</button> </section> ';
+    return ' <section class="product-filter-panel" aria-label="Product filters"> <label>Search <input id="product-filter-search" type="search" placeholder="Oval ring, Cuban chain, pendant"> </label> <label>Max price <select id="product-filter-price"> <option value="">Any price</option> <option value="1000">Under $1,000</option> <option value="2500">Under $2,500</option> <option value="5000">Under $5,000</option> <option value="10000">Under $10,000</option> </select> </label> <label>Metal / color <select id="product-filter-metal"> <option value="">Any metal</option> <option>Yellow Gold</option> <option>White Gold</option> <option>Rose Gold</option> <option>Platinum</option> <option>Silver</option> </select> </label> <button class="button button-light" type="button" id="product-filter-reset">Reset</button> </section> ';
 }
 
 function searchText(e) {
@@ -3585,7 +3585,7 @@ function databaseCategoryPage(e, t) {
         path: o,
         image: defaultSeoImage,
         breadcrumbs: [ [ "Jewelry", o ] ]
-    }), shell(` <main> ${pageHero("The Collection", htmlSafe(t || "Fine Jewelry"), "", "tennis" === a ? '<div class="hero-actions"><a class="button button-gold" data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><a class="button button-light" data-hard-navigation="true" href="/wholesale/catalog.html">Explore the Tennis Catalog</a></div>' : "")} ${browsingControls()} ${fineJewelryNavigation()} <section class="catalog-toolbar"> <label>Sort products <select id="category-sort"> <option value="recommended">Featured</option><option value="price-asc">Price: Low to High</option> <option value="price-desc">Price: High to Low</option> </select> </label> </section> <section class="product-grid" id="database-product-grid"> ${Array.from({
+    }), shell(` <main> ${pageHero("The Collection", htmlSafe(t || "Fine Jewelry"), "", "tennis" === a ? '<div class="hero-actions"><a class="button button-gold" data-hard-navigation="true" href="/wholesale/catalog.html">Wholesale &amp; Special Offers</a><a class="button button-light" data-hard-navigation="true" href="/wholesale/catalog.html">Explore the Tennis Catalog</a></div>' : "")} ${browsingControls()} ${fineJewelryNavigation()} <section class="product-grid" id="database-product-grid"> ${Array.from({
         length: 8
     }, () => '<div class="product-card product-skeleton" aria-hidden="true"></div>').join("")} </section> <div class="inventory-pagination" id="database-product-pagination"></div> </main> `), 
     wireDatabaseCategory({
@@ -3597,9 +3597,9 @@ function databaseCategoryPage(e, t) {
 }
 
 function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProducts: n = []}) {
-    const i = document.getElementById("database-product-grid"), o = document.getElementById("database-product-pagination"), r = document.getElementById("category-sort");
+    const i = document.getElementById("database-product-grid"), o = document.getElementById("database-product-pagination");
     const browseParams = new URLSearchParams(location.search);
-    r.value = ["price-asc","price-desc"].includes(browseParams.get("sort")) ? browseParams.get("sort") : "recommended";
+    const sort = ["price-asc","price-desc"].includes(browseParams.get("sort")) ? browseParams.get("sort") : "recommended";
     let s = 1;
     const d = async () => {
         try {
@@ -3607,7 +3607,7 @@ function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProd
                 page: String(s),
                 catalogVersion: "tennis-builder-20261027-r9",
                 limit: "24",
-                sort: r.value,
+                sort,
                 type: new URLSearchParams(location.search).get("type") || "",
                 audience: new URLSearchParams(location.search).get("audience") || ""
             });
@@ -3633,17 +3633,13 @@ function wireDatabaseCategory({category: e, source: t, featured: a, fallbackProd
             o.innerHTML = "";
         }
     };
-    r.addEventListener("change", () => {
-        const url = new URL(location.href);
-        if (r.value === "recommended") url.searchParams.delete("sort"); else url.searchParams.set("sort",r.value);
-        location.assign(url.href);
-    }), document.getElementById("wholesale-section")?.addEventListener("change", () => {
+    document.getElementById("wholesale-section")?.addEventListener("change", () => {
         s = 1, d();
     }), document.getElementById("wholesale-filter")?.addEventListener("submit", e => {
         e.preventDefault(), s = 1, d();
     }), document.getElementById("wholesale-reset")?.addEventListener("click", () => {
         document.getElementById("wholesale-search").value = "", document.getElementById("wholesale-section").value = "", 
-        r.value = "recommended", s = 1, d();
+        s = 1, d();
     }), o.addEventListener("click", e => {
         const t = e.target.closest("[data-db-page]");
         t && !t.disabled && (s = Number(t.dataset.dbPage) || 1, d(), i.scrollIntoView({

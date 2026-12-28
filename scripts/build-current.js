@@ -28,6 +28,7 @@ const approvedCopy=require('./approved-home-copy.json'); const expectedBody=appr
 if(!body(originalHtml)||expectedBody!==body(authoredHtml))throw Error('Homepage body differs from approved production; visual review required');
 fs.writeFileSync(path.join(output,'index.html'),stampVersions(authoredHtml));
 const film=path.join(root,'public/don-film.js');if(fs.existsSync(film))fs.copyFileSync(film,path.join(output,'don-film.js'));
+fs.copyFileSync(path.join(root,'public/collection-navigation.css'),path.join(output,'collection-navigation.css'));
 const admin=path.join(root,'public/admin-leads.html');if(fs.existsSync(admin))fs.copyFileSync(admin,path.join(output,'admin-leads.html'));
 fs.cpSync(path.join(root,'public/images/search'),path.join(output,'images/search'),{recursive:true});
 fs.cpSync(path.join(root,'public/images/home'),path.join(output,'images/home'),{recursive:true});

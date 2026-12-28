@@ -17,18 +17,18 @@ const jewelryFilters = (() => {
     }
     return rows;
   }
-  function controls(path, params, sidebar = false) {
+  function controls(path, params, extra = "") {
     function link(key, value, label) {
       const next = new URLSearchParams();
       for (const field of ["type","audience","origin","sort","q","search"]) if (params.get(field)) next.set(field,params.get(field));
       if (value) next.set(key,value); else next.delete(key);
       const active = (params.get(key) || "") === value;
       const query = next.toString().replace(/&/g,"&amp;");
-      return '<a data-hard-navigation="true" class="button '+(active ? "button-dark" : "button-light")+'" '+(active ? 'aria-current="true" ' : '')+'href="'+path+(query ? "?"+query : "")+'">'+label+'</a>';
+      return '<a data-hard-navigation="true" class="collection-choice" '+(active ? 'aria-current="true" ' : '')+'href="'+path+(query ? "?"+query : "")+'">'+label+'</a>';
     }
     const origins = link("origin","natural","Natural") + link("origin","lab-grown","Lab-Grown") + link("origin","","All jewelry");
     const sorts = link("sort","price-asc","Price: Low to High") + link("sort","price-desc","Price: High to Low") + link("sort","","Featured");
-    return '<div class="hero-actions" role="group" aria-label="Filter by diamond origin">'+origins+'</div>'+(sidebar ? '<div class="hero-actions" role="group" aria-label="Sort by price">'+sorts+'</div>' : '');
+    return '<div class="collection-tools"><details class="collection-filters"><summary>Filters &amp; sort</summary><div class="collection-options"><fieldset><legend>Diamond origin</legend>'+origins+'</fieldset><fieldset><legend>Sort by</legend>'+sorts+'</fieldset>'+extra+'</div></details></div>';
   }
   return {origin, select, controls};
 })();
