@@ -375,6 +375,7 @@
     }
   ],
   "crons": [
+    { "path": "/api/cron/owner-notifications", "schedule": "0 14 * * *" },
     {
       "path": "/api/cron/jewelry-sync",
       "schedule": "0 5 * * 0"
