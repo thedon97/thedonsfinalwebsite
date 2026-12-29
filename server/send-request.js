@@ -21,14 +21,14 @@ async function sendAndLog(lead, payload, kind) {
   const result = kind === "business"
     ? await sendBusinessEmail(payload)
     : await sendCustomerConfirmation(payload);
-  await logEmailAttempt(lead.id, {
+  if (lead.id) await logEmailAttempt(lead.id, {
     kind,
     recipient,
     subject,
     status: result.ok ? (result.skipped ? "skipped" : "sent") : "failed",
     providerId: result.id || "",
     error: result.ok ? "" : result.message,
-  });
+  }).catch(() => console.warn("Email audit write unavailable"));
   return result;
 }
 
@@ -70,7 +70,7 @@ async function processLeadEmails(lead, payload) {
     customerEmailStatus: customerOk ? (customerResult?.skipped ? "skipped" : "sent") : "failed",
     status,
     lastError,
-  });
+  }).catch(() => { console.warn("Email status write unavailable"); return lead; });
   return { lead: updated, businessResult, customerResult };
 }
 
@@ -78,33 +78,17 @@ async function processLeadEmails(lead, payload) {
 async function processCheckoutContactEmail(lead,payload){
   let result;
   try{result=await sendAndLog(lead,payload,'business');}
-  catch{result={ok:false,message:'Internal checkout email failed.'};await logEmailAttempt(lead.id,{kind:'business',recipient:businessEmail(),subject:requestSubject(payload),status:'failed',error:result.message}).catch(()=>{});}
-  await updateLeadEmailStatus(lead.id,{businessEmailStatus:result.ok?'sent':'failed',customerEmailStatus:lead.customerEmailStatus||'pending',status:result.ok?'pending':'email_failed',lastError:result.ok?'':result.message});
+  catch{result={ok:false,message:'Internal checkout email failed.'};if (lead.id) await logEmailAttempt(lead.id,{kind:'business',recipient:businessEmail(),subject:requestSubject(payload),status:'failed',error:result.message}).catch(()=>{});}
+  if (lead.id) await updateLeadEmailStatus(lead.id,{businessEmailStatus:result.ok?'sent':'failed',customerEmailStatus:lead.customerEmailStatus||'pending',status:result.ok?'pending':'email_failed',lastError:result.ok?'':result.message}).catch(() => console.warn('Checkout email status write unavailable'));
   return result;
 }
 
-async function processFallbackEmails(payload) {
-  const businessResult = await sendBusinessEmail(payload);
-  const customerResult = await sendCustomerConfirmation(payload);
+async function processFallbackEmails(payload, checkout = false) {
+  const businessResult = await sendBusinessEmail(payload).catch(() => ({ok:false}));
+  const customerResult = businessResult.ok || checkout
+    ? await sendCustomerConfirmation(payload).catch(() => ({ok:false}))
+    : {ok:false, skipped:true};
   return { businessResult, customerResult };
-}
-
-function sendFallbackResult(res, result, databaseAvailable) {
-  const ok = Boolean(result.businessResult?.ok && result.customerResult?.ok);
-  sendJson(res, ok ? 200 : 202, {
-    ok,
-    message: ok
-      ? "Request email notifications sent."
-      : "Request email attempted, but one or more emails failed.",
-    emailConfigured: resendConfigured(),
-    databaseConfigured: databaseAvailable,
-    businessEmailStatus: result.businessResult?.ok ? "sent" : "failed",
-    customerEmailStatus: result.customerResult?.ok ? (result.customerResult?.skipped ? "skipped" : "sent") : "failed",
-    lastError: [
-      result.businessResult?.ok ? "" : result.businessResult?.message,
-      result.customerResult?.ok ? "" : result.customerResult?.message,
-    ].filter(Boolean).join(" | "),
-  });
 }
 
 module.exports = async function handler(req, res) {
@@ -116,9 +100,22 @@ module.exports = async function handler(req, res) {
   try {
     const payload = await readJson(req);
     payload.attribution = sanitizeAttribution(payload.attribution);
-    if(!leadDatabaseConfigured()){sendJson(res,503,{ok:false,saved:false,message:'Your request could not be saved. Please try again shortly.'});return;}
+    delete payload.notificationKey;
     let lead;
-    try{lead=await createLead(payload);}catch{sendJson(res,503,{ok:false,saved:false,message:'Your request could not be saved. Please try again shortly.'});return;}
+    if (leadDatabaseConfigured()) {
+      try { lead = await createLead(payload); }
+      catch { console.warn("Lead write unavailable; attempting owner delivery"); }
+    }
+    if (!lead) {
+      const result = resendConfigured() ? await processFallbackEmails(payload) : null;
+      const accepted = Boolean(result?.businessResult?.ok);
+      if (!accepted) console.error("Lead could not be saved or emailed");
+      sendJson(res, accepted ? 200 : 503, {
+        ok: accepted, saved:false, emailed:accepted,
+        message: accepted ? "Request received." : "We couldn't receive your request. Please try again or call (484) 761-2008."
+      });
+      return;
+    }
     const result = await processLeadEmails(lead, payload);
     const ok = result.businessResult?.ok && result.customerResult?.ok;
     sendJson(res, ok ? 200 : 202, {
@@ -128,7 +125,7 @@ module.exports = async function handler(req, res) {
       leadId: result.lead.publicId,
       message: ok
         ? "Request saved and email notifications sent."
-        : "Request saved, but one or more emails failed. Retry from admin Lead Recovery.",
+        : "Your request was received.",
       emailConfigured: resendConfigured(),
       databaseConfigured: true,
       businessEmailStatus: result.lead.businessEmailStatus,
