@@ -404,7 +404,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com https://ionos.ai-voicereceptionist.com https://sdk.twilio.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://*.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://ionos.ai-voicereceptionist.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://misc.aireceptionist.voiceable.tech https://engine.aireceptionist.voiceable.tech wss://engine.aireceptionist.voiceable.tech https://*.twilio.com wss://*.twilio.com; frame-src https://ionos.ai-voicereceptionist.com https://dna3.dnalinks.in https://www.instagram.com https://js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.stripe.network; media-src 'self' https://dna3.dnalinks.in https://sdk.twilio.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://www.googletagmanager.com https://ionos.ai-voicereceptionist.com https://sdk.twilio.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://*.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://ionos.ai-voicereceptionist.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://misc.aireceptionist.voiceable.tech https://engine.aireceptionist.voiceable.tech wss://engine.aireceptionist.voiceable.tech https://*.twilio.com wss://*.twilio.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://ad.doubleclick.net https://google.com; frame-src https://ionos.ai-voicereceptionist.com https://dna3.dnalinks.in https://www.instagram.com https://js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.stripe.network https://www.googletagmanager.com https://td.doubleclick.net; media-src 'self' https://dna3.dnalinks.in https://sdk.twilio.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.stripe.com"
         },
         {
           "key": "X-Frame-Options",
@@ -473,10 +473,6 @@
     {
       "source": "/diamond-shape-guide",
       "destination": "/api/index?route=seo&action=page&path=diamond-shape-guide"
-    },
-    {
-      "source": "/category/custom-jewelry",
-      "destination": "/index.html"
     },
     {
       "source": "/category/:slug",

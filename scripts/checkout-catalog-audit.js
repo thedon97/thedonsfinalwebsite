@@ -22,10 +22,17 @@ async function main(){
  }
  body={...contact(),productId:products.find(p=>p.priceCents).id,selections:{Metal:'invalid-metal'}};const res={};await handler({method:'POST',headers:{}},res);assert.equal(res.statusCode,400);
  const tennis=require('../server/_tennis-builder');const tennisBase={...tennis.defaults,piece:'chain',length:18,pointer:25,style:'Lightweight',metalColor:'Yellow Gold'};
- body={...contact(),kind:'tennis-builder',configuration:{...tennisBase,priceCents:1,unitAmount:1}};sessionInput=null;{const r={};await handler({method:'POST',headers:{}},r);assert.equal(r.statusCode,200);assert.equal(sessionInput.line_items[0].price_data.unit_amount,tennis.calculate(tennisBase).priceCents);assert.equal(sessionInput.metadata.product_source,'tennis-builder');}
- for(const quoteOnly of [{karat:18},{style:'Bezel'},{diamondType:'colored'},{length:22}]){body={kind:'tennis-builder',configuration:{...tennisBase,...quoteOnly}};sessionInput=null;const r={};await handler({method:'POST',headers:{}},r);assert.equal(r.statusCode,400);assert.equal(sessionInput,null);}
- assert.equal(savedLeads,purchasable+2,'every purchasable catalog and tennis checkout must persist a lead');
- const result={persistedSyntheticLeads:savedLeads,mode:'isolated Stripe and email mocks; no external side effects',purchasable,quoteOnly:quotes,failures,invalidOptionRejected:true,tennisBuilderCheckoutRepriced:true,tennisBuilderQuoteOnlyRejected:true};
+ // The retired UI redirects to wholesale. Legacy checkout payloads must never charge.
+ for (const option of [{priceCents:1,unitAmount:1},{karat:18},{style:'Bezel'},{diamondType:'colored'},{length:22}]) {
+   body={...contact(),kind:'tennis-builder',configuration:{...tennisBase,...option}};
+   sessionInput=null;
+   const r={};
+   await handler({method:'POST',headers:{}},r);
+   assert.equal(r.statusCode,410);
+   assert.equal(sessionInput,null);
+ }
+ assert.equal(savedLeads,purchasable+1,'each payable checkout and initial contact must persist a lead');
+ const result={persistedSyntheticLeads:savedLeads,mode:'isolated Stripe and email mocks; no external side effects',purchasable,quoteOnly:quotes,failures,invalidOptionRejected:true,retiredTennisCheckoutRejected:true};
  fs.mkdirSync('audit',{recursive:true});fs.writeFileSync('audit/checkout-functions.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));if(failures.length)process.exitCode=1;
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
