@@ -34,11 +34,11 @@ function eventPayload(event, session) {
     type: `Stripe ${statusByType[event.type] || event.type}`,
     source: "Stripe webhook",
     customer: {
-      fullName,
+      fullName: fullName || metadata.customer_name || "",
       firstName: customFields.first_name || "",
       lastName: customFields.last_name || "",
       email: session.customer_details?.email || session.customer_email || "",
-      phone: session.customer_details?.phone || "",
+      phone: session.customer_details?.phone || metadata.customer_phone || "",
       addressLine1: address.line1 || "",
       addressLine2: address.line2 || "",
       city: address.city || "",
@@ -105,6 +105,19 @@ module.exports = async function handler(req, res) {
     }
     const session = event.data?.object || {};
     const payload = eventPayload(event, session);
+    payload.ownerSubmittedAt = event.created ? event.created * 1000 : undefined;
+    // Expiration and failed asynchronous payments are owner-only events.
+    if (session.payment_status !== "paid" &&
+        ["checkout.session.expired", "checkout.session.async_payment_failed"].includes(event.type)) {
+      payload.notificationKey = event.type + "-" + session.id;
+
+      const notice = await require("./_email-service").sendBusinessEmail(payload).catch(() => null);
+      if (!notice?.ok) {
+        console.error("Stripe owner notification requires retry", {event:event.type});
+        sendJson(res,503,{ok:false,message:"Notification retry required."});
+        return;
+      }
+    }
     // Only a verified Stripe event can enter this path. Offline sessions have no lead row.
     if (/^offline-[a-f0-9]{64}$/.test(session.metadata?.lead_id || "")) {
       if (session.payment_status === "paid") {

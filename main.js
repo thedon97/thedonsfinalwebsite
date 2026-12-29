@@ -4344,11 +4344,16 @@ function wireRequestForm(e, t) {
         let s;
         n && (n.disabled = !0, n.textContent = "Submitting..."), r && (r.hidden = !0);
         try {
-            s = await requestPayloadFromForm(a, e.submitter), await sendWebsiteRequest(s), savePendingRequest(s), 
-            o && (o.hidden = !1, o.textContent = `${t} A notification was sent to The Don Jewelers & Jewelry.`), 
+            s = await requestPayloadFromForm(a, e.submitter);
+            const receipt = await sendWebsiteRequest(s);
+            savePendingRequest(s);
+            if (o) {
+                o.hidden = false;
+                o.textContent = receipt.emailed === false ? "Your request was received." : t + " A notification was sent to The Don Jewelers & Jewelry.";
+            }
             a.reset();
         } catch (e) {
-            savePendingRequest(s || {
+            const kept = savePendingRequest(s || {
                 source: location.href,
                 customer: {
                     fullName: selectedFormValue(a, "fullName") || selectedFormValue(a, "name"),
@@ -4362,7 +4367,8 @@ function wireRequestForm(e, t) {
                     notes: selectedFormValue(a, "description") || selectedFormValue(a, "notes")
                 },
                 files: []
-            }), r && (r.hidden = !1, r.textContent = `${e.message || "Email notification could not be sent."} Your request was saved in this browser for follow-up review.`);
+            });
+            if (r) { r.hidden = false; r.textContent = "We could not confirm receipt. Please try again or call (484) 761-2008." + (kept ? " A copy was saved in this browser." : ""); }
         } finally {
             n && (n.disabled = !1, n.textContent = i);
         }
@@ -4467,6 +4473,7 @@ async function requestPayloadFromForm(e, t = null) {
 }
 
 function savePendingRequest(e) {
+    try {
     const t = JSON.parse(localStorage.getItem("donPendingCustomRequests") || "[]");
     t.unshift({
         ...e,
@@ -4477,6 +4484,8 @@ function savePendingRequest(e) {
         })),
         savedAt: (new Date).toISOString()
     }), localStorage.setItem("donPendingCustomRequests", JSON.stringify(t.slice(0, 50)));
+    return true;
+    } catch { return false; }
 }
 
 async function sendWebsiteRequest(e) {
@@ -4487,7 +4496,7 @@ async function sendWebsiteRequest(e) {
         },
         body: JSON.stringify(e)
     }), a = await t.json().catch(() => ({}));
-    if (!t.ok || !1 === a.ok) throw new Error(a.message || "Email notification could not be sent.");
+    if (!t.ok || a.ok !== true || !(a.emailed === true || (a.saved === true && a.leadId))) throw new Error(a.message || "Email notification could not be sent.");
     const type=String(e?.type||e?.jewelry?.requestType||'').toLowerCase();
     const leadType=/appointment|consult/.test(type)?'appointment':/custom|quote|engagement|ring builder/.test(type)?'custom_quote':'product_inquiry';
     // A successful request response must explicitly confirm durable lead creation.

@@ -21,7 +21,7 @@
     "test:attribution": "node scripts/traffic-attribution-audit.js && node scripts/google-reporting-audit.js && node scripts/purchase-tracking-audit.js",
     "test:tennis": "node scripts/tennis-builder-audit.js && node scripts/checkout-catalog-audit.js",
     "test:assets": "node scripts/build-current.js --verify-only",
-    "test:checkout": "node scripts/checkout-contact-audit.js && node scripts/checkout-server-audit.js && node tests/client-checkout-privacy.cjs"
+    "test:checkout": "node scripts/checkout-contact-audit.js && node scripts/checkout-server-audit.js && node tests/client-checkout-privacy.cjs && node tests/database-down.cjs && node tests/owner-notifications.cjs"
   },
   "dependencies": {
     "@vercel/functions": "3.6.1",

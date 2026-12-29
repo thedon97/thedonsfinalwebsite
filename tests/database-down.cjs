@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 process.env.DATABASE_URL = 'postgres://invalid.invalid/test';
 process.env.STRIPE_SECRET_KEY = 'sk_test_synthetic';
 process.env.STRIPE_WEBHOOK_SECRET = 'synthetic';
+let confirmations = 0;
 let accepted = true, calls = [], messages = [], event;
 function stub(id, exports) {
   const filename = require.resolve(id);
@@ -21,7 +22,7 @@ stub('stripe',class {
 stub('../server/_email-service',{
   businessEmail:()=> 'owner@example.test', requestSubject:()=> 'test', resendConfigured:()=>true,
   sendBusinessEmail:async p=>{messages.push(p);return {ok:accepted};},
-  sendCustomerConfirmation:async()=>({ok:true})
+  sendCustomerConfirmation:async()=>{confirmations++;return {ok:true}}
 });
 const checkout=require('../server/create-checkout-session');
 const form=require('../server/send-request');
@@ -57,6 +58,12 @@ async function request(handler,body,signature){
   const count=messages.length;
   assert.equal((await request(hook,{},'invalid'))[0],400);assert.equal(messages.length,count);
   assert.equal((await request(hook,{},'valid'))[0],200);assert.equal(messages.at(-1).notificationKey,'payment-cs_test_stub');
+  const before=confirmations;
+  event.type='checkout.session.expired';
+  event.data.object.payment_status='unpaid';
+  assert.equal((await request(hook,{},'valid'))[0],200);
+  assert.equal(messages.at(-1).notificationKey,'checkout.session.expired-cs_test_stub');
+  assert.equal(confirmations,before);
   accepted=false;
   assert.equal((await request(hook,{},'valid'))[0],503);
   assert.equal((await request(form,{customer:body.customer}))[0],503);

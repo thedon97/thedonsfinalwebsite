@@ -101,6 +101,7 @@ module.exports = async function handler(req, res) {
     const payload = await readJson(req);
     payload.attribution = sanitizeAttribution(payload.attribution);
     delete payload.notificationKey;
+    delete payload.ownerSubmittedAt;
     let lead;
     if (leadDatabaseConfigured()) {
       try { lead = await createLead(payload); }
@@ -122,6 +123,7 @@ module.exports = async function handler(req, res) {
       ok:true,
       saved:true,
       notificationOk:Boolean(ok),
+      emailed:Boolean(result.businessResult?.ok),
       leadId: result.lead.publicId,
       message: ok
         ? "Request saved and email notifications sent."

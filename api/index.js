@@ -61,6 +61,7 @@ module.exports = async function handler(req, res) {
     "admin/lead-recovery": adminLeadRecovery,
     "admin/seo-dashboard": adminSeoDashboard,
     "admin/integration-health": adminIntegrationHealth,
+    "cron/owner-notifications": require("../server/cron/owner-notifications"),
     "cron/jewelry-sync": cronJewelrySync,
     "test-diamond-api": testDiamondApi,
     "diamonds": combinedDiamonds,

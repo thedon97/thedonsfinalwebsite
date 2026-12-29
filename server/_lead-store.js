@@ -39,6 +39,12 @@ async function ensureLeadSchema() {
       CREATE INDEX IF NOT EXISTS lead_submissions_status_idx ON lead_submissions(status, business_email_status, customer_email_status);
       CREATE INDEX IF NOT EXISTS lead_submissions_stripe_idx ON lead_submissions(stripe_session_id) WHERE stripe_session_id IS NOT NULL;
 
+      CREATE TABLE IF NOT EXISTS lead_owner_retries (
+        lead_id BIGINT PRIMARY KEY REFERENCES lead_submissions(id),
+        retry_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        attempts INTEGER NOT NULL DEFAULT 0,
+        sent_at TIMESTAMPTZ
+      );
       CREATE TABLE IF NOT EXISTS lead_email_attempts (
         id BIGSERIAL PRIMARY KEY,
         lead_id BIGINT NOT NULL REFERENCES lead_submissions(id) ON DELETE CASCADE,
@@ -166,7 +172,7 @@ async function updateLeadEmailStatus(leadId, updates = {}) {
   const status = updates.status;
   const error = updates.lastError || "";
   const result = await query(`
-    UPDATE lead_submissions
+    WITH updated AS (UPDATE lead_submissions
     SET
       business_email_status=COALESCE($2, business_email_status),
       customer_email_status=COALESCE($3, customer_email_status),
@@ -174,7 +180,10 @@ async function updateLeadEmailStatus(leadId, updates = {}) {
       last_error=NULLIF($5, ''),
       updated_at=NOW()
     WHERE id=$1
-    RETURNING *
+    RETURNING *), queued AS (
+    INSERT INTO lead_owner_retries(lead_id) SELECT id FROM updated WHERE $2 = 'failed'
+    ON CONFLICT(lead_id) DO UPDATE SET sent_at=NULL, retry_at=now()
+  ) SELECT * FROM updated
   `, [leadId, business || null, customer || null, status || null, error]);
   return rowToLead(result.rows[0]);
 }

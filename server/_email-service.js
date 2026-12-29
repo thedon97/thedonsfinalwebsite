@@ -94,7 +94,7 @@ function requestText(payload) {
     "New website request for The Don Jewelers & Jewelry",
     "",
     `Type: ${clean(payload.type || payload.jewelry?.requestType || "Website Request")}`,
-    `Submitted: ${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })}`,
+    `Submitted: ${new Date(payload.ownerSubmittedAt || Date.now()).toLocaleString("en-US", { timeZone: "America/New_York" })}`,
     `Source: ${clean(payload.source)}`,
     "",
     "Customer",
@@ -112,7 +112,7 @@ function requestText(payload) {
 }
 
 function requestHtml(payload) {
-  const submitted = new Date().toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "long", timeStyle: "short" });
+  const submitted = new Date(payload.ownerSubmittedAt || Date.now()).toLocaleString("en-US", { timeZone: "America/New_York", dateStyle: "long", timeStyle: "short" });
   const files = payload.files || [];
   const customer = normalizedCustomer(payload);
   return `
@@ -198,13 +198,13 @@ function emailAttachments(files = []) {
   });
 }
 
-async function sendResendEmail({ to, subject, text, html, replyTo, attachments = [], idempotencyKey }) {
+async function sendResendEmail({ to, subject, text, html, replyTo, attachments = [], idempotencyKey, timeout = 10000 }) {
   const apiKey = clean(process.env.RESEND_API_KEY);
   if (!apiKey) {
     return { ok: false, status: 503, message: "Email notifications are not configured. Add RESEND_API_KEY in Vercel." };
   }
   const response = await fetch("https://api.resend.com/emails", {
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(timeout),
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -230,15 +230,31 @@ async function sendResendEmail({ to, subject, text, html, replyTo, attachments =
 
 async function sendBusinessEmail(payload) {
   const customer = normalizedCustomer(payload);
-  return sendResendEmail({
+  const message = {
+    timeout: 3500,
     to: businessEmail(),
-    idempotencyKey:payload.notificationKey?`${payload.notificationKey}-business`:undefined,
+    idempotencyKey:(payload.notificationKey || require("node:crypto").randomUUID()) + "-business",
     replyTo: clean(customer.email),
     subject: requestSubject(payload),
     text: requestText(payload),
     html: requestHtml(payload),
     attachments: emailAttachments(payload.files || []),
-  });
+  };
+  // One immutable message and provider key across ambiguous timeouts. Never log customer data.
+  let result;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      result = await sendResendEmail(message);
+      if (result.ok && result.id) return result;
+      if (result.ok) result = {ok:false, message:"No owner receipt ID"};
+    } catch {
+      result = {ok:false, message:"Owner notification connection failed"};
+    }
+    console.error("Owner notification failed", {attempt, status:result.status || 0,
+      reference:require("node:crypto").createHash("sha256").update(message.idempotencyKey).digest("hex").slice(0,16)});
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, 300 * attempt));
+  }
+  return result;
 }
 
 async function sendCustomerConfirmation(payload) {
