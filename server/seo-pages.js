@@ -69,7 +69,7 @@ const CONTACT_EMAIL = "thedonjewelersandjewelry@gmail.com";
 
 const PHONE_DISPLAY = "(484) 761-2008";
 
-const GOOGLE_BUSINESS_PROFILE_URL = "https://share.google/8uvOiIx224kLzQU3Y";
+const GOOGLE_BUSINESS_PROFILE_URL = "https://www.google.com/maps?cid=10897305807300151837";
 
 const OFFICIAL_SOCIAL_LINKS = [ "https://www.instagram.com/los_thejeweler/", "https://www.facebook.com/profile.php?id=100089172553878", GOOGLE_BUSINESS_PROFILE_URL ];
 
@@ -241,7 +241,7 @@ const staticPageMeta = {
         priority: "0.8"
     },
     "/custom-jewelry": {
-        title: "Custom Jewelry NYC | Private Custom Jeweler | The Don Jewelers",
+        title: "Custom Jewelry Design | The Don Jewelers",
         description: "Create custom jewelry with a private jeweler, including engagement rings, pendants, tennis chains, bracelets, wedding bands, earrings, grillz, and CAD-designed pieces.",
         label: "Custom Jewelry",
         priority: "0.9"
@@ -735,17 +735,23 @@ function productAlt(product) {
     return [ product?.name, values["Carat Weight"] && String(values["Carat Weight"]).replace(/ CTW$/i, " carat"), values.Shape, /lab|cvd/i.test(values["Diamond Type"] || "") ? "lab-grown diamond" : "diamond jewelry", values.Color && `${values.Color} color`, values.Clarity && `${values.Clarity} clarity`, values["Stock Number"] && `stock ${values["Stock Number"]}` ].filter(Boolean).join(" ") || product?.name || "The Don Jewelers diamond jewelry";
 }
 
+function offerPrice(product) {
+    return product.requiresQuote || product.metadata?.requiresQuote ? null : priceFromProduct(product);
+}
+
 function productDescription(product) {
     const visibleDescription = String(product?.description || "").trim();
     if (visibleDescription) {
-        return `${visibleDescription} Pricing Available Upon Request from ${BUSINESS_NAME}.`.replace(/\s+/g, " ").slice(0, 250);
+        if (offerPrice(product) > 0) return visibleDescription.replace(/Pricing Available Upon Request/ig, "").replace(/\s+/g, " ").trim().slice(0, 250);
+        return `${visibleDescription.replace(/\s+/g, " ").slice(0, 175)} Pricing Available Upon Request from ${BUSINESS_NAME}.`;
     }
     const specs = Object.fromEntries(specEntries(product));
     const details = [ specs["Carat Weight"], specs.Shape, specs["Diamond Type"], specs.Color && `${specs.Color} color`, specs.Clarity && `${specs.Clarity} clarity`, specs["Stock Number"] && `stock ${specs["Stock Number"]}` ].filter(Boolean);
     const suffix = details.length ? `, ${details.join(", ")}` : "";
     const category = product?.category ? `${product.category} ` : "";
-    const price = priceFromProduct(product);
-    const priceText = price ? ` Pricing starts at ${money(price)} before final sizing, metal, and customization review.` : " Request current pricing, exact specifications, and availability before purchase.";
+    const price = offerPrice(product);
+    if (!price) return `${product.name} — Pricing Available Upon Request from ${BUSINESS_NAME}.`;
+    const priceText = ` Pricing starts at ${money(price)} before final sizing, metal, and customization review.`;
     return `Shop ${category}${product?.name || "diamond jewelry"}${suffix}, available from ${BUSINESS_NAME}. Request a private jeweler quote for metal, sizing, diamond quality, insured shipping, and appointment-based purchase support.${priceText}`;
 }
 
@@ -807,7 +813,7 @@ function productTitle(product) {
 function merchantOfferDefaults() { return {}; }
 
 function productJsonLd(product, url) {
-    const price = product.requiresQuote || product.metadata?.requiresQuote ? null : priceFromProduct(product);
+    const price = offerPrice(product);
     const specs = Object.fromEntries(specEntries(product));
     return {
         "@context": "https://schema.org",
@@ -883,7 +889,7 @@ function productMain(product) {
     const specs = specEntries(product);
     const gallery = Array.isArray(product.gallery) ? product.gallery.map(absoluteUrl).filter(Boolean).slice(0, 3) : [];
     const requestBase = `/request/product?product=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category || "Product Inquiry")}`;
-    return ` <main> <nav class="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${categoryPath(product.category)}">${escapeHtml(product.category || "Products")}</a><span aria-hidden="true">/</span><span>${escapeHtml(product.name)}</span></nav> <section class="product-detail-hero catalog-jewelry-detail supplier-product-hero"> <div class="product-media-stack"> ${product.imageUrl || product.image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(productAlt(product))}" loading="eager" fetchpriority="high" decoding="async">` : `<div class="product-image-placeholder photo-request"><span>The Don</span><small>Product photography available on request</small></div>`} ${gallery.map((url, index) => `<img src="${escapeHtml(url)}" alt="${escapeHtml(`${product.name} alternate view ${index + 1}`)}" loading="lazy">`).join("")} </div> <div> <p class="eyebrow">${escapeHtml(catalogCategoryLabel(product))}</p> <h1>${escapeHtml(product.name)}</h1> <p class="product-detail-price">${price ? escapeHtml(money(price)) : escapeHtml(product.priceLabel || "Pricing Available Upon Request")}</p> <p>${escapeHtml(productSeoCopy(product))}</p> <dl class="summary-list product-spec-list"> ${specs.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")} </dl> <div class="product-purchase-actions"><div class="purchase-choices"> ${price && !product.requiresQuote && !product.metadata?.requiresQuote && product.available !== false ? `<button class="button button-gold" type="button" data-buy-product="${escapeHtml(product.id)}">Checkout - ${escapeHtml(money(price))}</button>` : ""} <a class="button ${price && !product.requiresQuote && !product.metadata?.requiresQuote && product.available !== false ? "button-dark" : "button-gold"}" href="${requestBase}&intent=custom-quote">Request Custom Quote</a></div><p class="purchase-help">For design changes, exact specifications or financing questions, request a custom quote.</p><p class="purchase-financing"><a href="/jewelry-financing">Explore financing options</a><span> · Subject to provider approval and terms.</span></p> </div> </div> </section> <section class="trust-block-section" aria-label="Product purchase trust"> <article><strong>Private quote review</strong><p>Every product inquiry can be reviewed for exact diamond weight, gold weight, size, availability, and customization before purchase.</p></article> <article><strong>Secure checkout support</strong><p>Checkout-start and payment events are logged and emailed so customer purchase attempts do not disappear.</p></article> <article><strong>Insured shipping</strong><p>Jewelry orders can be handled with secure payment review, insured shipping, and appointment-based pickup or consultation where applicable.</p></article> </section> </main> `;
+    return ` <main> <nav class="product-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${categoryPath(product.category)}">${escapeHtml(product.category || "Products")}</a><span aria-hidden="true">/</span><span>${escapeHtml(product.name)}</span></nav> <section class="product-detail-hero catalog-jewelry-detail supplier-product-hero"> <div class="product-media-stack"> ${product.imageUrl || product.image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(productAlt(product))}" loading="eager" fetchpriority="high" decoding="async">` : `<div class="product-image-placeholder photo-request"><span>The Don</span><small>Product photography available on request</small></div>`} ${gallery.map((url, index) => `<img src="${escapeHtml(url)}" alt="${escapeHtml(`${product.name} alternate view ${index + 1}`)}" loading="lazy">`).join("")} </div> <div> <p class="eyebrow">${escapeHtml(catalogCategoryLabel(product))}</p> <h1>${escapeHtml(product.name)}</h1> <p class="product-detail-price">${price ? escapeHtml(money(price)) : escapeHtml(product.priceLabel || "Pricing Available Upon Request")}</p> <p>${escapeHtml(productSeoCopy(product))}</p> <dl class="summary-list product-spec-list"> ${specs.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")} </dl> <div class="product-purchase-actions"><div class="purchase-choices"> ${price && !product.requiresQuote && !product.metadata?.requiresQuote && product.available !== false ? `<button class="button button-gold" type="button" data-buy-product="${escapeHtml(product.id)}">Checkout - ${escapeHtml(money(price))}</button>` : ""} <a class="button ${price && !product.requiresQuote && !product.metadata?.requiresQuote && product.available !== false ? "button-dark" : "button-gold"}" href="${requestBase}&intent=custom-quote">Request Custom Quote</a></div><p class="purchase-help">For design changes, exact specifications or financing questions, request a custom quote.</p><p class="purchase-financing"><a href="/jewelry-financing">Explore financing options</a><span> · Subject to provider approval and terms.</span></p> </div> </div> </section> <section class="trust-block-section" aria-label="Product purchase trust"> <article><strong>Private quote review</strong><p>Every product inquiry can be reviewed for exact diamond weight, gold weight, size, availability, and customization before purchase.</p></article> <article><strong>Secure checkout support</strong><p>Your payment is processed securely through Stripe.</p></article> <article><strong>Insured shipping</strong><p>Jewelry orders can be handled with secure payment review, insured shipping, and appointment-based pickup or consultation where applicable.</p></article> </section> </main> `;
 }
 
 async function prepareProducts() {
@@ -1323,13 +1329,39 @@ function localBusinessJsonLd() {
     };
 }
 
-function staticPage(req, res, pathname) {
+async function catalogLinks(pathname) {
+    if (pathname !== "/products" && !pathname.startsWith("/category/")) return "";
+    const { matchesCollection } = require("./_merchandising");
+    const slug = pathname.split("/")[2];
+    const visible = (await listVisibleProducts()).filter(p => !p.hidden && p.available !== false);
+    const items = visible.filter(p => {
+        if (!slug) return true;
+        const text = [p.name, p.lede].join(" ");
+        if (slug === "engagement-rings") return matchesCollection(p, "engagement");
+        if (slug === "diamond-tennis-chains") return /tennis chain/i.test(text);
+        if (slug === "diamond-tennis-bracelets") return p.category === "Tennis Bracelets" || /tennis bracelet/i.test(text);
+        if (slug === "chains") return p.category === "Chains" && !/tennis chain/i.test(text);
+        if (slug === "cvd-lab-grown-diamond-jewelry") return /\blab[- ]grown|\bcvd\b/i.test([text,p.description,p.source,JSON.stringify(p.specs)].join(" "));
+        return [p.category, ...(p.secondaryCategories || p.metadata?.secondaryCategories || [])].some(category => categoryPath(category) === pathname);
+    });
+    const related = {"diamond-tennis-chains": "Chains", "diamond-tennis-bracelets": "Bracelets"}[slug];
+    const listing = items.length || !related ? items : visible.filter(p => p.category === related);
+    if (!listing.length) return "";
+    return (items.length ? "" : "<h2>Related " + related + "</h2>") + '<ul data-catalog-links>' + listing.map(p => {
+        const price = offerPrice(p);
+        return '<li><a href="' + escapeHtml(productPath(p)) + '">' + escapeHtml(p.name) + '</a> ' +
+            escapeHtml(price > 0 ? money(price) : "Pricing Available Upon Request") + '</li>';
+    }).join("") + '</ul>';
+}
+
+async function staticPage(req, res, pathname) {
     const meta = pageMetaForPath(pathname);
     if (!meta) {
         res.statusCode = 404;
         res.end("Page not found");
         return;
     }
+    const links = await catalogLinks(meta.path);
     const url = `${SITE_URL}${meta.path === "/" ? "/" : meta.path}`;
     const jsonLd = [ pageJsonLd(meta, url), websiteJsonLd(), localBusinessJsonLd(), breadcrumbJsonLd([ [ "Home", "/" ], ...meta.path === "/" ? [] : [ [ meta.label, meta.path ] ] ]), ...faqJsonLd(meta.sections) ? [ faqJsonLd(meta.sections) ] : [] ];
     const template = fs.readFileSync(INDEX_HTML, "utf8");
@@ -1340,7 +1372,7 @@ function staticPage(req, res, pathname) {
         image: preferredSearchImage(meta.path),
         imageAlt: `${meta.label} by ${BUSINESS_NAME}`,
         jsonLd: jsonLd
-    }).replace(/<div id="app">[\s\S]*?<\/div>/i, `<div id="app">${renderShell(pageMain(meta), meta.path)}</div>`);
+    }).replace(/<div id="app">[\s\S]*?<\/div>/i, `<div id="app">${renderShell(pageMain(meta).replace("</main>", () => links + "</main>"), meta.path)}</div>`);
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
@@ -1374,7 +1406,7 @@ async function sitemap(req, res) {
     const products = (await listVisibleProducts()).filter(product => product.available !== false && !product.hidden);
     const basePaths = [ [ "/", "weekly", "1.0" ], [ "/products", "daily", "0.9" ], [ "/select-diamond", "daily", "0.8" ], [ "/custom-orders", "monthly", "0.8" ], [ "/start-custom-ring-design", "monthly", "0.95" ], [ "/ring-size-guide", "monthly", "0.82" ], [ "/diamond-shape-guide", "monthly", "0.84" ], [ "/category/engagement-rings", "weekly", "0.9" ], [ "/category/wedding-bands", "weekly", "0.8" ], [ "/category/chains", "weekly", "0.8" ], [ "/category/bracelets", "weekly", "0.8" ], [ "/category/pendants-charms", "weekly", "0.8" ], [ "/custom-engagement-rings", "monthly", "0.9" ], [ "/lab-diamond-rings", "monthly", "0.85" ], [ "/natural-diamond-rings", "monthly", "0.85" ], [ "/diamond-tennis-chains", "monthly", "0.85" ], [ "/diamond-tennis-bracelets", "monthly", "0.85" ], [ "/diamond-pendants", "monthly", "0.85" ], [ "/diamond-crosses", "monthly", "0.8" ], [ "/custom-jewelry", "monthly", "0.9" ], [ "/jewelry-financing", "monthly", "0.8" ], [ "/diamond-education", "monthly", "0.8" ], [ "/lab-diamonds-vs-natural-diamonds", "monthly", "0.8" ], [ "/jewelry-care", "monthly", "0.75" ], [ "/custom-cad-design", "monthly", "0.85" ], [ "/nyc-diamond-district-jeweler", "monthly", "0.95" ], [ "/private-jeweler", "monthly", "0.9" ], [ "/appointment-only-jeweler", "monthly", "0.85" ], [ "/engagement-rings-allentown-pa", "monthly", "0.9" ], [ "/engagement-rings-lehigh-valley", "monthly", "0.9" ], [ "/custom-jewelry-nyc", "monthly", "0.9" ], [ "/custom-jeweler-new-jersey", "monthly", "0.88" ], [ "/diamond-jeweler-connecticut", "monthly", "0.88" ], [ "/tri-state-custom-jeweler", "monthly", "0.9" ], [ "/diamond-jeweler-pennsylvania", "monthly", "0.88" ], [ "/free-engagement-ring-consultation", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-allentown", "monthly", "0.88" ], [ "/private-jeweler-allentown", "monthly", "0.86" ], [ "/engagement-rings-nyc", "monthly", "0.92" ], [ "/engagement-rings-tri-state", "monthly", "0.9" ], [ "/lab-diamond-engagement-rings-nyc", "monthly", "0.9" ], [ "/custom-diamond-pendants-nyc", "monthly", "0.86" ], [ "/custom-jewelry-allentown-pa", "monthly", "0.88" ], [ "/custom-jewelry-lehigh-valley", "monthly", "0.88" ], [ "/tennis-bracelets-allentown-pa", "monthly", "0.86" ], [ "/cvd-lab-grown-diamond-jewelry", "daily", "0.88" ], [ "/diamond-rings-near-me", "monthly", "0.88" ], [ "/engagement-rings-new-jersey", "monthly", "0.88" ], [ "/engagement-rings-connecticut", "monthly", "0.88" ], [ "/engagement-ring-consultation-easton-bethlehem", "monthly", "0.92" ], [ "/custom-jewelry-project-gallery", "monthly", "0.88" ], [ "/the-don-jewelers", "monthly", "0.95" ], [ "/the-don-jewelers-and-jewelry", "monthly", "0.95" ], [ "/don-jewelers-nyc", "monthly", "0.9" ], [ "/the-don-jewelers-engagement-rings", "monthly", "0.92" ], [ "/diamond-pendants-allentown-pa", "monthly", "0.84" ], [ "/custom-engagement-ring-process", "monthly", "0.9" ], [ "/engagement-ring-cost-guide", "monthly", "0.88" ], [ "/lab-diamond-buying-guide", "monthly", "0.88" ], [ "/private-jeweler-vs-retail-store", "monthly", "0.86" ], [ "/service-areas", "monthly", "0.86" ], [ "/custom-jeweler-syracuse-ny", "monthly", "0.84" ], [ "/custom-jeweler-floral-park-ny", "monthly", "0.84" ], [ "/custom-jeweler-long-island-ny", "monthly", "0.86" ], [ "/custom-jeweler-new-york-state", "monthly", "0.86" ], [ "/custom-jeweler-philadelphia-pa", "monthly", "0.84" ], [ "/custom-jeweler-pennsylvania", "monthly", "0.88" ], [ "/custom-jewelry-pennsylvania", "monthly", "0.9" ], [ "/jewelry-store-easton-pa", "monthly", "0.9" ], [ "/engagement-rings-easton-pa", "monthly", "0.92" ], [ "/diamond-jewelry-pennsylvania", "monthly", "0.9" ], [ "/diamond-district-custom-jewelry-nyc", "monthly", "0.94" ], [ "/custom-jeweler-northern-new-jersey", "monthly", "0.84" ], [ "/custom-jeweler-ohio", "monthly", "0.82" ], [ "/blog", "weekly", "0.7" ] ];
     basePaths.push(["/category/womens-rings", "weekly", "0.82"]);
-    const urls = [ ...basePaths.filter(([path]) => !/tennis/i.test(path)).concat([["/wholesale/catalog.html","weekly","0.9"]]).map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority, preferredSearchImage(pagePath)===DEFAULT_IMAGE?"":preferredSearchImage(pagePath))), ...Object.keys(wholesaleItems).map(sku => xmlUrl(SITE_URL + "/wholesale/items/" + sku, null, "weekly", "0.8", SITE_URL + "/wholesale/images/" + sku + ".webp")), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
+    const urls = [ ...basePaths.filter(([path]) => !/tennis/i.test(path)).map(([pagePath, changefreq, priority]) => xmlUrl(`${SITE_URL}${pagePath}`, null, changefreq, priority, preferredSearchImage(pagePath)===DEFAULT_IMAGE?"":preferredSearchImage(pagePath))), ...sitemapProducts(products).map(product => xmlUrl(`${SITE_URL}${productPath(product)}`, product.updatedAt || product.sourceUpdatedAt, product.source === "manual" ? "weekly" : "daily", product.source === "manual" ? "0.8" : "0.68", productImage(product))), ...seoArticles.map(article => xmlUrl(`${SITE_URL}/blog/${article.slug}`, article.updated, "monthly", "0.78")) ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join("\n")}\n</urlset>\n`;
     res.statusCode = 200;
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
@@ -1457,7 +1489,7 @@ function wholesalePage(res, sku, params) {
                 .map((key,index) => ({"@type":"ListItem",position:index+1,url:SITE_URL+"/wholesale/items/"+key}))
         }))
     };
-    const page = injectHead(fs.readFileSync(INDEX_HTML, "utf8"), {title:title + " | The Don Jewelers", description, url, image, imageAlt:item ? item.name : title, ogType:item ? "product" : "website", jsonLd:[entity,breadcrumbJsonLd(crumbs)]}).replace('<div id="app"></div>', () => '<div id="app">' + renderShell(main,route) + '</div>');
+    const page = injectHead(fs.readFileSync(INDEX_HTML, "utf8"), {noindex:true, title:title + " | The Don Jewelers", description, url, image, imageAlt:item ? item.name : title, ogType:item ? "product" : "website", jsonLd:[entity,breadcrumbJsonLd(crumbs)]}).replace('<div id="app"></div>', () => '<div id="app">' + renderShell(main,route) + '</div>');
     res.setHeader("Content-Type","text/html; charset=utf-8");
     res.end(page);
 }

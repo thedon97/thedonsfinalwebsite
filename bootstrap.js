@@ -30,8 +30,8 @@
                 const payload = {type:"General Contact Form",source:location.origin+location.pathname,attribution:window.DonAttribution?.get()||{},customer:{fullName:String(values.get("fullName")||"").trim(),email:String(values.get("email")||"").trim(),phone:String(values.get("phone")||"").trim()},jewelry:{requestType:"General Contact Form",productCategory:"Jewelry Inquiry",notes},submission:{contactConsent:"yes"},files:[]};
                 const response = await fetch("/api/send-request",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
                 const result = await response.json().catch(()=>({}));
-                if (!response.ok || result.ok===false || result.saved !== true || !result.leadId) throw Error("Request could not be confirmed");
-                success.textContent="Your inquiry was saved. We will follow up during business hours.";success.hidden=false;form.reset();event("generate_lead");event("form_submit");
+                if (!response.ok || result.ok===false || (result.emailed !== true && (result.saved !== true || !result.leadId))) throw Error("Request could not be confirmed");
+                success.textContent=result.emailed===true ? "Your inquiry was received. We will follow up during business hours." : "Your inquiry was saved. We will follow up during business hours.";success.hidden=false;form.reset();event("generate_lead");event("form_submit");
             } catch {
                 error.textContent="We could not confirm receipt. Your entries are still here. Please call (484) 761-2008 or email us to confirm your request.";error.hidden=false;
             } finally {submit.disabled=false;}
