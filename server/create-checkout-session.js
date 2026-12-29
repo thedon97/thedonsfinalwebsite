@@ -7,10 +7,9 @@ const { loadFeed: fetchFeed } = require("./_diamond-utils");
 const { fetchVendor } = require("./_live-inventory-utils");
 const { getInventoryCache, setInventoryCache } = require("./_inventory-cache");
 
-const { configured: leadDatabaseConfigured, createLead, updateLeadCheckout } = require("./_lead-store");
+const { configured: leadDatabaseConfigured, updateLeadCheckout } = require("./_lead-store");
 const { processFallbackEmails, processLeadEmails, processCheckoutContactEmail } = require("./send-request")._test;
 
-const STRIPE_PAYMENT_LINK = process.env.STRIPE_PAYMENT_LINK || "https://buy.stripe.com/14A5kEeX9aYgfrKfCw5kk00";
 const PROMOTION_CODE = "THEDON15";
 const PROMOTION_COUPON_ID = "the-don-15-percent";
 
@@ -208,7 +207,7 @@ function checkoutLeadPayload({ body, line, session, origin }) {
       productCategory: line.metadata?.category || line.metadata?.product_source || "Checkout",
       budget: `$${Math.round(line.unitAmount / 100).toLocaleString("en-US")}`,
       selectedOptions: line.metadata?.selected_options || line.metadata?.selections || "",
-      notes: `Customer opened a Stripe Checkout session. Kind: ${body.kind || "saved-product"}. Customer contact was validated and saved before checkout. Stripe collects billing and shipping details; payment remains unverified until confirmed.`,
+      notes: `Customer requested Stripe Checkout. Kind: ${body.kind || "saved-product"}. Customer contact was validated before checkout. Stripe collects billing and shipping details; payment remains unverified until confirmed.`,
     },
     checkout: {
       event: hasSession ? "checkout.session.created" : "checkout.session.starting",
@@ -244,43 +243,30 @@ module.exports = async function handler(req, res) {
     const origin = process.env.SITE_URL || `https://${req.headers?.host || "www.thedonjewelersandjewelrynyc.com"}`;
     body.customer=contact.customer;body.consent=contact.consent;
     const startingPayload = checkoutLeadPayload({ body, line, session: null, origin });
-    const lead=await checkoutLead(startingPayload,contact.key,contactRules.fingerprint(body,contact));
-    if(body.contactOnly===true){
-      const result=await processCheckoutContactEmail(lead,{...startingPayload,type:'Checkout contact received',notificationKey:'checkout-'+lead.publicId});
-      sendJson(res,200,{ok:true,leadId:lead.publicId,contactSaved:true,notificationOk:Boolean(result.ok)});return;
+    const fingerprint = contactRules.fingerprint(body, contact);
+    let lead;
+    try {
+      if (leadDatabaseConfigured()) lead = await checkoutLead(startingPayload, contact.key, fingerprint);
+    } catch (error) {
+      if (error.code === "CHECKOUT_CHANGED") throw error;
+      console.warn("Checkout lead persistence unavailable", {code: error.code || "DB_UNAVAILABLE"});
     }
-    if(!process.env.STRIPE_SECRET_KEY){sendJson(res,503,{ok:false,leadId:lead.publicId,message:'Your checkout inquiry was saved. Secure payment is temporarily unavailable.'});return;}
-
-    if (!process.env.STRIPE_SECRET_KEY) {
-      const fallbackPayload = {
-        ...startingPayload,
-        checkout: {
-          ...startingPayload.checkout,
-          event: "stripe.payment_link_fallback",
-          status: "payment_link_opened",
-          url: STRIPE_PAYMENT_LINK,
-        },
-      };
-      if (lead) {
-        try {
-          const updatedLead = await updateLeadCheckout(lead.id, fallbackPayload.checkout, {
-            checkout: fallbackPayload.checkout,
-            checkoutSessionCreatedAt: new Date().toISOString(),
-          });
-          await processLeadEmails(updatedLead, fallbackPayload);
-          sendJson(res, 200, { ok: true, url: STRIPE_PAYMENT_LINK, leadId: updatedLead.publicId, fallback: true });
-          return;
-        } catch (leadError) {
-          console.warn("Lead database failed after checkout started; continuing with email fallback:", leadError?.message || leadError);
-        }
+    if (!lead) {
+      const digest = require("crypto").createHash("sha256").update(contact.key + fingerprint).digest("hex");
+      lead = { publicId: "offline-" + digest };
+    }
+    if (body.contactOnly === true) {
+      const notice = {...startingPayload, type:"Checkout contact received", notificationKey:"checkout-"+lead.publicId};
+      const result = await processCheckoutContactEmail(lead, notice);
+      if (!lead.id && !result.ok) {
+        sendJson(res,503,{ok:false,message:"We couldn't receive your details. Please try again or call (484) 761-2008."});
+        return;
       }
-      await processFallbackEmails(fallbackPayload);
-      sendJson(res, 200, {
-        ok: true,
-        url: STRIPE_PAYMENT_LINK,
-        fallback: true,
-        leadWarning: "Stripe secret is not configured; opened payment link and sent checkout email notification.",
-      });
+      sendJson(res,200,{ok:true,leadId:lead.publicId,contactSaved:Boolean(lead.id),notificationOk:Boolean(result.ok)});
+      return;
+    }
+    if (!process.env.STRIPE_SECRET_KEY) {
+      sendJson(res,503,{ok:false,message:"Secure payment is temporarily unavailable. Please try again shortly."});
       return;
     }
     const stripe = stripeClient();
@@ -303,7 +289,14 @@ module.exports = async function handler(req, res) {
           },
         },
       })),
-      metadata: {...line.metadata,lead_id:lead.publicId},
+      metadata: {
+        ...line.metadata, lead_id: lead.publicId,
+        customer_name: contact.customer.name, customer_email: contact.customer.email,
+        customer_phone: contact.customer.phone, follow_up_consent: String(contact.consent.granted),
+        amount_cents: String(line.unitAmount), currency: "usd",
+        ...Object.fromEntries(lines.map((item,index) => ["item_"+(index+1),
+          safeMetadataValue([item.metadata.product_id || item.name, item.quantity, item.unitAmount, item.metadata.selected_options].join(" | "))])),
+      },
       customer_email:contact.customer.email,
       billing_address_collection: "required",
       shipping_address_collection: { allowed_countries: ["US"] },
@@ -348,8 +341,8 @@ module.exports = async function handler(req, res) {
       session = await stripe.checkout.sessions.create(sessionParams, { idempotencyKey: `checkout-${contact.key}-plain` });
     }
     const payload = checkoutLeadPayload({ body, line, session, origin });
-    payload.notificationKey=`checkout-${lead.publicId}`;
-    if (lead) {
+    payload.notificationKey=`checkout-${lead.publicId}${lead.id ? "" : "-session"}`;
+    if (lead.id) {
       try {
         const updatedLead = await updateLeadCheckout(lead.id, payload.checkout, {
           checkout: payload.checkout,
@@ -362,21 +355,16 @@ module.exports = async function handler(req, res) {
         console.warn("Checkout lead update failed; returning Stripe session without database recovery:", leadError?.message || leadError);
       }
     }
-    let notificationWarning = "";
     try {
-      await processFallbackEmails(payload);
-    } catch (notificationError) {
-      notificationWarning = " Checkout notification could not be sent automatically; Stripe still collected the customer and order details.";
-      console.warn("Checkout fallback notification failed; returning Stripe session:", notificationError?.message || notificationError);
+      const result = await processFallbackEmails(payload, true);
+      if (!result.businessResult?.ok) console.error("Checkout owner notification not accepted");
+    } catch {
+      console.error("Checkout notification unavailable");
     }
-    sendJson(res, 200, {
-      ok: true,
-      clientSecret: session.client_secret,
-      leadWarning: `Checkout continued without database lead recovery.${notificationWarning}`,
-    });
+    sendJson(res,200,{ok:true,clientSecret:session.client_secret,leadId:lead.publicId});
   } catch (error) {
     console.error("Checkout session creation failed", {code:"CHECKOUT_FAILED"});
-    sendJson(res, 400, { ok: false, message: error.message || "Checkout could not be started." });
+    sendJson(res, 400, { ok: false, message: error.code === "CHECKOUT_CHANGED" ? error.message : "Checkout could not be started. Please check your details or call (484) 761-2008." });
   }
 };
 

@@ -105,6 +105,19 @@ module.exports = async function handler(req, res) {
     }
     const session = event.data?.object || {};
     const payload = eventPayload(event, session);
+    // Only a verified Stripe event can enter this path. Offline sessions have no lead row.
+    if (/^offline-[a-f0-9]{64}$/.test(session.metadata?.lead_id || "")) {
+      if (session.payment_status === "paid") {
+        payload.notificationKey = "payment-" + session.id;
+        const delivery = await processFallbackEmails(payload).catch(() => null);
+        if (!delivery?.businessResult?.ok || !delivery.customerResult?.ok) {
+          sendJson(res,503,{ok:false,message:"Payment notification retry required."});
+          return;
+        }
+      }
+      sendJson(res,200,{ok:true});
+      return;
+    }
     if(!configured()){sendJson(res,503,{ok:false,message:'Payment event persistence unavailable; retry required.'});return;}
     const lead=await applyStripeEvent(event,session);
     // Signed events update the original lead; replays never create another lead or notification.
