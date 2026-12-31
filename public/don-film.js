@@ -13,7 +13,7 @@
       if (closed) return; closed = true;
       try { sessionStorage.setItem('df-curtain-seen', '1'); } catch (e) {}
       curtain.classList.add('is-open');
-      setTimeout(() => { curtain.classList.add('is-gone'); root.classList.remove('df-curtain-on'); }, 1300);
+      setTimeout(() => { curtain.classList.add('is-gone'); root.classList.remove('df-curtain-on'); recover(); }, 1300);
     };
     curtain.querySelector('.df-curtain-skip')?.addEventListener('click', open);
     curtain.addEventListener('click', open);
@@ -31,7 +31,7 @@
   let startupTimers = [];
   let hasPlayed = false;
   /* autoplay must never depend on the visitor pressing play: keep every clip muted + inline */
-  videos.forEach((v) => { v.autoplay = v === videos[0]; if (v.autoplay) v.setAttribute('autoplay', ''); else v.removeAttribute('autoplay'); v.preload = 'auto'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.removeAttribute('controls'); v.addEventListener('canplay', () => { if (v === videos[current] && v.paused) play(); }); });
+  videos.forEach((v) => { v.autoplay = v === videos[0]; if (v.autoplay) v.setAttribute('autoplay', ''); else v.removeAttribute('autoplay'); v.preload = v.autoplay ? 'auto' : 'none'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.removeAttribute('controls'); v.addEventListener('canplay', () => { if (v === videos[current] && v.paused) play(); }); });
   /* if the browser refuses to start (low-power mode, data saver), try again on the first touch, scroll or key, silently */
   const armRetry = () => {
     if (retryArmed) return; retryArmed = true;
@@ -53,12 +53,27 @@
     ambient.forEach((a, k) => a.classList.toggle('is-active', k === i));
     steps.forEach((b, k) => { b.setAttribute('aria-current', k === i ? 'true' : 'false'); if (k !== i) b.style.setProperty('--p', k < i ? 1 : 0); });
     const v = videos[i];
+    v.preload = 'auto';
     if (restart) { try { v.currentTime = 0; } catch (e) {} }
     play();
-    /* warm the next clip once this one is running */
-    const next = videos[(i + 1) % videos.length];
-    if (next.preload !== 'auto') next.preload = 'auto';
   };
+
+  // Recover a browser pause even after the startup timers have expired.
+  const recover = () => {
+    const v = videos[current];
+    if (inView && !userPaused && !document.hidden && !v.ended && (v.paused || v.readyState < 3)) play();
+  };
+  videos.forEach(v => {
+    v.addEventListener('pause', () => {
+      if (v === videos[current] && !userPaused && inView) setTimeout(recover, 200);
+    });
+    v.addEventListener('timeupdate', () => {
+      if (v === videos[current] && v.currentTime >= 2) {
+        const next = videos[(current + 1) % videos.length];
+        if (next.preload !== 'auto') next.preload = 'auto';
+      }
+    });
+  });
 
   const play = () => {
     const v = videos[current];
@@ -121,7 +136,7 @@
     if (v === videos[current] && v.paused) play();
   })));
   startupTimers = [0, 100, 500, 1500, 2800, 4200, 6500, 10000].map(delay => setTimeout(() => {
-    if (videos[current].paused) play();
+    recover();
   }, delay));
 
   setScene(0, false);

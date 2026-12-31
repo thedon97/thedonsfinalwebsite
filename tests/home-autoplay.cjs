@@ -9,6 +9,12 @@ function exercise(reduced,blocked){const timers=[],events={},vevents=[];let call
  const root={classList:{contains(){return false},toggle(){},add(){},remove(){}}};
  const doc={hidden:false,documentElement:root,getElementById(id){return id==='df-film'?film:null},querySelector(){return null},querySelectorAll(){return []},addEventListener(type,fn){events[type]=fn}};
  const context={document:doc,window:{},matchMedia:()=>({matches:reduced}),addEventListener(type,fn){events[type]=fn},removeEventListener(){},setTimeout(fn){timers.push(fn);return timers.length},clearTimeout(){},requestAnimationFrame(){return 1},cancelAnimationFrame(){},scrollY:0,location:{hash:''}};
- vm.runInNewContext(source,context);assert.ok(calls>=1,'play attempted immediately, without input');const before=calls;timers.forEach(fn=>fn());if(blocked)assert.ok(calls>before,'blocked start retries without scroll');events.toggle();const after=calls;vevents.forEach(([type,fn])=>{if(type==='canplay')fn()});assert.equal(calls,after,'user pause survives readiness retry');assert.equal(video.muted,true);assert.equal(video.playsInline,true);
+ vm.runInNewContext(source,context);assert.ok(calls>=1,'play attempted immediately, without input');const before=calls;timers.forEach(fn=>fn());if(blocked)assert.ok(calls>before,'blocked start retries without scroll');if(!blocked){
+   video.pause();
+   vevents.find(([type])=>type==='pause')[1]();
+   timers.at(-1)();
+   assert.equal(video.paused,false,'unexpected pause recovers without input after startup');
+ }
+ events.toggle();const after=calls;vevents.forEach(([type,fn])=>{if(type==='canplay')fn()});assert.equal(calls,after,'user pause survives readiness retry');assert.equal(video.muted,true);assert.equal(video.playsInline,true);
 }
 exercise(false,false);exercise(true,false);exercise(false,true);console.log('PASS: initial autoplay, reduced-motion startup, bounded no-input retry, manual pause, muted inline');
