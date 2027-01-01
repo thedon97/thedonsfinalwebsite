@@ -199,7 +199,7 @@ const staticPageMeta = {
         priority: "0.84"
     },
     "/custom-engagement-rings": {
-        title: "Custom Engagement Rings NYC & Lehigh Valley | The Don Jewelers",
+        title: "Custom Engagement Rings NYC & PA | The Don Jewelers",
         description: "Design a custom engagement ring in NYC or the Lehigh Valley with a private jeweler. Compare GIA natural or IGI lab-grown diamonds, approve CAD and request a quote.",
         label: "Custom Engagement Rings in NYC & Lehigh Valley",
         priority: "0.95"
