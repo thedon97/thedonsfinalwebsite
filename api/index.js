@@ -27,7 +27,7 @@ async function combinedDiamonds(req, res) {
   try {
     const results = await Promise.allSettled([loadFeed("certified", page), loadFeed("certified-color", page)]);
     const diamonds = results.flatMap((result) => result.status === "fulfilled" ? result.value.diamonds : []);
-    const errors = results.flatMap((result) => result.status === "rejected" ? [result.reason?.message || "LGD feed unavailable."] : (result.value.error ? [result.value.error] : []));
+    const errors = results.flatMap((result) => result.status === "rejected" ? ["Diamond supplier could not refresh this feed."] : (result.value.error ? ["Diamond supplier refresh unavailable; cached inventory used."] : []));
     const stale = results.some((result) => result.status === "fulfilled" && result.value.stale);
     const pricedCount = diamonds.filter((item) => Number(String(item.price || "").replace(/[^0-9.]/g, "")) > 0).length;
     sendJson(res, 200, {
