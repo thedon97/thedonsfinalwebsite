@@ -27,15 +27,19 @@ async function combinedDiamonds(req, res) {
   try {
     const results = await Promise.allSettled([loadFeed("certified", page), loadFeed("certified-color", page)]);
     const diamonds = results.flatMap((result) => result.status === "fulfilled" ? result.value.diamonds : []);
-    const errors = results.filter((result) => result.status === "rejected").map((result) => result.reason?.message || "LGD feed unavailable.");
+    const errors = results.flatMap((result) => result.status === "rejected" ? ["Diamond supplier could not refresh this feed."] : (result.value.error ? ["Diamond supplier refresh unavailable; cached inventory used."] : []));
+    const stale = results.some((result) => result.status === "fulfilled" && result.value.stale);
+    const pricedCount = diamonds.filter((item) => Number(String(item.price || "").replace(/[^0-9.]/g, "")) > 0).length;
     sendJson(res, 200, {
       ok: diamonds.length > 0,
       cached: results.some((result) => result.status === "fulfilled" && result.value.cached),
-      stale: results.some((result) => result.status === "fulfilled" && result.value.stale),
+      stale,
+      pricedCount,
+      quoteRequiredCount: diamonds.length - pricedCount,
       page,
       count: diamonds.length,
       diamonds,
-      message: diamonds.length ? "" : FALLBACK_MESSAGE,
+      message: !diamonds.length ? FALLBACK_MESSAGE : stale ? "Showing previously retrieved diamond inventory. Confirm current availability and pricing with your private jeweler." : pricedCount === 0 ? "Diamonds are available for inquiry. Request confirmed pricing from your private jeweler." : "",
       error: errors.join(" | "),
     });
   } catch (error) {

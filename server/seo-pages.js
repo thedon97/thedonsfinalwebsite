@@ -163,8 +163,8 @@ const staticPageMeta = {
         priority: "0.9"
     },
     "/select-diamond": {
-        title: "Shop Certified CVD Lab Diamonds | The Don Jewelers",
-        description: "Compare live certified CVD lab-grown diamonds by shape, carat, color, clarity and price. View grading reports or request personal help from The Don Jewelers.",
+        title: "Find Certified Lab-Grown Diamonds | The Don Jewelers",
+        description: "Compare certified lab-grown diamonds by shape, carat, color and clarity. View grading reports and ask The Don Jewelers to confirm availability and current pricing.",
         label: "Live Diamond Selection",
         priority: "0.8"
     },
@@ -199,10 +199,10 @@ const staticPageMeta = {
         priority: "0.84"
     },
     "/custom-engagement-rings": {
-        title: "Custom Engagement Rings in Lehigh Valley & NYC | The Don",
-        description: "Create your custom engagement ring with a private jeweler in Easton, Allentown, Bethlehem or Manhattan. Compare certified diamonds and book a consultation.",
-        label: "Custom Engagement Rings",
-        priority: "0.9"
+        title: "Custom Engagement Rings NYC & PA | The Don Jewelers",
+        description: "Design a custom engagement ring in NYC or the Lehigh Valley with a private jeweler. Compare GIA natural or IGI lab-grown diamonds, approve CAD and request a quote.",
+        label: "Custom Engagement Rings in NYC & Lehigh Valley",
+        priority: "0.95"
     },
     "/lab-diamond-rings": {
         title: "Lab Diamond Rings | Certified Lab Grown Diamond Rings | The Don Jewelers",
@@ -308,10 +308,10 @@ const staticPageMeta = {
         priority: "0.9"
     },
     "/custom-jewelry-nyc": {
-        title: "Custom Jewelry NYC | Private Custom Jeweler | The Don Jewelers",
-        description: "Custom jewelry in NYC for engagement rings, pendants, tennis chains, Cuban links, watches, CAD design, diamond sourcing, and private jeweler appointments.",
-        label: "Custom Jewelry NYC",
-        priority: "0.9"
+        title: "Custom Diamond Jewelry NYC | The Don Jewelers",
+        description: "Commission custom diamond jewelry in NYC with The Don Jewelers. Compare certified stones, CAD designs, pendants, tennis pieces and private Diamond District consultations.",
+        label: "Custom Diamond Jewelry in NYC",
+        priority: "0.95"
     },
     "/custom-jeweler-new-jersey": {
         title: "Custom Jeweler New Jersey | Engagement Rings & Diamond Jewelry",
@@ -691,6 +691,20 @@ function prioritySeoSections(meta) {
     const path = String(meta?.path || "");
     const priorityPaths = [ "/custom-engagement-rings", "/lab-diamond-engagement-rings-nyc", "/custom-jewelry-nyc", "/nyc-diamond-district-jeweler", "/custom-engagement-rings-nyc", "/diamond-pendants", "/diamond-tennis-chains", "/cvd-lab-grown-diamond-jewelry", "/natural-diamond-jewelry", "/engagement-ring-consultation-easton-bethlehem", "/engagement-rings-lehigh-valley", "/diamond-jeweler-pennsylvania", "/custom-jeweler-pennsylvania", "/custom-jewelry-pennsylvania", "/jewelry-store-easton-pa", "/engagement-rings-easton-pa", "/diamond-jewelry-pennsylvania", "/diamond-district-custom-jewelry-nyc" ];
     if (!priorityPaths.includes(path)) return [];
+    if (path === "/custom-engagement-rings") return [
+        ["Design your custom engagement ring", "Start with your intended center-stone shape, ring size, lifestyle, budget and proposal date. We can compare oval, round, emerald, radiant, pear and marquise diamonds, then discuss solitaire, halo, three-stone and other custom settings."],
+        ["Compare GIA natural and IGI lab-grown diamonds", "Review the grading report, actual measurements and visual appearance of each shortlisted diamond. The jeweler confirms sourcing, certification, availability and price before you approve any center stone."],
+        ["From CAD to your finished ring", "Choose yellow gold, white gold, rose gold or platinum where appropriate, then review a CAD design for proportions, prongs, setting height and wedding-band fit. Approve a written quote and production details before work begins."],
+        ["Private NYC and Lehigh Valley appointments", "The Don Jewelers serves Manhattan and the Diamond District as well as Easton, Bethlehem and Allentown by private appointment. Customers can also consult remotely and arrange insured nationwide delivery."],
+        ["Plan your budget and timeline", "The quote depends on the confirmed diamond, metal, construction, size and complexity. Qualifying financed custom purchases of $2,500 or more may receive a $500 credit, subject to terms. Share a target budget and deadline before committing."]
+    ];
+    if (path === "/custom-jewelry-nyc") return [
+        ["Custom diamond jewelry designed around you", "Commission a one-of-one diamond pendant, tennis bracelet, chain, earrings, wedding band or engagement ring. Bring inspiration, initial dimensions and a budget; we discuss the stone layout, proportions and wearability before quoting."],
+        ["Private Diamond District sourcing", "Work directly with The Don Jewelers for natural GIA or lab-grown IGI certified diamond options as appropriate. Each project can include a review of color, clarity, cut, carat weight, measurements and documentation before stones are approved."],
+        ["CAD and materials approval", "Review the proposed design for stone placement, setting style, metal choice, thickness, clasp or bail construction and finish. Gold and platinum options depend on the design. Final material and labor costs are confirmed in the written quote."],
+        ["A clear custom-order process", "Schedule a private NYC consultation or submit a remote inquiry. Once design direction, budget and specifications are agreed, review the CAD and quote before production. Insured delivery can be arranged nationwide."],
+        ["Browse related work before commissioning", "Explore the custom project gallery for examples, compare the live diamond selection or request a personal sourcing consultation. If you are designing an engagement ring, use the dedicated ring-design request to share size and stone preferences."]
+    ];
     const label = meta.label;
     const isNyc = /nyc|diamond-district/i.test(path);
     const isPa = /easton|bethlehem|lehigh|pennsylvania/i.test(path);
@@ -1061,6 +1075,16 @@ function moneyPageCtas(pathname = "") {
         {href:"/request/product?product=Live%20diamond%20sourcing&category=Lab-Grown%20Diamond%20Inventory",label:"Get Help Choosing a Diamond"},
         {href:"/start-custom-ring-design",label:"Design an Engagement Ring"},
         {href:"/blog/read-igi-lab-diamond-report",label:"Read an IGI Diamond Report"}
+    ];
+    if (pathText === "/custom-engagement-rings") return [
+        {href:"/start-custom-ring-design",label:"Design Your Engagement Ring"},
+        {href:"/select-diamond",label:"Compare Certified Diamonds"},
+        {href:"/request/appointment",label:"Book a Private Consultation"}
+    ];
+    if (pathText === "/custom-jewelry-nyc") return [
+        {href:"/custom-orders",label:"Request a Custom Jewelry Quote"},
+        {href:"/custom-jewelry-project-gallery",label:"View Custom Jewelry Projects"},
+        {href:"/request/appointment",label:"Book a NYC Consultation"}
     ];
     if (/financing/i.test(pathText)) {
         return [ {
